@@ -1,4 +1,4 @@
-"""Stage only the explicitly requested RC7 supervised public trial.
+"""Stage only the explicitly requested RC8 supervised public trial.
 
 This does NOT approve or deploy the reviewed final edition. No development or
 review records are included; the approved source bytes are verified first.
@@ -11,9 +11,9 @@ from pathlib import Path
 from stage_release import FILES
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE_VERSION = 'v1.0.0-rc7'
+BASE_VERSION = 'v1.0.0-rc8'
 VERSION = BASE_VERSION + '-preview'
-SOURCE_SHA256 = 'c05d38fa13fe4fede0dcedad9feedd8d38bdd7c76e8e96eb32e412b8963a7b43'
+SOURCE_SHA256 = '15d518e414f1f87eee8b60fad51687de7aea5a395de3d7bf99cac41a450aa148'
 NOTICE = '試験公開版：教材の専門家レビュー・学校端末での実地確認は未完了です。先生や保護者と内容を確認しながら学習にお使いください。実際の災害時には使用せず、安全確保と公的情報を優先してください。'
 
 
@@ -27,7 +27,7 @@ def stage(root, out):
     raw = (root / 'release-manifest.json').read_bytes()
     manifest = json.loads(raw)
     if hashlib.sha256(raw).hexdigest() != SOURCE_SHA256:
-        raise ValueError('Trial approval applies only to the exact RC7 source manifest.')
+        raise ValueError('Trial approval applies only to the exact RC8 source manifest.')
     if manifest['version'] != BASE_VERSION or manifest['status'] != 'unapproved-release-candidate':
         raise ValueError('Unexpected trial source status.')
     if set(manifest['sha256']) != FILES:
@@ -50,10 +50,10 @@ def stage(root, out):
         html = file.read_text(encoding='utf-8')
         html = replace_once(html, '<head>', '<head><meta name="robots" content="noindex,nofollow">')
         if name == 'index.html':
-            html = replace_once(html, '教材試作 v1.0候補 RC7', '試験公開版 RC7')
+            html = replace_once(html, '教材試作 v1.0候補 RC8', '試験公開版 RC8')
             html = replace_once(html, '<aside class="notice">', '<aside class="notice"><strong>' + NOTICE + '</strong> ')
         else:
-            html = replace_once(html, 'ローカル公開候補 v1.0.0-rc7（正式公開前）', '試験公開版 v1.0.0-rc7（正式版ではありません）')
+            html = replace_once(html, 'ローカル公開候補 v1.0.0-rc8（正式公開前）', '試験公開版 v1.0.0-rc8（正式版ではありません）')
             html = replace_once(html, '<aside class="intro-note">', '<aside class="intro-note"><p><strong>' + NOTICE + '</strong></p>')
         file.write_text(html, encoding='utf-8')
     worker = out / 'sw.js'

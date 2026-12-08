@@ -31,3 +31,5 @@ User requested easier goal-based navigation. Six purpose groups expose 16 direct
 
 ## RC7 supervised trial update
 User requested movable color tiles and favicon. RC7 uses 19 runtime files; the exact staged preview and source manifest are hash-verified, and the added 12 optional timeline cards are not counted as independently reviewed. RC5's 49-question review remains 0/49. Do not treat placement feedback as an actual evacuation decision. Final release gate remains closed. References checked 2026-12-08: https://www.jma.go.jp/jma/kishou/know/bosai/keiho-update2026/ and https://www.cgr.mlit.go.jp/kasen/mytimeline/index.htm and https://www.gov-online.go.jp/article/202607/entry-11422.html .
+
+RC8: fix immediate navigation scroll after RC7 UI test failure; align level 2/3/4/5 heading colors to yellow/red/purple/black per https://www.jma.go.jp/jma/kishou/know/bosai/alertlevel.html ; action card category colors remain independent. Candidate approval status unchanged.
