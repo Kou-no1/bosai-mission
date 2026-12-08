@@ -38,5 +38,25 @@ function courseStatus(state,data,item){
 }
 function courseOverview(state,data,items){const rows=items.map(item=>courseStatus(state,data,item));return {rows,done:rows.filter(r=>r.done).length,total:rows.length,next:rows.findIndex(r=>!r.done)};}
 
-const engine={courseStatus,courseOverview,COURSE_MANUAL_KEYS,recordEarth,updateClassVotes,recordStorm,KEY,PREVIOUS_KEY,V2_KEY,LEGACY_KEY,VERSION,blank,validate,load,save,checkTimeline,stockWater};if(typeof module!=='undefined')module.exports=engine;else root.BOSAI_ENGINE=engine;
+
+/* Read-only recommendations from existing records; no schema changes. */
+function courseResumeActions(state,data,item){
+ const key=item?.[1],extra=item?.[4];
+ if(extra)return [extra];
+ if(key==='lab:research'||key==='nav:inquiry'){
+   const qs=key==='lab:research'?data.research:data.inquiry,answers=key==='lab:research'?state.research:state.inquiry;
+   const i=qs.findIndex(q=>!q.choices.some(c=>c.safe&&c.id===answers?.[q.id]));
+   return [(key==='lab:research'?'research:':'inq:')+(i<0?0:i)];
+ }
+ if(key==='lab:mechanism'&&data.mechanisms.some(m=>state.mechanisms?.[m.id]===true)){
+   const m=data.mechanisms.find(m=>state.mechanisms?.[m.id]!==true);
+   return m?['model-open:'+m.id]:[];
+ }
+ if(key==='lab:earth'&&data.earthLabs.some(l=>l.steps.some(q=>state.earthLab?.passed?.[l.id+':'+q.id]===true))){
+   for(const l of data.earthLabs){const i=l.steps.findIndex(q=>state.earthLab?.passed?.[l.id+':'+q.id]!==true);if(i>=0)return ['earth-open:'+l.id,'earth-step:'+i];}
+ }
+ return [];
+}
+
+const engine={courseResumeActions,courseStatus,courseOverview,COURSE_MANUAL_KEYS,recordEarth,updateClassVotes,recordStorm,KEY,PREVIOUS_KEY,V2_KEY,LEGACY_KEY,VERSION,blank,validate,load,save,checkTimeline,stockWater};if(typeof module!=='undefined')module.exports=engine;else root.BOSAI_ENGINE=engine;
 })(globalThis);
