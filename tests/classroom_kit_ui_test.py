@@ -29,7 +29,7 @@ def verify_classroom_kit(page):
 
     page.locator('nav [data-nav=guide]').click()
     page.locator('.teacher-guide [data-action="lab:lesson"]').click()
-    expect(page.locator('.lesson-grid .lesson-card')).to_have_count(5)
+    expect(page.locator('.lesson-grid .lesson-card')).to_have_count(8)
     page.locator('[data-action="lesson-grade:4"]').click()
     expect(page.locator('.lesson-grid .lesson-card')).to_have_count(2)
     page.locator('[data-action="lesson-topic:earth"]').click()

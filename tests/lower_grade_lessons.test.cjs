@@ -1,0 +1,8 @@
+const test=require('node:test'),assert=require('node:assert/strict'),D=require('../data/content.js'),E=require('../engine.js');
+test('three additional grade-specific lesson plans reuse known scenarios and original data',()=>{
+ const ids=['grade1-safety','grade2-road','grade3-fire'];assert.equal(D.lessons.length,8);assert.equal(new Set(D.lessons.map(l=>l.id)).size,8);
+ for(const id of ids){const l=D.lessons.find(x=>x.id===id),p=l.picturePaper;assert.equal(l.stages.reduce((s,x)=>s+x.minutes,0),45);assert.equal(l.prompts.length,3);assert.equal(l.answers.length,3);assert.ok(l.criteria.length===3&&l.goal&&l.prep);assert.ok(D.discoveries.some(s=>s.id===p.scene));assert.ok(D.sceneMedia[p.scene]);const m=D.missions.find(x=>x.id===p.mission),q=m.steps.find(x=>x.id===p.question);assert.ok(q);assert.equal(q.choices.filter(c=>c.safe).length,1);assert.ok(D.easyMissions[m.id].steps[q.id]);for(const sid of l.sourceIds)assert.ok(D.sources[sid],id+':'+sid);for(const s of l.stages){assert.ok(s.teacher&&s.activity&&s.label);const [kind,v]=s.action.split(':');if(kind==='lesson-scene')assert.ok(D.discoveries.some(x=>x.id===v));else if(kind==='lesson-project'||kind==='lesson-mission')assert.ok(D.missions.some(x=>x.id===v));else if(kind==='lesson-book')assert.ok(D.encyclopedia.some(x=>x.id===v));else assert.equal(kind,'worksheet-open');}}
+ assert.deepEqual(E.filterLessons(D.lessons,'1').map(l=>l.id),[ids[0]]);assert.deepEqual(E.filterLessons(D.lessons,'2').map(l=>l.id),[ids[1]]);assert.deepEqual(E.filterLessons(D.lessons,'3','fire').map(l=>l.id),[ids[2]]);
+ assert.match(D.missions.find(m=>m.id==='fire-home').steps.find(q=>q.id==='call').choices.find(c=>c.safe).reason,/自分で119番/);
+ assert.equal(D.actions.length,18);
+});

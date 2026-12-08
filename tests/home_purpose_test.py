@@ -28,7 +28,7 @@ def verify_home(page):
         assert page.locator('.home-purpose-card').count() == 0, ('route did not render',action)
         if nav == 'guide':
             assert page.locator('.teacher-guide').is_visible(), action
-            assert page.locator('.guide-courses article').count() == 5
+            assert page.locator('.guide-courses article').count() == 8
         if lab:
             assert page.locator(f'.lab-subjects [data-action="lab:{lab}"]').get_attribute('aria-pressed') == 'true', action
         page.wait_for_function('window.scrollY < 12',timeout=3000)

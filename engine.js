@@ -65,7 +65,10 @@ const LESSON_META={
  social:{grades:['4','5'],topic:'map',media:'town'},
  integrated:{grades:['5','6','junior'],topic:'plan',media:'room'},
  'earth-science':{grades:['6'],topic:'earth',media:'geo-fault'},
- 'local-inquiry':{grades:['4','5','6'],topic:'map',media:'geo-coast'}
+ 'local-inquiry':{grades:['4','5','6'],topic:'map',media:'geo-coast'},
+ 'grade1-safety':{grades:['1'],topic:'life',media:'room'},
+ 'grade2-road':{grades:['2'],topic:'rain',media:'road'},
+ 'grade3-fire':{grades:['3'],topic:'fire',media:'school'}
 };
 function filterLessons(lessons,grade='all',topic='all'){return lessons.filter(l=>{const m=LESSON_META[l.id];return (grade==='all'||m?.grades.includes(grade))&&(topic==='all'||m?.topic===topic);});}
 
