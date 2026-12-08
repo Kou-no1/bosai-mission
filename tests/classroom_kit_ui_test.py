@@ -44,7 +44,8 @@ def verify_classroom_kit(page):
     for width in (320,375,390,768,1024,1440):
         page.set_viewport_size({'width':width,'height':900})
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),width
-        assert page.locator('.lesson-filter,.lesson-filter-reset,.lesson-catalog-card').evaluate_all('els=>els.every(e=>e.getBoundingClientRect().width>=48&&e.getBoundingClientRect().height>=48)'),width
+        small=page.locator('.lesson-filter,.lesson-filter-reset,.lesson-catalog-card').evaluate_all('els=>els.map(e=>({label:e.textContent.trim(),w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height})).filter(e=>e.w<48||e.h<48)')
+        assert not small,(width,small)
     page.locator('.lesson-search [data-action=lesson-filter-reset]').click()
     page.locator('[data-action="lesson-select:integrated"]').click()
     page.locator('[data-action=worksheet-open]').click()
