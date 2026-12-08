@@ -27,7 +27,9 @@ def verify_home(page):
         assert page.locator(f'nav [data-nav="{nav}"]').get_attribute('aria-current') == 'page', action
         if lab:
             assert page.locator(f'.lab-subjects [data-action="lab:{lab}"]').get_attribute('aria-pressed') == 'true', action
-        assert page.evaluate('window.scrollY') < 12, action
+        page.wait_for_function('window.scrollY < 12',timeout=3000)
+        page.evaluate('()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))')
+        assert page.evaluate('window.scrollY') < 12, (action,page.evaluate('window.scrollY'))
     home()
     for easy in (False, True):
         if easy:
