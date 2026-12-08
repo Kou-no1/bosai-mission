@@ -22,11 +22,159 @@ function applyNavigationRuby(){if(state.settings.level!=='easy')return;const wal
 function missionText(m,q){const easy=state.settings.level==='easy'&&D.easyMissions[m?.id];const row=easy?.steps?.[q?.id];return {title:easy?.title||m?.title||'',context:easy?.context||m?.context||'',question:row?.[0]||q?.question||'',choices:row?.[1]||{}};}
 function speechText(element){const c=element.cloneNode(true);c.querySelectorAll('rt,rp,input,textarea,select,canvas,script,style,[hidden],.reading-tools,.print-only,details:not([open]),[aria-hidden=true]').forEach(x=>x.remove());const choice=/^(answer|research-answer|storm-answer|earth-answer|model-answer|book-answer|map-answer):/;c.querySelectorAll('button').forEach(b=>{if(choice.test(b.dataset.action||'')){b.replaceWith(document.createTextNode('。選択肢：'+b.textContent.trim()+'。'));}else b.remove()});return c.innerText||c.textContent||'';}
 function screenReadBar(){return `<div class="reading-tools no-print" role="group" aria-label="読み上げと表示設定">${btn(state.settings.level==='easy'?'標準の表示':'やさしい表示','toggle-easy','',`aria-pressed="${state.settings.level==='easy'}"`)}${btn('画面を読み上げる','read-screen')}${btn('読み上げを止める','stop-speech')}</div>`;}
-function readScreen(){if(route==='mission'&&mission){const q=mission.steps[step],t=missionText(mission,q),c=q.choices.find(x=>x.id===answer);speak([t.title,step===0?t.context:'',t.question,...q.choices.map(x=>t.choices[x.id]||x.text),c?.reason||'',c?q.principle:''].filter(Boolean).join('。'));return;}if(route==='lab'&&labTab==='book'&&bookId){const q=D.encyclopedia.find(x=>x.id===bookId);if(q){speak([q.title,state.settings.level==='easy'?q.easy:q.standard,q.action,q.condition,q.question,...q.options,bookAnswer===null?'':q.reason].join('。'));return;}}const text=speechText(main).trim().replace(/\s+/g,' ');if(text)speak(text);}
+function readScreen(){if(route==='home'){speak(['今日は、何を学びたい？',...homePurposes.map(g=>[g.title,g.desc,...g.items.map(([name,,desc])=>name+'。'+desc)].join('。'))].join('。'));return;}if(route==='mission'&&mission){const q=mission.steps[step],t=missionText(mission,q),c=q.choices.find(x=>x.id===answer);speak([t.title,step===0?t.context:'',t.question,...q.choices.map(x=>t.choices[x.id]||x.text),c?.reason||'',c?q.principle:''].filter(Boolean).join('。'));return;}if(route==='lab'&&labTab==='book'&&bookId){const q=D.encyclopedia.find(x=>x.id===bookId);if(q){speak([q.title,state.settings.level==='easy'?q.easy:q.standard,q.action,q.condition,q.question,...q.options,bookAnswer===null?'':q.reason].join('。'));return;}}const text=speechText(main).trim().replace(/\s+/g,' ');if(text)speak(text);}
 
 function downloadJson(text,name){const url=URL.createObjectURL(new Blob([text],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function saveReplacement(next){try{if(!E.save(localStorage,next)){status.textContent='端末に保存できません。元の学習記録は変更していません。';return false}}catch{status.textContent='端末に保存できません。元の学習記録は変更していません。';return false}state=next;locked=false;loaded={state,error:null};status.textContent='';return true;}
-function home(){return `<section class="hero"><div><p class="eyebrow">LIFE SKILLS / S05</p><h1>そのとき、<br>きみはどうする？</h1><p>災害が起きる前に考えよう。<br>見つける・調べる・判断する。命を守る力を育てる防災教材。</p>${btn('防災ミッションを始める','nav:mission','primary')}</div><figure class="hero-picture"><img src="assets/town.webp" alt="${esc(D.sceneMedia.town.alt)}" width="883" height="440" fetchpriority="high"><figcaption>架空の町・生成イラスト</figcaption></figure></section>${pathPicker()}<h2 class="feature-title">おすすめの特集</h2><div class="feature-grid"><section class="storm-feature"><div><p class="eyebrow">小5 / 理科・算数・社会・総合</p><h2>台風接近シミュレーター</h2><p>台風の動き・上流の雨・川の水位を観察し、家族の行動を考えよう。</p><p class="chip">${state.storm.passed.length} / ${D.storm.steps.length} 場面を確認済み</p></div>${btn('台風の接近を体験する','lab:storm','primary')}</section><section class="earth-feature"><div><p class="eyebrow">小6・中学 / 理科・社会</p><h2>大地の変化・防災研究室</h2><p>地震・津波・火山・土砂災害。12の資料を比較し、自然現象と命を守る判断をつなげよう。</p><span class="chip">${Object.keys(state.earthLab.passed).length} / 12 課題を確認済み</span></div>${btn('大地を研究する','lab:earth','primary')}</section><section class="model-feature"><img src="assets/geo-fault.webp" alt="" width="860" height="428" loading="lazy"><div><p class="eyebrow">小6・中学 / 理科</p><h2>自然現象の仕組み</h2><p>地震・津波・火山・雨水。4段階の模式図で土地の変化を観察しよう。</p><span class="chip">${Object.keys(state.mechanisms).length} / 4 テーマ確認済み</span>${btn('仕組みを観察する','lab:mechanism','primary')}</div></section><section class="lesson-feature"><div><p class="eyebrow">先生・保護者向け / 授業で使う</p><h2>45分で防災を探究しよう</h2><p>理科・社会・総合の授業コース、配布ワークシート、電子黒板での話し合い。</p></div>${btn('授業コースを見る','lab:lesson','primary')}</section></div><h2>すべての教材</h2><div class="grid"><button class="mode" data-nav="mission"><span class="tag">判断する</span><strong>防災ミッション</strong><p>地震・火災・大雨。学校、自宅、通学路の9つの場面。</p><small>${Object.keys(state.completed).length} / ${D.missions.length} 場面を学習済み</small></button><button class="mode" data-nav="inquiry"><span class="tag">調べる</span><strong>教科をつなぐ探究</strong><p>雨量グラフ、計算、地図、理由の説明、家族の備え。</p></button><button class="mode" data-nav="timeline"><span class="tag">計画する</span><strong>マイ・タイムライン</strong><p>行動カードを置いて、大雨時の行動計画を作る。</p></button><button class="mode" data-action="lab:research"><img class="mode-image" src="assets/road.webp" alt="" width="883" height="440" loading="lazy"><span class="tag">理科・算数</span><strong>豪雨研究室</strong><p>雨量と水位の変化を比較しよう。</p></button><button class="mode" data-action="lab:discovery"><img class="mode-image" src="assets/room.webp" alt="" width="883" height="439" loading="lazy"><span class="tag">見つける</span><strong>防災探偵</strong><p>イラストをタップして、危険の理由を調べよう。</p></button><button class="mode" data-action="lab:map"><img class="mode-image" src="assets/town.webp" alt="" width="883" height="440" loading="lazy"><span class="tag">社会・総合</span><strong>防災マップ</strong><p>架空の町を見て、避難先を考える。</p></button><button class="mode" data-action="lab:stock"><span class="tag">算数・家庭科</span><strong>備蓄研究室</strong><p>人数や日数から水の備蓄量を計算。</p></button><button class="mode" data-action="lab:family"><span class="tag">家族と学ぶ</span><strong>家族の防災会議</strong><p>家族の備えを確認し、災害ごとの計画を話し合う。</p></button><button class="mode" data-action="lab:class"><span class="tag">授業</span><strong>授業モード</strong><p>電子黒板で場面を提示して話し合う。</p></button><button class="mode" data-action="lab:book"><span class="tag">知る・復習する</span><strong>防災図鑑</strong><p>7種類の災害の仕組みと命を守る行動。</p><small>${Object.keys(state.book).length} / ${D.encyclopedia.length} テーマ学習済み</small></button><button class="mode" data-action="lab:region"><span class="tag">地域を調べる</span><strong>地域防災探究</strong><p>全国47都道府県の公式リンク。8種類の災害を調べ、調査ノートにまとめよう。</p></button></div><div class="panel"><h3>自分に合う読み方</h3><p class="muted">説明の表示を選べます。図鑑ではやさしい説明・標準・発展を切り替えられます。ほかの画面は大きな文字と出典表示に対応します。</p>${levelButtons()}</div>`;}
+const homePurposes=[
+ {
+  "id": "protect",
+  "label": "命を守る",
+  "title": "危険に気づき、身を守りたい",
+  "desc": "絵や場面を見て、自分ならどうするか考えよう。",
+  "subject": "生活・特別活動",
+  "media": "room",
+  "items": [
+   [
+    "防災探偵",
+    "lab:discovery",
+    "絵から危険を見つける"
+   ],
+   [
+    "防災ミッション",
+    "nav:mission",
+    "地震・火災・大雨での行動を選ぶ"
+   ],
+   [
+    "防災図鑑",
+    "lab:book",
+    "7種類の災害を知る"
+   ]
+  ]
+ },
+ {
+  "id": "rain",
+  "label": "雨・台風",
+  "title": "台風や大雨を調べたい",
+  "desc": "雨量と川の水位、台風の変化を読み取ろう。",
+  "subject": "5年理科・算数",
+  "media": "road",
+  "items": [
+   [
+    "台風接近シミュレーター",
+    "lab:storm",
+    "6つの時点で行動を考える"
+   ],
+   [
+    "豪雨研究室",
+    "lab:research",
+    "雨量と水位のグラフを比べる"
+   ],
+   [
+    "教科をつなぐ探究",
+    "nav:inquiry",
+    "5教科の課題に挑戦"
+   ]
+  ]
+ },
+ {
+  "id": "earth",
+  "label": "大地の変化",
+  "title": "地震・津波・火山を学びたい",
+  "desc": "自然現象が起こる仕組みと土地の変化を観察しよう。",
+  "subject": "6年理科・中学",
+  "media": "geo-fault",
+  "items": [
+   [
+    "自然現象の仕組み",
+    "lab:mechanism",
+    "4テーマの模式図を観察"
+   ],
+   [
+    "大地の変化研究室",
+    "lab:earth",
+    "12の資料比較課題"
+   ]
+  ]
+ },
+ {
+  "id": "town",
+  "label": "まちの防災",
+  "title": "自分の住む地域を調べたい",
+  "desc": "地形や地図から、避難先や地域の備えを考えよう。",
+  "subject": "社会・総合",
+  "media": "town",
+  "items": [
+   [
+    "防災マップ",
+    "lab:map",
+    "架空の町で避難先を考える"
+   ],
+   [
+    "地域防災探究",
+    "lab:region",
+    "公式地図・47都道府県の資料"
+   ]
+  ]
+ },
+ {
+  "id": "plan",
+  "label": "避難計画・備え",
+  "title": "家族と防災の計画を作りたい",
+  "desc": "いつ行動するか、何を備えるかを家族と考えよう。",
+  "subject": "総合・家庭科",
+  "media": "geo-coast",
+  "items": [
+   [
+    "マイ・タイムライン",
+    "nav:timeline",
+    "大雨の行動カードを並べる"
+   ],
+   [
+    "備蓄研究室",
+    "lab:stock",
+    "水の備蓄量を計算"
+   ],
+   [
+    "家族の防災会議",
+    "lab:family",
+    "備えのチェックと家庭計画"
+   ]
+  ]
+ },
+ {
+  "id": "teach",
+  "label": "先生・保護者",
+  "title": "授業や家庭学習で使いたい",
+  "desc": "授業の準備や、みんなで考える活動に使おう。",
+  "subject": "教員・保護者向け",
+  "media": "school",
+  "items": [
+   [
+    "授業コース・印刷教材",
+    "lab:lesson",
+    "45分の授業案とワークシート"
+   ],
+   [
+    "電子黒板・授業モード",
+    "lab:class",
+    "場面を提示して話し合う"
+   ],
+   [
+    "使い方・学習記録・設定",
+    "nav:guide",
+    "出典、保存、表示設定"
+   ]
+  ]
+ }
+];
+let homePathOpen=false;
+
+function home(){
+ return `<section class="home-intro"><div><p class="eyebrow">防災ミッション / 学習の入り口</p><h1>今日は、何を学びたい？</h1><p>やりたいことを選んで、すぐに学習を始めよう。</p></div><figure class="hero-picture home-picture"><img src="assets/town.webp" alt="${esc(D.sceneMedia.town.alt)}" width="883" height="440" fetchpriority="high"><figcaption>架空の町・生成イラスト</figcaption></figure></section>
+ <section class="home-goals" aria-labelledby="home-goals-title"><div class="home-section-heading"><h2 id="home-goals-title">目的からえらぶ</h2><p>教材のボタンを押すと、その学習が開きます。</p></div><div class="home-purpose-grid">${homePurposes.map(g=>`<article class="home-purpose-card" data-purpose="${g.id}" aria-labelledby="purpose-${g.id}"><div class="home-purpose-head"><div class="home-purpose-copy"><span class="home-purpose-tag">${esc(g.label)}</span><h3 id="purpose-${g.id}">${esc(g.title)}</h3><p>${esc(g.desc)}</p><small>${esc(g.subject)}</small></div><img src="assets/${g.media}.webp" alt="" width="860" height="428" loading="lazy"></div><div class="home-purpose-links">${g.items.map(([name,action,desc],i)=>`<button class="home-purpose-link${i===0?' home-purpose-first':''}" data-action="home-go:${action}"><span><strong>${esc(name)}</strong><small>${esc(desc)}</small></span><span class="home-go-arrow" aria-hidden="true">›</span></button>`).join('')}</div></article>`).join('')}</div></section>
+ <details class="home-paths"${homePathOpen?' open':''}><summary>学年別のおすすめコースを見る <span>小1・2〜中学生 / 家庭 / 先生</span></summary>${pathPicker()}</details><section class="panel home-more"><h2>読みやすさ・学習記録</h2><p>自分に合う表示に変えたり、この端末の学習記録を確認したりできます。</p>${levelButtons()}<div class="flex">${btn('学習記録・出典・使い方','nav:guide')}</div></section>`;
+}
 function levelButtons(){return `<div class="flex">${[['easy','やさしく（文字大・図鑑）'],['standard','標準'],['advanced','発展（出典）']].map(([id,label])=>btn(label,'level:'+id,'',`aria-pressed="${state.settings.level===id}"`)).join('')}</div>`;}
 function missionList(){const cards=D.missions.filter(m=>(hazard==='all'||m.hazard===hazard)&&(place==='all'||m.place===place));return `<h1>防災ミッション</h1><p class="muted">学びたい災害と場所を選ぼう。何度でも考え直せるよ。</p><div class="panel"><h3>災害を選ぶ</h3><div class="flex">${[['all','すべて'],...Object.entries(h)].map(([id,t])=>btn(t,'hazard:'+id,'',`aria-pressed="${hazard===id}"`)).join('')}</div><h3 style="margin-top:17px">場所を選ぶ</h3><div class="flex">${[['all','すべて'],['学校','学校'],['自宅','自宅'],['通学路','通学路']].map(([id,t])=>btn(t,'place:'+id,'',`aria-pressed="${place===id}"`)).join('')}</div></div><div class="grid">${cards.map(m=>`<button class="mode" data-action="start:${m.id}"><span class="tag">${h[m.hazard]} / ${m.place}</span><strong>${esc(missionText(m).title)}</strong><p>${esc(m.subjects.join('・'))}</p><small>${state.completed[m.id]?'学習済み・もう一度':'未学習'} ｜ ${m.steps.length}問</small></button>`).join('')||'<p>この条件の場面はありません。</p>'}</div>`;}
 function choiceMarkup(q,selected){const salt=(mission?.id||"inquiry")+q.id;const offset=[...salt].reduce((n,c)=>n+c.charCodeAt(0),0)%q.choices.length;const ordered=[...q.choices.slice(offset),...q.choices.slice(0,offset)];return `<div class="choices">${ordered.map((c,i)=>btn(`<span>${String.fromCharCode(65+i)}</span>${esc(mission?missionText(mission,q).choices[c.id]||c.text:c.text)}`,'answer:'+c.id,'choice',`aria-pressed="${selected===c.id}" ${selected?'disabled':''}`)).join('')}</div>`;}
@@ -133,8 +281,9 @@ function labView(){const views={mechanism:mechanismView,earth:earthView,storm:st
 function labAction(key,v){if(localAction(key,v))return true;if(modelAction(key,v))return true;if(earthAction(key,v))return true;if(lessonAction(key,v))return true;switch(key){case'lab':if(!labRoutes.some(r=>r[0]===v))return false;stopModel();labTab=v;route='lab';if(v==='mechanism'){modelId=null;modelStep=0;modelAnswer=null;modelSeen=new Set();}if(v==='earth'){earthId=null;earthIndex=0;earthObserved=0;earthFeedback=null;}if(v==='lesson')worksheetOpen=false;if(v==='family')localMode='checks';if(v==='class')classRevealed=false;if(v==='book'){bookId=null;bookAnswer=null}if(v==='storm'){stormIndex=state.storm.passed.length;stormFeedback=null}break;case'storm-index':{const i=Number(v);if(!Number.isInteger(i)||i<0||i>state.storm.passed.length||i>D.storm.steps.length)return true;stormIndex=i;stormFeedback=null;break;}case'storm-answer':{if(stormFeedback!==null||!E.recordStorm(state.storm,stormIndex,v,D))return true;stormFeedback=v;save();break;}case'storm-retry':stormFeedback=null;break;case'storm-next':if(stormIndex>=D.storm.steps.length||stormIndex>=state.storm.passed.length)return true;stormIndex++;stormFeedback=null;break;case'storm-speak':{const q=D.storm.steps[stormIndex];if(q)speak(`${q.time}。${q.info}。${q.notice}。${q.question}。${q.choices.map(c=>c.text).join('。')}`);return true;}case'book-open':if(!D.encyclopedia.some(q=>q.id===v))return true;bookId=v;bookAnswer=null;break;case'book-list':bookId=null;bookAnswer=null;break;case'book-retry':bookAnswer=null;break;case'book-speak':{const q=D.encyclopedia.find(x=>x.id===bookId);if(q)speak(`${q.title}。${state.settings.level==='easy'?q.easy:q.standard}。${q.action}。${q.condition}。${q.question}`);return true;}case'book-answer':{const q=D.encyclopedia.find(x=>x.id===bookId),i=Number(v);if(!q||bookAnswer!==null||!Number.isInteger(i)||i<0||i>=q.options.length)return true;bookAnswer=i;if(i===q.correct){state.book[q.id]=true;save()}break;}case'region-group':{const i=Number(v);if(!Number.isInteger(i)||!D.prefectureGroups[i])return true;regionGroup=i;prefecture=null;break;}case'pref':if(!D.prefectureGroups[regionGroup][1].includes(v))return true;prefecture=v;break;case'research':researchIndex=Number(v);researchFeedback=null;break;case'research-answer':if(researchFeedback)return true;researchFeedback=v;state.research[D.research[researchIndex].id]=v;save();break;case'research-retry':researchFeedback=null;break;case'discovery':discoveryIndex=Number(v);selectedTile=null;break;case'photo-tile':case'tile':{const sc=D.discoveries[discoveryIndex];if(!sc.tiles.some(t=>t.id===v))return true;selectedTile=v;state.discovery[sc.id]=[...new Set([...(state.discovery[sc.id]||[]),v])];save();break;}case'map-cell':mapCell=v;break;case'map-answer':if(mapFeedback)return true;mapFeedback=v;state.mapAnswer=v;save();break;case'map-retry':mapFeedback=null;break;case'people':state.stock.people=Number(v);save();break;case'days':state.stock.days=Number(v);save();break;case'family':case'bag':if(state[key][v])delete state[key][v];else state[key][v]=true;save();break;case'class-prev':classIndex=Math.max(0,classIndex-1);classRevealed=false;break;case'class-next':classIndex=Math.min(D.missions.length-1,classIndex+1);classRevealed=false;break;case'class-reveal':classRevealed=!classRevealed;break;default:return false;}render();const f=['storm-answer','research-answer','map-answer','tile','photo-tile','book-answer','map-cell','class-reveal'].includes(key)?main.querySelector(key==='map-answer'?'.map-answer-feedback':'.feedback'):null;if(f){f.tabIndex=-1;f.focus()}else {const b=[...main.querySelectorAll('[data-action]')].find(b=>b.dataset.action===(v?`${key}:${v}`:key));(b||main).focus()}return true;}
 
 function render(){const ws=route==='lab'&&labTab==='lesson'&&worksheetOpen;document.body.classList.toggle('printing-local',route==='lab'&&(labTab==='region'&&!!prefecture||labTab==='family'&&localMode==='family'));document.body.classList.toggle('projecting',route==='lab'&&labTab==='class'&&classProject);document.body.classList.toggle('printing-worksheet',ws);let pageStyle=document.getElementById('worksheet-page-style');if(!pageStyle){pageStyle=document.createElement('style');pageStyle.id='worksheet-page-style';document.head.append(pageStyle)}pageStyle.textContent=ws?'@page { size: '+paperSize+' portrait; margin: 12mm; }':'';document.body.classList.toggle('mono',state.settings.mono);document.body.classList.toggle('easy',state.settings.level==='easy');document.querySelectorAll('nav [data-nav]').forEach(b=>{const yes=b.dataset.nav===(route==='done'?'mission':route);if(yes)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});main.innerHTML=route==='home'?home():route==='mission'?missionView():route==='done'?missionDone():route==='inquiry'?inquiryView():route==='timeline'?timelineView():route==='lab'?labView():guide();main.insertAdjacentHTML('afterbegin',screenReadBar());paintMechanisms();applyNavigationRuby();}
-function action(a){const colon=a.indexOf(':'),key=colon<0?a:a.slice(0,colon),v=colon<0?'':a.slice(colon+1);if(!['read-screen','speak','book-speak','stop-speech'].includes(key)&&'speechSynthesis'in window)speechSynthesis.cancel();if(labAction(key,v))return;switch(key){case'path':if(!learningPaths.some(p=>p.id===v))return;learningPath=v;render();main.querySelector('[data-action="path:'+v+'"]')?.focus();return;case'path-go':{const p=learningPaths.find(x=>x.id===learningPath);const item=p?.steps[Number(v)];if(!item)return;action(item[1]);window.scrollTo(0,0);return;}case'path-reading':state.settings.level=state.settings.level==='easy'?'standard':'easy';save();render();main.querySelector('[data-action=path-reading]')?.focus();return;case'guide-lesson':action('lab:lesson');action('lesson-select:'+v);return;case'nav':return nav(v);case'level':if(!['easy','standard','advanced'].includes(v))return;state.settings.level=v;save();break;case'mono':state.settings.mono=!state.settings.mono;save();break;case'hazard':hazard=v;break;case'place':place=v;break;case'start':mission=D.missions.find(m=>m.id===v);step=0;answer=null;route='mission';break;case'mission-list':mission=null;answer=null;route='mission';break;case'answer':if(route==='mission'&&mission&&!answer)answer=v;else if(route==='inquiry'&&!inqFeedback){inqFeedback=v;state.inquiry[D.inquiry[inq].id]=v;save();}break;case'retry':answer=null;inqFeedback=null;break;case'next':if(!mission||!mission.steps[step].choices.some(c=>c.id===answer&&c.safe))return;if(step===mission.steps.length-1){state.completed[mission.id]=true;save();route='done'}else{step++;answer=null;}break;case'inq':inq=Number(v);inqFeedback=null;break;case'action':selection=v;checked=false;break;case'stage':if(selection){state.timeline[selection]=v;selection=null;checked=false;save()}break;case'remove':if(selection){delete state.timeline[selection];selection=null;checked=false;save()}break;case'check':checked=true;break;case'print':window.print();return;case'speak':readScreen();return;case'read-screen':readScreen();return;case'stop-speech':if('speechSynthesis'in window)speechSynthesis.cancel();return;case'toggle-easy':state.settings.level=state.settings.level==='easy'?'standard':'easy';save();render();main.querySelector('[data-action=toggle-easy]')?.focus();return;case'export':downloadJson(JSON.stringify(state,null,2),'bosai-mission-backup.json');return;case'export-original':if(locked&&loaded.raw!==undefined)downloadJson(loaded.raw,'bosai-mission-original.json');return;case'import':document.querySelector('#import-file').click();return;case'reset':if(!confirm('この端末の防災ミッションの学習記録を初期化しますか？ 必要なら先にバックアップしてください。'))return;if(!saveReplacement(E.blank()))return;for(const k of [E.PREVIOUS_KEY,E.V2_KEY,E.LEGACY_KEY]){try{localStorage.removeItem(k)}catch{status.textContent='現在の学習記録は初期化しましたが、旧版の記録を消去できませんでした。'}}break;default:return;}render();if(key==='answer'){const f=main.querySelector('.feedback');if(f){f.tabIndex=-1;f.focus()}}else if(key==='action'){const b=main.querySelector(`[data-action="action:${v}"]`);b?.focus()}else if(key==='stage'||key==='remove'){main.querySelector('.action-list button')?.focus()}else main.focus();}
+function action(a){const colon=a.indexOf(':'),key=colon<0?a:a.slice(0,colon),v=colon<0?'':a.slice(colon+1);if(!['read-screen','speak','book-speak','stop-speech'].includes(key)&&'speechSynthesis'in window)speechSynthesis.cancel();if(labAction(key,v))return;switch(key){case'home-go':{if(!homePurposes.some(g=>g.items.some(i=>i[1]===v)))return;if(v==='nav:mission'){hazard='all';place='all'}action(v);main.focus();window.scrollTo(0,0);return;}case'path':homePathOpen=true;if(!learningPaths.some(p=>p.id===v))return;learningPath=v;render();main.querySelector('[data-action="path:'+v+'"]')?.focus();return;case'path-go':{const p=learningPaths.find(x=>x.id===learningPath);const item=p?.steps[Number(v)];if(!item)return;action(item[1]);window.scrollTo(0,0);return;}case'path-reading':homePathOpen=true;state.settings.level=state.settings.level==='easy'?'standard':'easy';save();render();main.querySelector('[data-action=path-reading]')?.focus();return;case'guide-lesson':action('lab:lesson');action('lesson-select:'+v);return;case'nav':return nav(v);case'level':if(!['easy','standard','advanced'].includes(v))return;state.settings.level=v;save();break;case'mono':state.settings.mono=!state.settings.mono;save();break;case'hazard':hazard=v;break;case'place':place=v;break;case'start':mission=D.missions.find(m=>m.id===v);step=0;answer=null;route='mission';break;case'mission-list':mission=null;answer=null;route='mission';break;case'answer':if(route==='mission'&&mission&&!answer)answer=v;else if(route==='inquiry'&&!inqFeedback){inqFeedback=v;state.inquiry[D.inquiry[inq].id]=v;save();}break;case'retry':answer=null;inqFeedback=null;break;case'next':if(!mission||!mission.steps[step].choices.some(c=>c.id===answer&&c.safe))return;if(step===mission.steps.length-1){state.completed[mission.id]=true;save();route='done'}else{step++;answer=null;}break;case'inq':inq=Number(v);inqFeedback=null;break;case'action':selection=v;checked=false;break;case'stage':if(selection){state.timeline[selection]=v;selection=null;checked=false;save()}break;case'remove':if(selection){delete state.timeline[selection];selection=null;checked=false;save()}break;case'check':checked=true;break;case'print':window.print();return;case'speak':readScreen();return;case'read-screen':readScreen();return;case'stop-speech':if('speechSynthesis'in window)speechSynthesis.cancel();return;case'toggle-easy':state.settings.level=state.settings.level==='easy'?'standard':'easy';save();render();main.querySelector('[data-action=toggle-easy]')?.focus();return;case'export':downloadJson(JSON.stringify(state,null,2),'bosai-mission-backup.json');return;case'export-original':if(locked&&loaded.raw!==undefined)downloadJson(loaded.raw,'bosai-mission-original.json');return;case'import':document.querySelector('#import-file').click();return;case'reset':if(!confirm('この端末の防災ミッションの学習記録を初期化しますか？ 必要なら先にバックアップしてください。'))return;if(!saveReplacement(E.blank()))return;for(const k of [E.PREVIOUS_KEY,E.V2_KEY,E.LEGACY_KEY]){try{localStorage.removeItem(k)}catch{status.textContent='現在の学習記録は初期化しましたが、旧版の記録を消去できませんでした。'}}break;default:return;}render();if(key==='answer'){const f=main.querySelector('.feedback');if(f){f.tabIndex=-1;f.focus()}}else if(key==='action'){const b=main.querySelector(`[data-action="action:${v}"]`);b?.focus()}else if(key==='stage'||key==='remove'){main.querySelector('.action-list button')?.focus()}else main.focus();}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.nav)nav(b.dataset.nav);else if(b.dataset.action)action(b.dataset.action);});
+document.addEventListener('toggle',e=>{if(e.target.isConnected&&e.target.matches?.('.home-paths'))homePathOpen=e.target.open},true);
 document.addEventListener('input',e=>{if(e.target.dataset.localNote){const [mode,id]=e.target.dataset.localNote.split(':');if(!['research','family'].includes(mode))return;const fields=mode==='research'?D.regionFields:D.familyPlanFields;if(!fields.some(f=>f.id===id))return;const value=e.target.value.slice(0,120);draftFor(mode)[id]=value;const out=main.querySelector(`[data-local-print="${mode}:${id}"]`);if(out)out.textContent=value;return;}if(e.target.id==='reflection'){state.reflection=e.target.value.slice(0,400);const p=document.querySelector("#print-reflection");if(p)p.textContent=state.reflection;save()}});
 document.addEventListener('change',async e=>{if(e.target.id!=='import-file'||!e.target.files[0])return;try{if(e.target.files[0].size>1000000)throw Error('ファイルが大きすぎます');const next=E.validate(JSON.parse(await e.target.files[0].text()),D);if(!confirm('現在の学習記録をこのバックアップに置き換えますか？'))return;if(!saveReplacement(next))return;render();status.textContent='バックアップを読み込みました。';}catch(err){status.textContent='読み込めませんでした。現在の記録は変更していません。';}finally{e.target.value=''}});
 render();

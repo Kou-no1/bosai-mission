@@ -8,6 +8,7 @@ from threading import Thread
 from tempfile import TemporaryDirectory
 import os, shutil, sys, json
 from playwright.sync_api import sync_playwright
+from home_purpose_test import verify_home
 ROOT=Path(os.environ.get('BOSAI_SITE_ROOT',str(Path(__file__).resolve().parents[1]))).resolve()
 VERSION=json.loads((ROOT/'release-manifest.json').read_text(encoding='utf-8'))['version']
 FILES=['index.html','guide.html','style.css','data/content.js','engine.js','app.js','manifest.webmanifest','icon-192.png','icon-512.png','assets/room.webp','assets/school.webp','assets/road.webp','assets/town.webp','assets/geo-fault.webp','assets/geo-coast.webp','assets/geo-volcano.webp','assets/geo-slope.webp','sw.js']
@@ -31,6 +32,7 @@ with TemporaryDirectory() as tmp:
             pg.locator('h1').wait_for();pg.wait_for_function('!!navigator.serviceWorker.controller');pg.wait_for_function("document.querySelector('#connection-status').textContent.includes('準備済み')")
             keys=pg.evaluate('caches.keys()');oldkey=next(k for k in keys if k.endswith('qa-before'))
             assert pg.evaluate('async key=>(await (await caches.open(key)).keys()).length',oldkey)==18
+            verify_home(pg)
             pg.locator('nav [data-nav=mission]').click();pg.locator('[data-action="start:eq-school"]').click()
             pg.locator('[data-action="answer:desk"]').click();pg.locator('[data-action=next]').click()
             data=pg.evaluate('BOSAI_CONTENT.missions.find(m=>m.id==="eq-school").steps[1].choices.find(c=>c.safe).id');pg.locator(f'[data-action="answer:{data}"]').click();pg.locator('[data-action=next]').click()

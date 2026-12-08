@@ -1,0 +1,52 @@
+
+"""Purpose-first homepage acceptance checks, executed against the exact site."""
+def verify_home(page):
+    import re
+    expected = {
+        'nav:mission': ('mission', None),
+        'nav:inquiry': ('inquiry', None),
+        'nav:timeline': ('timeline', None),
+        'nav:guide': ('guide', None),
+        **{'lab:'+x: ('lab', x) for x in (
+            'discovery','book','storm','research','mechanism','earth','map',
+            'region','stock','family','lesson','class')}
+    }
+    home = lambda: page.locator('header .brand-button').click()
+    page.set_viewport_size({'width':1280,'height':900})
+    home()
+    assert page.locator('.home-purpose-card').count() == 6
+    buttons = page.locator('.home-purpose-link')
+    assert buttons.count() == 16
+    assert set(buttons.evaluate_all("els=>els.map(e=>e.dataset.action.slice(8))")) == set(expected)
+    for action, (nav, lab) in expected.items():
+        home()
+        button=page.locator(f'.home-purpose-link[data-action="home-go:{action}"]')
+        assert button.is_visible(), action
+        button.focus()
+        button.press('Enter')
+        assert page.locator(f'nav [data-nav="{nav}"]').get_attribute('aria-current') == 'page', action
+        if lab:
+            assert page.locator(f'.lab-subjects [data-action="lab:{lab}"]').get_attribute('aria-pressed') == 'true', action
+        assert page.evaluate('window.scrollY') < 12, action
+    home()
+    for easy in (False, True):
+        if easy:
+            page.locator('[data-action=toggle-easy]').click()
+            assert page.locator('.home-purpose-copy ruby').count() > 0
+        for width in (320,375,600,768,1024,1440):
+            page.set_viewport_size({'width':width,'height':900})
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), (width,easy)
+            assert page.locator('.home-purpose-link').evaluate_all('els=>els.every(e=>e.getBoundingClientRect().height>=44&&e.getBoundingClientRect().width>=44)'), (width,easy)
+            assert page.locator('.home-purpose-link').count() == 16
+        if easy:
+            page.locator('[data-action=toggle-easy]').click()
+    page.set_viewport_size({'width':1280,'height':900})
+    page.locator('.home-paths > summary').click()
+    page.locator('[data-action="path:grade5"]').click()
+    assert page.locator('.home-paths').get_attribute('open') is not None
+    page.locator('[data-action="path-go:2"]').click()
+    assert page.locator('nav [data-nav="timeline"]').get_attribute('aria-current')=='page'
+    home()
+    if page.locator('.home-paths').get_attribute('open') is not None:
+        page.locator('.home-paths > summary').click()
+    print('PASS purpose-first home: 6 groups, 16 direct keyboard routes, 12 viewport/easy checks, grade5 route')
