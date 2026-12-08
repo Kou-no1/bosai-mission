@@ -58,5 +58,16 @@ function courseResumeActions(state,data,item){
  return [];
 }
 
-const engine={courseResumeActions,courseStatus,courseOverview,COURSE_MANUAL_KEYS,recordEarth,updateClassVotes,recordStorm,KEY,PREVIOUS_KEY,V2_KEY,LEGACY_KEY,VERSION,blank,validate,load,save,checkTimeline,stockWater};if(typeof module!=='undefined')module.exports=engine;else root.BOSAI_ENGINE=engine;
+
+/* Lesson filters reproduce the existing grade labels, not a new curriculum classification. */
+const LESSON_META={
+ science:{grades:['5'],topic:'rain',media:'road'},
+ social:{grades:['4','5'],topic:'map',media:'town'},
+ integrated:{grades:['5','6','junior'],topic:'plan',media:'room'},
+ 'earth-science':{grades:['6'],topic:'earth',media:'geo-fault'},
+ 'local-inquiry':{grades:['4','5','6'],topic:'map',media:'geo-coast'}
+};
+function filterLessons(lessons,grade='all',topic='all'){return lessons.filter(l=>{const m=LESSON_META[l.id];return (grade==='all'||m?.grades.includes(grade))&&(topic==='all'||m?.topic===topic);});}
+
+const engine={LESSON_META,filterLessons,courseResumeActions,courseStatus,courseOverview,COURSE_MANUAL_KEYS,recordEarth,updateClassVotes,recordStorm,KEY,PREVIOUS_KEY,V2_KEY,LEGACY_KEY,VERSION,blank,validate,load,save,checkTimeline,stockWater};if(typeof module!=='undefined')module.exports=engine;else root.BOSAI_ENGINE=engine;
 })(globalThis);
