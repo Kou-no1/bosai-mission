@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 FILES = {
     'index.html', 'guide.html', 'style.css', 'data/content.js', 'engine.js',
-    'app.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'sw.js',
+    'app.js', 'manifest.webmanifest', 'favicon.png', 'icon-192.png', 'icon-512.png', 'sw.js',
     'assets/room.webp', 'assets/school.webp', 'assets/road.webp', 'assets/town.webp',
     'assets/geo-fault.webp', 'assets/geo-coast.webp', 'assets/geo-volcano.webp',
     'assets/geo-slope.webp',
@@ -42,7 +42,7 @@ def stage(root, out):
         target = out / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(root / name, target)
-    print('Staged 18 verified runtime files and release manifest. No developer/review files.')
+    print('Staged 19 verified runtime files and release manifest. No developer/review files.')
 
 
 if __name__ == '__main__':

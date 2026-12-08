@@ -47,7 +47,282 @@ const inquiry=[
  {id:'home',subject:'家庭科・道徳',title:'家族で考える',question:'避難に時間がかかる家族がいる。平常時にすることは？',choices:[C('discuss','家族と移動手段・連絡方法・必要な支援を相談する',true,'必要な備えや早めの行動を家族で決めておける。'),C('solo','自分一人で全部決める',false,'家族ごとの必要な支援は話し合って考える。'),C('wait','雨が強くなってから考える',false,'余裕がある平常時に相談しておく。')],sourceIds:['timeline','level']}
 ];
 const stages=[{id:'normal',name:'平常時',description:'危険な場所・避難先・家族の事情を確認。'},{id:'prepare',name:'レベル1・2相当',description:'気象情報を確認し、早めの準備。'},{id:'early',name:'レベル3相当／高齢者等避難',description:'危険な場所から避難に時間がかかる人などは避難。ほかの人も必要に応じて早めに避難。'},{id:'evacuate',name:'レベル4相当／避難指示',description:'危険な場所から全員避難。レベル5を待たない。'},{id:'urgent',name:'レベル5相当／緊急安全確保',description:'命の危険が迫る。直ちに最善の安全確保をする。外への移動が危険なら無理に移動しない。レベル5を待たない。'}];
-const actions=[{id:'map',label:'避難先・経路を家族と確認',allowed:['normal']},{id:'supplies',label:'必要な備え・連絡方法を確認',allowed:['normal','prepare']},{id:'forecast',label:'公式の気象・自治体情報を確認',allowed:['normal','prepare','early']},{id:'support',label:'時間がかかる家族と早めに避難',allowed:['prepare','early']},{id:'evacuate',label:'危険な場所から安全な場所へ避難',allowed:['prepare','early','evacuate']},{id:'safety',label:'危険が切迫した場合は直ちに身の安全確保',allowed:['urgent']}];
+const actions=[
+  {
+    "id": "map",
+    "label": "避難先・経路を家族と確認",
+    "category": "family",
+    "icon": "🏡",
+    "required": true,
+    "allowed": [
+      "normal"
+    ],
+    "preferred": [
+      "normal"
+    ],
+    "note": "災害の種類に合う避難先と安全な経路を平常時に確認する。"
+  },
+  {
+    "id": "supplies",
+    "label": "必要な備え・連絡方法を確認",
+    "category": "prep",
+    "icon": "🎒",
+    "required": true,
+    "allowed": [
+      "normal",
+      "prepare"
+    ],
+    "preferred": [
+      "normal"
+    ],
+    "note": "雨風が強まる前に、家族に必要な備えと連絡方法を確認する。"
+  },
+  {
+    "id": "forecast",
+    "label": "公式の気象・自治体情報を確認",
+    "category": "info",
+    "icon": "📱",
+    "required": true,
+    "allowed": [
+      "normal",
+      "prepare",
+      "early"
+    ],
+    "preferred": [
+      "prepare"
+    ],
+    "note": "情報の確認を続ける。情報を待つことで避難を遅らせない。"
+  },
+  {
+    "id": "support",
+    "label": "時間がかかる家族と早めに避難",
+    "category": "evac",
+    "icon": "🤝",
+    "required": true,
+    "allowed": [
+      "prepare",
+      "early"
+    ],
+    "preferred": [
+      "prepare",
+      "early"
+    ],
+    "note": "危険な場所にいる、避難に時間がかかる人などはレベル3までを目安に、安全なうちに避難する。"
+  },
+  {
+    "id": "evacuate",
+    "label": "危険な場所から安全な場所へ避難",
+    "category": "evac",
+    "icon": "🚶",
+    "required": true,
+    "allowed": [
+      "prepare",
+      "early",
+      "evacuate"
+    ],
+    "preferred": [
+      "prepare",
+      "early"
+    ],
+    "note": "危険な場所からレベル4までに避難する。状況に応じてさらに早く行動する。"
+  },
+  {
+    "id": "safety",
+    "label": "危険が切迫した場合は直ちに身の安全確保",
+    "category": "urgent",
+    "icon": "🛡",
+    "required": true,
+    "allowed": [
+      "urgent"
+    ],
+    "preferred": [
+      "urgent"
+    ],
+    "note": "危険が切迫した場合の行動。レベル5の発表を待つという意味ではない。外への移動が危険なら無理に移動しない。"
+  },
+  {
+    "id": "hazard-map",
+    "label": "ハザードマップを確認",
+    "category": "info",
+    "icon": "🗺",
+    "required": false,
+    "allowed": [
+      "normal",
+      "prepare"
+    ],
+    "preferred": [
+      "normal"
+    ],
+    "note": "地域の公式地図を家族と読み、想定条件・凡例を確かめる。"
+  },
+  {
+    "id": "contacts",
+    "label": "家族の連絡・集合方法を相談",
+    "category": "family",
+    "icon": "☎",
+    "required": false,
+    "allowed": [
+      "normal",
+      "prepare"
+    ],
+    "preferred": [
+      "normal"
+    ],
+    "note": "離れている場合の連絡・集合方法を平常時に話し合う。"
+  },
+  {
+    "id": "bag-ready",
+    "label": "非常持ち出し品をまとめる",
+    "category": "prep",
+    "icon": "🎒",
+    "required": false,
+    "allowed": [
+      "normal",
+      "prepare"
+    ],
+    "preferred": [
+      "normal"
+    ],
+    "note": "持ち出し品は早めに準備する。避難を遅らせて集めない。"
+  },
+  {
+    "id": "water-stock",
+    "label": "飲み水・食料を確認",
+    "category": "prep",
+    "icon": "💧",
+    "required": false,
+    "allowed": [
+      "normal",
+      "prepare"
+    ],
+    "preferred": [
+      "normal"
+    ],
+    "note": "家庭備蓄は普段から。危険が迫ってから買いに出ない。"
+  },
+  {
+    "id": "power",
+    "label": "充電・懐中電灯を点検",
+    "category": "prep",
+    "icon": "🔋",
+    "required": false,
+    "allowed": [
+      "normal",
+      "prepare"
+    ],
+    "preferred": [
+      "normal"
+    ],
+    "note": "停電に備え、安全なうちに充電や電池を確かめる。"
+  },
+  {
+    "id": "meds",
+    "label": "必要な薬や個別の用品を準備",
+    "category": "family",
+    "icon": "＋",
+    "required": false,
+    "allowed": [
+      "normal",
+      "prepare"
+    ],
+    "preferred": [
+      "normal"
+    ],
+    "note": "家族・専門職と必要な用品を確認しておく。"
+  },
+  {
+    "id": "outdoor-check",
+    "label": "窓やベランダの備えを確認",
+    "category": "prep",
+    "icon": "🏠",
+    "required": false,
+    "allowed": [
+      "normal",
+      "prepare"
+    ],
+    "preferred": [
+      "normal"
+    ],
+    "note": "雨風が強まる前、安全にできるうちに大人と確認する。危険なら作業しない。"
+  },
+  {
+    "id": "school-info",
+    "label": "学校からの連絡を確認",
+    "category": "community",
+    "icon": "🏫",
+    "required": false,
+    "allowed": [
+      "normal",
+      "prepare",
+      "early"
+    ],
+    "preferred": [
+      "prepare"
+    ],
+    "note": "学校・保護者の安全な引き渡しや下校方法を確認する。危険な経路に出ない。"
+  },
+  {
+    "id": "support-plan",
+    "label": "支援が必要な人の備えを相談",
+    "category": "family",
+    "icon": "🤝",
+    "required": false,
+    "allowed": [
+      "normal",
+      "prepare"
+    ],
+    "preferred": [
+      "normal"
+    ],
+    "note": "平常時に、必要な支援・移動方法を家族や関係者と考える。"
+  },
+  {
+    "id": "pets",
+    "label": "ペットの避難先や用品を確認",
+    "category": "family",
+    "icon": "🐾",
+    "required": false,
+    "allowed": [
+      "normal",
+      "prepare"
+    ],
+    "preferred": [
+      "normal"
+    ],
+    "note": "平常時に自治体の方針や同行避難の備えを確認する。"
+  },
+  {
+    "id": "route-safe",
+    "label": "川や冠水道路を避ける経路を確認",
+    "category": "evac",
+    "icon": "🚧",
+    "required": false,
+    "allowed": [
+      "normal",
+      "prepare",
+      "early"
+    ],
+    "preferred": [
+      "normal"
+    ],
+    "note": "危険な川や道路を見に行かず、事前に公式地図などで調べる。"
+  },
+  {
+    "id": "outage",
+    "label": "停電・断水・トイレの備えを確認",
+    "category": "prep",
+    "icon": "🔦",
+    "required": false,
+    "allowed": [
+      "normal",
+      "prepare"
+    ],
+    "preferred": [
+      "normal"
+    ],
+    "note": "普段から水・携帯トイレ・衛生用品などを確認しておく。"
+  }
+];
 Object.assign(sources,{"inlandTerms":{"name":"国土交通省｜下水道による浸水対策","url":"https://www.mlit.go.jp/mizukokudo/sewerage/crd_sewerage_tk_000117.html","checkedAt":"2026-12-07"},
  stock:{name:'農林水産省｜災害時のために、備えていますか？',url:'https://www.maff.go.jp/j/syokuiku/plan/4_plan/togo/html/part8.html',checkedAt},
  water:{name:'農林水産省｜大事な水、どうやって備えますか？',url:'https://www.maff.go.jp/j/zyukyu/foodstock/imadoki/imadoki02_10.html',checkedAt},

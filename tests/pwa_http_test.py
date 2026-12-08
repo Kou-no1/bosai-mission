@@ -9,9 +9,10 @@ from tempfile import TemporaryDirectory
 import os, shutil, sys, json
 from playwright.sync_api import sync_playwright
 from home_purpose_test import verify_home
+from timeline_ui_test import verify_timeline
 ROOT=Path(os.environ.get('BOSAI_SITE_ROOT',str(Path(__file__).resolve().parents[1]))).resolve()
 VERSION=json.loads((ROOT/'release-manifest.json').read_text(encoding='utf-8'))['version']
-FILES=['index.html','guide.html','style.css','data/content.js','engine.js','app.js','manifest.webmanifest','icon-192.png','icon-512.png','assets/room.webp','assets/school.webp','assets/road.webp','assets/town.webp','assets/geo-fault.webp','assets/geo-coast.webp','assets/geo-volcano.webp','assets/geo-slope.webp','sw.js']
+FILES=['index.html','guide.html','style.css','data/content.js','engine.js','app.js','manifest.webmanifest','favicon.png','icon-192.png','icon-512.png','assets/room.webp','assets/school.webp','assets/road.webp','assets/town.webp','assets/geo-fault.webp','assets/geo-coast.webp','assets/geo-volcano.webp','assets/geo-slope.webp','sw.js']
 with TemporaryDirectory() as tmp:
     root=Path(tmp); site=root/'bosai';site.mkdir()
     for f in FILES:
@@ -31,8 +32,9 @@ with TemporaryDirectory() as tmp:
                 print('HTTP navigation did not complete:',exc);raise
             pg.locator('h1').wait_for();pg.wait_for_function('!!navigator.serviceWorker.controller');pg.wait_for_function("document.querySelector('#connection-status').textContent.includes('準備済み')")
             keys=pg.evaluate('caches.keys()');oldkey=next(k for k in keys if k.endswith('qa-before'))
-            assert pg.evaluate('async key=>(await (await caches.open(key)).keys()).length',oldkey)==18
+            assert pg.evaluate('async key=>(await (await caches.open(key)).keys()).length',oldkey)==19
             verify_home(pg)
+            verify_timeline(pg)
             pg.locator('nav [data-nav=mission]').click();pg.locator('[data-action="start:eq-school"]').click()
             pg.locator('[data-action="answer:desk"]').click();pg.locator('[data-action=next]').click()
             data=pg.evaluate('BOSAI_CONTENT.missions.find(m=>m.id==="eq-school").steps[1].choices.find(c=>c.safe).id');pg.locator(f'[data-action="answer:{data}"]').click();pg.locator('[data-action=next]').click()
@@ -47,6 +49,6 @@ with TemporaryDirectory() as tmp:
             assert oldkey in pg.evaluate('caches.keys()');pg.close();pg=c.new_page();pg.goto(url);pg.wait_for_function('!!navigator.serviceWorker.controller');pg.wait_for_function('async()=>!(await navigator.serviceWorker.getRegistration()).waiting');pg.wait_for_function('async key=>!(await caches.keys()).includes(key)',arg=oldkey)
             keys=pg.evaluate('caches.keys()');assert 'another-app' in keys and 'manabitane-bosai-mission-scope:%2Fother%2F:v1.0.0-qa-before' in keys and any(k.endswith(VERSION) for k in keys)
             assert pg.evaluate('JSON.parse(localStorage.getItem(BOSAI_ENGINE.KEY)).completed["eq-school"]')
-            print('PASS HTTP navigation, 18 precache entries, actual localStorage, offline reload/image/guide/storm, waiting update, activation, scoped cache, preserved history')
+            print('PASS HTTP navigation, 19 precache entries, actual localStorage, offline reload/image/guide/storm, waiting update, activation, scoped cache, preserved history')
             b.close()
     finally:server.shutdown();server.server_close()

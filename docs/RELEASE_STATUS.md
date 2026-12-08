@@ -28,3 +28,6 @@ If Pages is not enabled, the repository administrator must select Settings → P
 
 ## RC6 purpose-first home — 2026-12-08
 User requested easier goal-based navigation. Six purpose groups expose 16 direct destinations; existing age/grade paths remain optional. RC5 safety content and review status are unchanged. Preview staging binds the exact RC6 manifest, retains warnings/noindex, and uses a separate RC6 cache. The staged trial must pass the existing content/PWA checks plus the new home routing, keyboard and viewport checks before deployment. The final-reviewed gate remains unchanged.
+
+## RC7 supervised trial update
+User requested movable color tiles and favicon. RC7 uses 19 runtime files; the exact staged preview and source manifest are hash-verified, and the added 12 optional timeline cards are not counted as independently reviewed. RC5's 49-question review remains 0/49. Do not treat placement feedback as an actual evacuation decision. Final release gate remains closed. References checked 2026-12-08: https://www.jma.go.jp/jma/kishou/know/bosai/keiho-update2026/ and https://www.cgr.mlit.go.jp/kasen/mytimeline/index.htm and https://www.gov-online.go.jp/article/202607/entry-11422.html .
