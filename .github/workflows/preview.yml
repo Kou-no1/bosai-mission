@@ -1,0 +1,55 @@
+name: Bosai RC5 supervised public trial
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: bosai-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python tools/check_release.py
+      - run: node --test tests/content_review.test.cjs
+      - name: Stage exact RC5 public trial (no final approval)
+        run: python tools/stage_preview.py --out _site
+      - run: python -m pip install playwright==1.57.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Test the staged trial site over HTTP
+        env:
+          BOSAI_SITE_ROOT: ${{ github.workspace }}/_site
+        run: python tests/pwa_http_test.py
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check Pages settings
+        uses: actions/configure-pages@v5
+      - name: Deploy supervised public trial
+        id: deployment
+        uses: actions/deploy-pages@v4
