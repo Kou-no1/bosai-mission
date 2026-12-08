@@ -6,15 +6,16 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
 from threading import Thread
 from tempfile import TemporaryDirectory
-import os, shutil, sys
+import os, shutil, sys, json
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
+VERSION=json.loads((ROOT/'release-manifest.json').read_text(encoding='utf-8'))['version']
 FILES=['index.html','guide.html','style.css','data/content.js','engine.js','app.js','manifest.webmanifest','icon-192.png','icon-512.png','assets/room.webp','assets/school.webp','assets/road.webp','assets/town.webp','assets/geo-fault.webp','assets/geo-coast.webp','assets/geo-volcano.webp','assets/geo-slope.webp','sw.js']
 with TemporaryDirectory() as tmp:
     root=Path(tmp); site=root/'bosai';site.mkdir()
     for f in FILES:
         dst=site/f;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/f,dst)
-    final=(site/'sw.js').read_text(); old=final.replace('v1.0.0-rc4','v1.0.0-qa-before');assert old!=final;(site/'sw.js').write_text(old)
+    final=(site/'sw.js').read_text(); old=final.replace(VERSION,'v1.0.0-qa-before');assert old!=final;(site/'sw.js').write_text(old)
     server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=tmp));Thread(target=server.serve_forever,daemon=True).start()
     url=f'http://127.0.0.1:{server.server_port}/bosai/'
     try:
@@ -42,7 +43,7 @@ with TemporaryDirectory() as tmp:
             (site/'sw.js').write_text(final);pg.evaluate('async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update()}')
             pg.wait_for_function('async()=>!!(await navigator.serviceWorker.getRegistration()).waiting');pg.wait_for_function("document.querySelector('#connection-status').textContent.includes('新しい版')")
             assert oldkey in pg.evaluate('caches.keys()');pg.close();pg=c.new_page();pg.goto(url);pg.wait_for_function('!!navigator.serviceWorker.controller');pg.wait_for_function('async()=>!(await navigator.serviceWorker.getRegistration()).waiting');pg.wait_for_function('async key=>!(await caches.keys()).includes(key)',arg=oldkey)
-            keys=pg.evaluate('caches.keys()');assert 'another-app' in keys and 'manabitane-bosai-mission-scope:%2Fother%2F:v1.0.0-qa-before' in keys and any(k.endswith('v1.0.0-rc4') for k in keys)
+            keys=pg.evaluate('caches.keys()');assert 'another-app' in keys and 'manabitane-bosai-mission-scope:%2Fother%2F:v1.0.0-qa-before' in keys and any(k.endswith(VERSION) for k in keys)
             assert pg.evaluate('JSON.parse(localStorage.getItem(BOSAI_ENGINE.KEY)).completed["eq-school"]')
             print('PASS HTTP navigation, 18 precache entries, actual localStorage, offline reload/image/guide/storm, waiting update, activation, scoped cache, preserved history')
             b.close()

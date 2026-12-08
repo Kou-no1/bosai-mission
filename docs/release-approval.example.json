@@ -1,0 +1,9 @@
+{
+  "approvedManifestSHA256": "",
+  "reviewedQuestionCount": 0,
+  "deviceQA": false,
+  "pwaQA": false,
+  "regionalLinkQA": false,
+  "accessibilityQA": false,
+  "contentReviewQA": false
+}
