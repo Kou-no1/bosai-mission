@@ -26,6 +26,7 @@ with TemporaryDirectory() as tmp:
             if os.environ.get('CHROMIUM_PATH'):opts['executable_path']=os.environ['CHROMIUM_PATH']
             elif Path('/usr/bin/chromium').exists():opts['executable_path']='/usr/bin/chromium'
             b=p.chromium.launch(**opts);c=b.new_context(service_workers='allow');pg=c.new_page();pg.set_default_timeout(20000)
+            page_errors=[];pg.on('pageerror',lambda e:page_errors.append(str(e)))
             try:
                 pg.goto(url,wait_until='load',timeout=15000)
             except Exception as exc:
@@ -33,8 +34,19 @@ with TemporaryDirectory() as tmp:
             pg.locator('h1').wait_for();pg.wait_for_function('!!navigator.serviceWorker.controller');pg.wait_for_function("document.querySelector('#connection-status').textContent.includes('準備済み')")
             keys=pg.evaluate('caches.keys()');oldkey=next(k for k in keys if k.endswith('qa-before'))
             assert pg.evaluate('async key=>(await (await caches.open(key)).keys()).length',oldkey)==19
-            verify_home(pg)
-            verify_timeline(pg)
+            # Run the new feature and existing home suite independently so a failing
+            # older screen never hides the timeline diagnostics. Either failure still blocks release.
+            failures=[]
+            for verify in (verify_timeline,verify_home):
+                try:
+                    verify(pg)
+                except Exception as exc:
+                    import traceback
+                    traceback.print_exc()
+                    failures.append(verify.__name__+': '+str(exc))
+                    pg.reload(wait_until='load')
+            assert not page_errors, page_errors
+            assert not failures, failures
             pg.locator('nav [data-nav=mission]').click();pg.locator('[data-action="start:eq-school"]').click()
             pg.locator('[data-action="answer:desk"]').click();pg.locator('[data-action=next]').click()
             data=pg.evaluate('BOSAI_CONTENT.missions.find(m=>m.id==="eq-school").steps[1].choices.find(c=>c.safe).id');pg.locator(f'[data-action="answer:{data}"]').click();pg.locator('[data-action=next]').click()
@@ -49,6 +61,7 @@ with TemporaryDirectory() as tmp:
             assert oldkey in pg.evaluate('caches.keys()');pg.close();pg=c.new_page();pg.goto(url);pg.wait_for_function('!!navigator.serviceWorker.controller');pg.wait_for_function('async()=>!(await navigator.serviceWorker.getRegistration()).waiting');pg.wait_for_function('async key=>!(await caches.keys()).includes(key)',arg=oldkey)
             keys=pg.evaluate('caches.keys()');assert 'another-app' in keys and 'manabitane-bosai-mission-scope:%2Fother%2F:v1.0.0-qa-before' in keys and any(k.endswith(VERSION) for k in keys)
             assert pg.evaluate('JSON.parse(localStorage.getItem(BOSAI_ENGINE.KEY)).completed["eq-school"]')
+            assert not page_errors, page_errors
             print('PASS HTTP navigation, 19 precache entries, actual localStorage, offline reload/image/guide/storm, waiting update, activation, scoped cache, preserved history')
             b.close()
     finally:server.shutdown();server.server_close()

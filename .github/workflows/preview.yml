@@ -1,4 +1,4 @@
-name: Bosai RC9 supervised public trial
+name: Bosai RC10 supervised public trial
 on:
   push:
     branches: [main]
@@ -25,7 +25,7 @@ jobs:
           node-version: '22'
       - run: python tools/check_release.py
       - run: node --test tests/content_review.test.cjs tests/timeline.test.cjs
-      - name: Stage exact RC9 public trial (no final approval)
+      - name: Stage exact RC10 public trial (no final approval)
         run: python tools/stage_preview.py --out _site
       - run: python -m pip install playwright==1.57.0
       - run: python -m playwright install --with-deps chromium

@@ -35,3 +35,5 @@ User requested movable color tiles and favicon. RC7 uses 19 runtime files; the e
 RC8: fix immediate navigation scroll after RC7 UI test failure; align level 2/3/4/5 heading colors to yellow/red/purple/black per https://www.jma.go.jp/jma/kishou/know/bosai/alertlevel.html ; action card category colors remain independent. Candidate approval status unchanged.
 
 RC9: disable scroll anchoring and reset after the next animation frame on route transitions; verify the final scroll position after rendering. RC8 deployment was blocked by the scroll assertion. All deployment gates retained.
+
+RC10: root cause of RC7–RC9 guide-navigation failure identified: teacherGuide() was accidentally deleted during replacement of timelineView. Restored verbatim from RC6; checked that no other named functions from RC6 are missing. Added actual render and uncaught JS error assertions; timeline and home are exercised separately, both required to pass.
