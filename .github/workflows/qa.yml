@@ -1,4 +1,4 @@
-name: Bosai RC4 validation (no deployment)
+name: Bosai candidate validation (no deployment)
 on:
   push:
     branches: [main]
@@ -23,6 +23,7 @@ jobs:
           node --check engine.js
           node --check data/content.js
           node --check sw.js
+          node --test tests/content_review.test.cjs
   pwa:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
