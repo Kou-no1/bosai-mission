@@ -1,0 +1,24 @@
+{
+  "version": "v1.0.0-rc4",
+  "status": "unapproved-release-candidate",
+  "sha256": {
+    "index.html": "d3259b7b9c35b3d3274b99352006c1eb5f5f48d55d28a83d392f129f96881361",
+    "guide.html": "d68b7eca985e555243aa2bab418d88355527d6edd1d4fc7a1523265192720499",
+    "style.css": "25bb218962c95cd3ca89b095a5e96fda1eeafcf1d5de66a19718887b76bea1ec",
+    "data/content.js": "eb3a057477a51f3c5771e1826912f3cf4c055c2a832a1cf81b2b74d09cd0c6e6",
+    "engine.js": "31cef6eb06fd1ff980af6553617178022ad16b027999620403027b5d59b5c69c",
+    "app.js": "0a1f99afe3ebd1886a97816427685d9353e26f096b91969ecd835677b9e01b9c",
+    "manifest.webmanifest": "47b709e0f7bce2320ed3af95b471d77e49017da8382631cc9e24f864d9d9830b",
+    "icon-192.png": "fb9a0d9cfcf78f47a81122e3eecc4e79691223576e6c0b9062d206b5b4a785ca",
+    "icon-512.png": "5ce4d4713301c94f966375308e46d77478d4ee538b5486538e6fee4ddc2aae5d",
+    "assets/room.webp": "8387bfe621cea6b7b43417b8c889c6ed000e30a5a1daf51853d4af09b020ac94",
+    "assets/school.webp": "1c1016140f858c206ab839f9362607143e10cea979e72e20b1baa32157bc380e",
+    "assets/road.webp": "9f93d02a4789c8cebc3990a9e4a8d80b8a37ef5c320e56f3c655d42bd0335304",
+    "assets/town.webp": "6102a7ccbd50bb219d6314cb27a0e48643471f3411968d13c8385d2d907d87fe",
+    "assets/geo-fault.webp": "dbdb7b385851b215ad009225d896bbb7276a9bdbaa98262105c6ac5b123478c3",
+    "assets/geo-coast.webp": "3c3b2dba22e485059c0aeffc6c38eb07315b6775a460907ef1f15b34a3329cbe",
+    "assets/geo-volcano.webp": "780e8f786152aa3019e7afddd44a2389ce04d201deea40d92172fe85aaf1fe72",
+    "assets/geo-slope.webp": "6b289156327fd6796bc2036258fc69f2ed1fd111642ad981dcf2215f4e40ecee",
+    "sw.js": "60a238f08f61b802037f7670b287023b3a0e4b150306d19d03840eae7816d8b5"
+  }
+}
