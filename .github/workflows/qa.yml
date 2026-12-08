@@ -23,7 +23,7 @@ jobs:
           node --check engine.js
           node --check data/content.js
           node --check sw.js
-          node --test tests/content_review.test.cjs
+          node --test tests/content_review.test.cjs tests/timeline.test.cjs tests/grade_progress.test.cjs
   pwa:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
