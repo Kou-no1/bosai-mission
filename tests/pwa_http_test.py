@@ -1,0 +1,49 @@
+"""Real Chromium HTTP + service worker smoke test; no mocks or policy bypass.
+Run on a machine allowing localhost. Set CHROMIUM_PATH if using system Chromium.
+"""
+from pathlib import Path
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from functools import partial
+from threading import Thread
+from tempfile import TemporaryDirectory
+import os, shutil, sys
+from playwright.sync_api import sync_playwright
+ROOT=Path(__file__).resolve().parents[1]
+FILES=['index.html','guide.html','style.css','data/content.js','engine.js','app.js','manifest.webmanifest','icon-192.png','icon-512.png','assets/room.webp','assets/school.webp','assets/road.webp','assets/town.webp','assets/geo-fault.webp','assets/geo-coast.webp','assets/geo-volcano.webp','assets/geo-slope.webp','sw.js']
+with TemporaryDirectory() as tmp:
+    root=Path(tmp); site=root/'bosai';site.mkdir()
+    for f in FILES:
+        dst=site/f;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/f,dst)
+    final=(site/'sw.js').read_text(); old=final.replace('v1.0.0-rc4','v1.0.0-qa-before');assert old!=final;(site/'sw.js').write_text(old)
+    server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=tmp));Thread(target=server.serve_forever,daemon=True).start()
+    url=f'http://127.0.0.1:{server.server_port}/bosai/'
+    try:
+        with sync_playwright() as p:
+            opts={'headless':True,'args':['--no-sandbox']}
+            if os.environ.get('CHROMIUM_PATH'):opts['executable_path']=os.environ['CHROMIUM_PATH']
+            elif Path('/usr/bin/chromium').exists():opts['executable_path']='/usr/bin/chromium'
+            b=p.chromium.launch(**opts);c=b.new_context(service_workers='allow');pg=c.new_page();pg.set_default_timeout(20000)
+            try:
+                pg.goto(url,wait_until='load',timeout=15000)
+            except Exception as exc:
+                print('HTTP navigation did not complete:',exc);raise
+            pg.locator('h1').wait_for();pg.wait_for_function('!!navigator.serviceWorker.controller');pg.wait_for_function("document.querySelector('#connection-status').textContent.includes('準備済み')")
+            keys=pg.evaluate('caches.keys()');oldkey=next(k for k in keys if k.endswith('qa-before'))
+            assert pg.evaluate('async key=>(await (await caches.open(key)).keys()).length',oldkey)==18
+            pg.locator('nav [data-nav=mission]').click();pg.locator('[data-action="start:eq-school"]').click()
+            pg.locator('[data-action="answer:desk"]').click();pg.locator('[data-action=next]').click()
+            data=pg.evaluate('BOSAI_CONTENT.missions.find(m=>m.id==="eq-school").steps[1].choices.find(c=>c.safe).id');pg.locator(f'[data-action="answer:{data}"]').click();pg.locator('[data-action=next]').click()
+            assert pg.evaluate('JSON.parse(localStorage.getItem(BOSAI_ENGINE.KEY)).completed["eq-school"]')
+            c.set_offline(True);pg.reload(wait_until='load');pg.locator('h1').wait_for();assert 'オフライン' in pg.locator('#connection-status').inner_text();assert pg.locator('.hero-picture img').evaluate('x=>x.complete&&x.naturalWidth>0')
+            pg.locator('nav [data-nav=lab]').click();pg.locator('.subjects [data-action="lab:storm"]').click();assert pg.locator('[data-action^="storm-answer:"]').count()>=2
+            assert pg.evaluate('JSON.parse(localStorage.getItem(BOSAI_ENGINE.KEY)).completed["eq-school"]')
+            pg.goto(url+'guide.html');assert '教材紹介' in pg.title();c.set_offline(False);pg.goto(url);pg.wait_for_function('!!navigator.serviceWorker.controller')
+            pg.evaluate("async()=>{await caches.open('another-app');await caches.open('manabitane-bosai-mission-scope:%2Fother%2F:v1.0.0-qa-before')}")
+            (site/'sw.js').write_text(final);pg.evaluate('async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update()}')
+            pg.wait_for_function('async()=>!!(await navigator.serviceWorker.getRegistration()).waiting');pg.wait_for_function("document.querySelector('#connection-status').textContent.includes('新しい版')")
+            assert oldkey in pg.evaluate('caches.keys()');pg.close();pg=c.new_page();pg.goto(url);pg.wait_for_function('!!navigator.serviceWorker.controller');pg.wait_for_function('async()=>!(await navigator.serviceWorker.getRegistration()).waiting');pg.wait_for_function('async key=>!(await caches.keys()).includes(key)',arg=oldkey)
+            keys=pg.evaluate('caches.keys()');assert 'another-app' in keys and 'manabitane-bosai-mission-scope:%2Fother%2F:v1.0.0-qa-before' in keys and any(k.endswith('v1.0.0-rc4') for k in keys)
+            assert pg.evaluate('JSON.parse(localStorage.getItem(BOSAI_ENGINE.KEY)).completed["eq-school"]')
+            print('PASS HTTP navigation, 18 precache entries, actual localStorage, offline reload/image/guide/storm, waiting update, activation, scoped cache, preserved history')
+            b.close()
+    finally:server.shutdown();server.server_close()
