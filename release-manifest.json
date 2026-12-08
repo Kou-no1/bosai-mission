@@ -1,13 +1,13 @@
 {
-  "version": "v1.0.0-rc10",
+  "version": "v1.0.0-rc11",
   "status": "unapproved-release-candidate",
   "sha256": {
-    "index.html": "f981bfe75efe7f2754267ba4900466f67fb405b21690a670ac40db84d86268bc",
-    "guide.html": "dd1952beb352fd373d3eb599ad98289d91218f95774d9710f1b280ecda790f4d",
-    "style.css": "b3db9e498c1cf1e78f16f782cf53cc4e3b54c12084195325405f47967d51b59d",
+    "index.html": "8c263a1414e7089828e9ff9936f4c164da3ec0aa154ffab0c9381b29c8292ec7",
+    "guide.html": "a57fdbff9bf5498418ece7583e46c268189d294a4ac58d9aebe2a6f905abb86b",
+    "style.css": "3778a596917465699d989b18e4238da4d67188a28c5474f19c7a4368705c9bda",
     "data/content.js": "61230b44bf73f81bfed4bc2815d45a0fabad66e63b7f6720f3fd56baca455f2a",
-    "engine.js": "4afe31a84c26c485dcf3afb57e9ff03b0df60b67bce76097f63c50c65d3a8a91",
-    "app.js": "67a2f9e7bfe792ec08a0232d15becbc9f63313362192b1ac26ca4ea7d6f9a3f9",
+    "engine.js": "e03a4e47bca2b9c7ddf774f0a27ecfc57019f77c88eb177f94c5b563860768be",
+    "app.js": "6244591e0fa2001efc91875e2d39e4b82ac126b21b7d3f66109c1ed5d10726a0",
     "manifest.webmanifest": "47b709e0f7bce2320ed3af95b471d77e49017da8382631cc9e24f864d9d9830b",
     "icon-192.png": "fb9a0d9cfcf78f47a81122e3eecc4e79691223576e6c0b9062d206b5b4a785ca",
     "icon-512.png": "5ce4d4713301c94f966375308e46d77478d4ee538b5486538e6fee4ddc2aae5d",
@@ -19,7 +19,7 @@
     "assets/geo-coast.webp": "3c3b2dba22e485059c0aeffc6c38eb07315b6775a460907ef1f15b34a3329cbe",
     "assets/geo-volcano.webp": "780e8f786152aa3019e7afddd44a2389ce04d201deea40d92172fe85aaf1fe72",
     "assets/geo-slope.webp": "6b289156327fd6796bc2036258fc69f2ed1fd111642ad981dcf2215f4e40ecee",
-    "sw.js": "b3390803dcc9c4573c328d23a1e120c18c50b712ee5013697a7c1f94931b0d41",
+    "sw.js": "f783e0247b2545116c3f869cfca2aa1b9f6a2fcf686706656a43e4bd8b0f6181",
     "favicon.png": "dfb6607437a2c26b5a06cbcf3cf3d6507a9ef8be11fc38d7525cf57c1ea43923"
   }
 }

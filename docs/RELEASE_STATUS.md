@@ -37,3 +37,5 @@ RC8: fix immediate navigation scroll after RC7 UI test failure; align level 2/3/
 RC9: disable scroll anchoring and reset after the next animation frame on route transitions; verify the final scroll position after rendering. RC8 deployment was blocked by the scroll assertion. All deployment gates retained.
 
 RC10: root cause of RC7–RC9 guide-navigation failure identified: teacherGuide() was accidentally deleted during replacement of timelineView. Restored verbatim from RC6; checked that no other named functions from RC6 are missing. Added actual render and uncaught JS error assertions; timeline and home are exercised separately, both required to pass.
+
+RC11: grade-first recommendation UI for grades 1–6, junior high, family, teacher; persistent non-identifying choice, all free routes preserved. Existing questions and safety rules unchanged. Recommendations informed by MEXT 2017 curriculum commentary (https://www.mext.go.jp/content/20211020-mxt_kyoiku02-100002607_05.pdf and https://www.mext.go.jp/content/20230308-mxt_kyoiku02-100002607_001.pdf). Replaced unreliable native drag with pointer-based movement. Final approval remains blocked.

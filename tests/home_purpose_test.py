@@ -47,12 +47,31 @@ def verify_home(page):
         if easy:
             page.locator('[data-action=toggle-easy]').click()
     page.set_viewport_size({'width':1280,'height':900})
-    page.locator('.home-paths > summary').click()
+    assert page.locator('.grade-choice').count()==9
+    assert page.locator('.grade-unselected').is_visible()
+    assert page.locator('.grade-entry').evaluate("(el)=>el.compareDocumentPosition(document.querySelector('.home-goals')) & Node.DOCUMENT_POSITION_FOLLOWING")
+    for grade in ('grade1','grade2','grade3','grade4','grade5','grade6','junior','family','teacher'):
+        page.locator(f'[data-action="path:{grade}"]').click()
+        assert page.locator(f'[data-action="path:{grade}"]').get_attribute('aria-pressed')=='true'
+        assert page.locator('.grade-step').count()==3
+        assert page.locator('.grade-step-first').count()==1
+        assert page.evaluate('JSON.parse(localStorage.getItem(BOSAI_ENGINE.KEY)).settings.learningPath')==grade
     page.locator('[data-action="path:grade5"]').click()
-    assert page.locator('.home-paths').get_attribute('open') is not None
+    for width in (320,375,768,1440):
+        page.set_viewport_size({'width':width,'height':900})
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'),width
+        assert page.locator('.grade-choice').evaluate_all('els=>els.every(e=>e.getBoundingClientRect().height>=44&&e.getBoundingClientRect().width>=44)')
     page.locator('[data-action="path-go:2"]').click()
     assert page.locator('nav [data-nav="timeline"]').get_attribute('aria-current')=='page'
     home()
-    if page.locator('.home-paths').get_attribute('open') is not None:
-        page.locator('.home-paths > summary').click()
-    print('PASS purpose-first home: 6 groups, 16 direct keyboard routes, 12 viewport/easy checks, grade5 route')
+    page.reload(wait_until='load')
+    assert page.locator('[data-action="path:grade5"]').get_attribute('aria-pressed')=='true'
+    page.locator('[data-action="path:grade1"]').click()
+    page.locator('[data-action="path-go:1"]').click()
+    assert page.locator('nav [data-nav="mission"]').get_attribute('aria-current')=='page'
+    assert page.locator('h1').inner_text().strip() == '授業中にゆれた！'
+    home()
+    page.locator('[data-action="path-clear"]').click()
+    assert page.locator('.grade-unselected').is_visible()
+    assert page.evaluate("!JSON.parse(localStorage.getItem(BOSAI_ENGINE.KEY)).settings.learningPath")
+    print('PASS grade-first home: nine choices, 3 recommended lessons each, direct grade1/5 routes, persistence, clear, 16 free routes and responsive checks')

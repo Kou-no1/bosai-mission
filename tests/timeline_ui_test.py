@@ -1,4 +1,4 @@
-"""Desktop native drag-and-drop, tap/keyboard placement, persistence, responsive."""
+"""Desktop pointer drag-and-drop, tap/keyboard placement, persistence, responsive."""
 def verify_timeline(page):
     page.set_viewport_size({'width':1440,'height':1440})
     page.locator('nav [data-nav=timeline]').click()
@@ -9,6 +9,7 @@ def verify_timeline(page):
     page.locator('[data-action="tl-filter:basic"]').click()
     assert page.locator('.tl-bank .tl-tile').count()==6
     page.locator('.tl-bank [data-card=map]').drag_to(page.locator('.tl-stage[data-drop-stage=normal] .tl-dropzone'))
+    page.locator('.tl-stage[data-drop-stage=normal] [data-card=map]').wait_for(timeout=5000)
     assert page.locator('.tl-stage[data-drop-stage=normal] [data-card=map]').count()==1
     page.locator('.tl-stage [data-card=map]').drag_to(page.locator('.tl-stage[data-drop-stage=prepare] .tl-dropzone'))
     assert page.locator('.tl-stage[data-drop-stage=prepare] [data-card=map]').count()==1
