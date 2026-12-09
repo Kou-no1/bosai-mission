@@ -1,0 +1,60 @@
+"""RC27: real canvas pairs, exact stage data, responsive accessible comparison, original quiz gate."""
+from playwright.sync_api import expect
+
+def verify_mechanism_compare(page):
+    page.set_viewport_size({'width':1280,'height':900})
+    home=lambda:page.locator('header .brand-button').click()
+    home()
+    before=page.evaluate('localStorage.getItem(BOSAI_ENGINE.KEY)')
+    page.locator('nav [data-nav=lab]').click()
+    page.locator('.lab-subjects [data-action="lab:mechanism"]').click()
+    expect(page.locator('.model-card')).to_have_count(4)
+    page.evaluate("""() => {window.__compareSpeech=[];window.__previousSpeak=speechSynthesis.speak;speechSynthesis.speak=u=>window.__compareSpeech.push(u.text);}""")
+    try:
+        for topic in ('quake','tsunami','volcano','slope'):
+            page.locator(f'[data-action="model-open:{topic}"]').click()
+            expect(page.locator('.model-quiz [data-action^="model-answer:"]')).to_have_count(0)
+            page.locator('[data-action=model-step:1]').click()
+            page.locator('[data-action=model-compare]').press('Enter')
+            expect(page.locator('#model-compare-title')).to_be_focused()
+            expect(page.locator('.model-pair')).to_have_count(6)
+            expect(page.locator('.model-compare-grid')).to_have_attribute('data-pair','0~3')
+            for pair in ('0~1','0~2','0~3','1~2','1~3','2~3'):
+                button=page.locator(f'[data-action="model-pair:{pair}"]')
+                button.click()
+                expect(button).to_be_focused()
+                expect(button).to_have_attribute('aria-pressed','true')
+                canvases=page.locator('.model-compare-grid canvas')
+                expect(canvases).to_have_count(2)
+                assert canvases.evaluate_all('els=>els.map(e=>e.dataset.step)')==pair.split('~')
+                assert canvases.evaluate_all('els=>els.every(e=>e.width===800&&e.height===400&&e.getAttribute("aria-label").length>10)')
+                assert canvases.evaluate_all('els=>els[0].toDataURL()!==els[1].toDataURL()'),(topic,pair)
+                for w in (320,375,768,1440):
+                    page.set_viewport_size({'width':w,'height':900})
+                    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(topic,pair,w)
+                    assert page.locator('.model-pair,.model-comparison .flex button').evaluate_all('els=>els.every(e=>e.getBoundingClientRect().height>=48&&e.getBoundingClientRect().width>=48)')
+            page.locator('[data-action=model-compare-speak]').click()
+            spoken=page.evaluate('window.__compareSpeech.at(-1)')
+            assert '前の段階 3' in spoken and '後の段階 4' in spoken
+            page.locator('[data-action=model-compare]').click()
+            expect(page.locator('.model-tabs [data-action="model-step:1"]')).to_have_attribute('aria-pressed','true')
+            expect(page.locator('.model-quiz [data-action^="model-answer:"]')).to_have_count(0)
+            page.locator('[data-action=model-compare]').click()
+            page.locator('[data-action=model-related-earth]').click()
+            expect(page.locator('.earth-banner h2')).to_contain_text(page.evaluate(f'BOSAI_CONTENT.earthLabs.find(x=>x.id==="{topic}").title'))
+            page.locator('.lab-subjects [data-action="lab:mechanism"]').click()
+            page.locator(f'[data-action="model-open:{topic}"]').click()
+            page.locator('[data-action=model-compare]').click()
+            page.locator('[data-action=model-related-book]').click()
+            book=page.evaluate(f'BOSAI_ENGINE.MECHANISM_COMPARE_META["{topic}"].book')
+            expect(page.locator(f'[data-action="book-mechanism:{book}"]')).to_be_visible()
+            page.locator(f'[data-action="book-mechanism:{book}"]').click()
+            expect(page.locator('.model-comparison')).to_be_visible()
+            expect(page.locator('.model-compare-grid')).to_have_attribute('data-pair','0~3')
+            page.locator('.model-comparison [data-action=model-list]').click()
+            expect(page.locator('.model-card')).to_have_count(4)
+        assert page.evaluate('localStorage.getItem(BOSAI_ENGINE.KEY)')==before
+    finally:
+        page.evaluate('() => {speechSynthesis.speak=window.__previousSpeak;delete window.__previousSpeak;}')
+    home()
+    print('PASS RC27: 24 real canvas comparisons, four topics and book/research routes, four widths, speech, original quiz gate and storage unchanged')

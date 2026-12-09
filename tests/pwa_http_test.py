@@ -20,6 +20,7 @@ from inquiry_project_ui_test import verify_inquiry_project
 from teacher_kit_ui_test import verify_teacher_kit
 from home_shortcuts_ui_test import verify_home_shortcuts
 from reading_support_ui_test import verify_reading_support
+from mechanism_compare_ui_test import verify_mechanism_compare
 ROOT=Path(os.environ.get('BOSAI_SITE_ROOT',str(Path(__file__).resolve().parents[1]))).resolve()
 VERSION=json.loads((ROOT/'release-manifest.json').read_text(encoding='utf-8'))['version']
 FILES=['index.html','guide.html','style.css','data/content.js','engine.js','app.js','manifest.webmanifest','favicon.png','icon-192.png','icon-512.png','assets/room.webp','assets/school.webp','assets/road.webp','assets/town.webp','assets/geo-fault.webp','assets/geo-coast.webp','assets/geo-volcano.webp','assets/geo-slope.webp','assets/review-quake-classroom.webp','assets/review-quake-road.webp','assets/review-lightning-schoolyard.webp','assets/review-corridor-before-fire.webp','assets/review-quake-after-classroom.webp','assets/review-fire-call-safe.webp','assets/family-emergency-bag.webp','assets/family-disaster-meeting.webp','sw.js']
@@ -47,7 +48,7 @@ with TemporaryDirectory() as tmp:
             # Run the new feature and existing home suite independently so a failing
             # older screen never hides the timeline diagnostics. Either failure still blocks release.
             failures=[]
-            for verify in (verify_timeline,verify_home,verify_grade_progress,verify_resume,verify_classroom_kit,verify_lower_grade_lessons,verify_review_center,verify_family_practice,verify_inquiry_project,verify_teacher_kit,verify_home_shortcuts,verify_reading_support):
+            for verify in (verify_timeline,verify_home,verify_grade_progress,verify_resume,verify_classroom_kit,verify_lower_grade_lessons,verify_review_center,verify_family_practice,verify_inquiry_project,verify_teacher_kit,verify_home_shortcuts,verify_reading_support,verify_mechanism_compare):
                 pg.emulate_media(media='screen')
                 try:
                     verify(pg)

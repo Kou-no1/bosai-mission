@@ -20,7 +20,7 @@ function build(root){
  for(const s of D.encyclopedia)q('book/'+s.id,s.title,s,s.sourceIds);
  for(const s of D.storm.steps)q('storm/'+s.id,s.time+' / '+s.question,{family:D.storm.family,question:s},s.sourceIds);
  for(const l of D.earthLabs)for(const s of l.steps)q('earth/'+l.id+'/'+s.id,l.title+' / '+s.title,s,s.sourceIds);
- for(const s of D.mechanisms)q('model/'+s.id,s.title,s,s.sourceIds);
+ for(const s of D.mechanisms){q('model/'+s.id,s.title,s,s.sourceIds);for(const p of E.mechanismPairs(s))add('mechanism-comparison',s.id+'/'+p.id,s.title+' / '+p.label,{pair:p,meta:E.MECHANISM_COMPARE_META[s.id],modelId:s.id,note:'模式図、縮尺なし。実際の予測には使わない。'},s.sourceIds);}
  for(const s of D.reviewQuestions)q('review/'+s.id,s.grade+'年 / '+s.prompt,{question:s,displayMedia:E.reviewSceneMedia(s),caption:D.sceneMedia[E.reviewSceneMedia(s)]?.dedicated?'この問題に合わせた生成イラスト。実際の写真ではない。文の条件を優先。':E.reviewSceneMedia(s)?'関連する絵。問題の場面そのものではない。文の条件を優先。':'文・数字で考える'},s.sourceIds);
  for(const s of D.actions)add('timeline-card',s.id,s.label,s,['timeline','level']);
  for(const s of D.stages)add('timeline-stage',s.id,s.name,s,['timeline','level']);
@@ -48,7 +48,7 @@ function build(root){
  ])add('screen-review',id,title,{checklist,runtimeSHA256:Object.fromEntries(['index.html','guide.html','app.js','data/content.js','engine.js','style.css'].map(f=>[f,manifest.sha256[f]]))});
  const ids=rows.map(r=>r.id);if(new Set(ids).size!==ids.length)throw Error('Duplicate review IDs');
  const counts={};for(const r of rows)counts[r.kind]=(counts[r.kind]||0)+1;
- for(const [k,n] of Object.entries({question:85,'timeline-card':18,'timeline-stage':5,lesson:8,'family-practice':5,'inquiry-project':12,'teacher-check':9,'regional-link':47,illustration:16}))if(counts[k]!==n)throw Error('Review scope changed: '+k+' '+counts[k]+' expected '+n+'; update review policy explicitly');
+ for(const [k,n] of Object.entries({question:85,'timeline-card':18,'timeline-stage':5,lesson:8,'family-practice':5,'inquiry-project':12,'teacher-check':9,'regional-link':47,illustration:16,'mechanism-comparison':24}))if(counts[k]!==n)throw Error('Review scope changed: '+k+' '+counts[k]+' expected '+n+'; update review policy explicitly');
  if(D.prefectureGroups.flatMap(g=>g[1]).some(p=>!Object.hasOwn(D.prefecturePortals,p)))throw Error('Missing prefecture');
  for(const r of rows.filter(r=>r.kind==='illustration'))if(!r.payload.fileSHA256)throw Error('Missing asset hash '+r.id);
  return {schemaVersion:1,runtimeVersion:manifest.version,manifestSHA256:sha(raw),inventorySHA256:sha(JSON.stringify(rows)),counts,rows};

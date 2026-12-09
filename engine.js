@@ -613,5 +613,30 @@ const REVIEW_SCENE_MEDIA=Object.freeze({
 });
 function reviewSceneMedia(q){return q&&Object.hasOwn(REVIEW_SCENE_MEDIA,q.id)?REVIEW_SCENE_MEDIA[q.id]:null;}
 function orderedChoices(q,scope='inquiry'){const choices=q.choices;if(!choices.length)return [];const salt=scope+q.id,offset=[...salt].reduce((n,c)=>n+c.charCodeAt(0),0)%choices.length;return [...choices.slice(offset),...choices.slice(0,offset)];}
-const engine={REVIEW_SCENE_MEDIA,reviewSceneMedia,orderedChoices,TEACHER_KIT_CHECKS,teacherKitOverview,INQUIRY_PROJECTS,inquiryProjectSummary,FAMILY_PRACTICE_TASKS,familyPracticeOverview,reviewSelection,reviewNeedsRevisit,reviewGradeTopics,LESSON_META,filterLessons,courseResumeActions,courseStatus,courseOverview,COURSE_MANUAL_KEYS,recordEarth,updateClassVotes,recordStorm,KEY,PREVIOUS_KEY,V2_KEY,LEGACY_KEY,VERSION,blank,validate,load,save,checkTimeline,stockWater};if(typeof module!=='undefined')module.exports=engine;else root.BOSAI_ENGINE=engine;
+/* RC27: compare exact existing model stages, never compute actual disaster predictions. */
+const MECHANISM_COMPARE_META=Object.freeze({
+  "quake": {
+    "book": "earthquake",
+    "focus": "断層・岩盤・地震波",
+    "prompt": "同じ色の地層の位置と、波の広がり方に注目して、違いを説明しよう。"
+  },
+  "tsunami": {
+    "book": "tsunami",
+    "focus": "海底・海面・浅い海",
+    "prompt": "海底と海面の形、波が広がる様子に注目して、違いを説明しよう。"
+  },
+  "volcano": {
+    "book": "volcano",
+    "focus": "マグマ・火口・噴出物",
+    "prompt": "地下、火口、山の表面に注目して、どこがどう変わったか説明しよう。"
+  },
+  "slope": {
+    "book": "landslide",
+    "focus": "雨水・土の層・斜面",
+    "prompt": "斜面の形や水のしみ込む様子に注目して、変わった部分を説明しよう。"
+  }
+});
+function mechanismPairs(model){if(!model||!Array.isArray(model.stages))return [];const out=[];for(let from=0;from<model.stages.length;from++)for(let to=from+1;to<model.stages.length;to++)out.push({id:from+'~'+to,from,to,label:(from+1)+' → '+(to+1),before:model.stages[from],after:model.stages[to]});return out;}
+function mechanismComparison(data,id,pairId){if(!Object.hasOwn(MECHANISM_COMPARE_META,id))return null;const model=data.mechanisms.find(x=>x.id===id),pair=mechanismPairs(model).find(x=>x.id===pairId);if(!model||!pair)return null;const meta=MECHANISM_COMPARE_META[id];return {model,meta,pair};}
+const engine={MECHANISM_COMPARE_META,mechanismPairs,mechanismComparison,REVIEW_SCENE_MEDIA,reviewSceneMedia,orderedChoices,TEACHER_KIT_CHECKS,teacherKitOverview,INQUIRY_PROJECTS,inquiryProjectSummary,FAMILY_PRACTICE_TASKS,familyPracticeOverview,reviewSelection,reviewNeedsRevisit,reviewGradeTopics,LESSON_META,filterLessons,courseResumeActions,courseStatus,courseOverview,COURSE_MANUAL_KEYS,recordEarth,updateClassVotes,recordStorm,KEY,PREVIOUS_KEY,V2_KEY,LEGACY_KEY,VERSION,blank,validate,load,save,checkTimeline,stockWater};if(typeof module!=='undefined')module.exports=engine;else root.BOSAI_ENGINE=engine;
 })(globalThis);
