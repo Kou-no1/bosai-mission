@@ -121,7 +121,7 @@ const FAMILY_PRACTICE_TASKS=[
   {
     "id": "bag",
     "title": "持ち出し袋を見直す",
-    "media": "room",
+    "media": "family-emergency-bag",
     "goal": "必要な持ち物と持てる重さを話し合う",
     "checks": [
       "bag"
@@ -159,7 +159,7 @@ const FAMILY_PRACTICE_TASKS=[
   {
     "id": "talk",
     "title": "家族の防災会議をする",
-    "media": "school",
+    "media": "family-disaster-meeting",
     "goal": "連絡方法・支援・学校の情報を話し合う",
     "checks": [
       "contact",
@@ -577,7 +577,7 @@ const REVIEW_SCENE_MEDIA=Object.freeze({
   "rv1-01": "room",
   "rv1-02": "room",
   "rv1-03": "review-quake-classroom",
-  "rv1-04": null,
+  "rv1-04": "review-quake-after-classroom",
   "rv1-05": "room",
   "rv1-06": null,
   "rv2-01": "review-quake-road",
@@ -590,13 +590,13 @@ const REVIEW_SCENE_MEDIA=Object.freeze({
   "rv3-02": "review-corridor-before-fire",
   "rv3-03": null,
   "rv3-04": null,
-  "rv3-05": null,
+  "rv3-05": "review-fire-call-safe",
   "rv3-06": null,
   "rv4-01": null,
   "rv4-02": null,
   "rv4-03": null,
   "rv4-04": null,
-  "rv4-05": null,
+  "rv4-05": "family-disaster-meeting",
   "rv4-06": null,
   "rv5-01": null,
   "rv5-02": null,

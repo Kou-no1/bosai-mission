@@ -145,6 +145,8 @@ body.printing-project .project-line{height:5mm}
 @media(max-width:760px){.home-shortcuts{padding:8px}.home-shortcut-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.home-shortcut{min-height:53px;padding:6px 3px}.home-shortcut strong{font-size:13px}.home-shortcut small{font-size:10px}.home-shortcuts h2{font-size:14px}}
 @media print{.home-shortcuts{display:none!important}}
 
+/* RC26: retain entire 3:2 dedicated scenes, without cropping key context. */
+.review-scenario[data-scene-media=dedicated]>img,.practice-image[data-practice-media=dedicated] img{aspect-ratio:3/2;object-fit:contain;max-height:none;background:#eaf0f2}
 /* RC24: readable low-grade review and explicit visual context. */
 .review-text-note{font-size:14px;font-weight:700;background:#edf6f8;border:1px solid #c3dbe0;border-radius:9px;padding:10px 12px;margin:0 0 10px;color:var(--ink)}
 .review-image-note{margin:5px 0 10px;font-size:12px;line-height:1.55}

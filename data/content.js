@@ -2264,7 +2264,7 @@ const reviewQuestions=[
     "id": "rv1-04",
     "grade": 1,
     "topic": "earthquake",
-    "media": "room",
+    "media": "review-quake-after-classroom",
     "context": "ゆれが おさまった。先生は 安全な 道を たしかめている。",
     "prompt": "先生が 道を たしかめた あと、どうする？",
     "options": [
@@ -2521,7 +2521,7 @@ const reviewQuestions=[
     "id": "rv3-05",
     "grade": 3,
     "topic": "fire",
-    "media": "room",
+    "media": "review-fire-call-safe",
     "context": "火災から離れた安全な場所で119番通報をします。",
     "prompt": "消防に伝えることは？",
     "options": [
@@ -2641,7 +2641,7 @@ const reviewQuestions=[
     "id": "rv4-05",
     "grade": 4,
     "topic": "prep",
-    "media": "room",
+    "media": "family-disaster-meeting",
     "context": "家族で防災計画を話し合っています。",
     "prompt": "今のうちに確認することとして適切なのは？",
     "options": [
@@ -2946,6 +2946,40 @@ Object.assign(sceneMedia,{
   "review-corridor-before-fire": {
     "path": "assets/review-corridor-before-fire.webp",
     "alt": "平常時の学校の廊下に、箱やかばんが置かれている架空の場面。火や煙はない。",
+    "hotspots": [],
+    "width": 768,
+    "height": 512,
+    "dedicated": true
+  }
+});
+Object.assign(sceneMedia,{
+  "review-quake-after-classroom": {
+    "path": "assets/review-quake-after-classroom.webp",
+    "alt": "地震の揺れが収まった想定で、先生が教室の出入口から廊下を確認し、児童が先生を見ている。",
+    "hotspots": [],
+    "width": 768,
+    "height": 512,
+    "dedicated": true
+  },
+  "review-fire-call-safe": {
+    "path": "assets/review-fire-call-safe.webp",
+    "alt": "火災の場所から離れた屋外で、児童が電話で通報している想定。遠くに煙が見える。",
+    "hotspots": [],
+    "width": 768,
+    "height": 512,
+    "dedicated": true
+  },
+  "family-emergency-bag": {
+    "path": "assets/family-emergency-bag.webp",
+    "alt": "家族が開いた持ち出し袋と懐中電灯、水などを確認している架空の場面。",
+    "hotspots": [],
+    "width": 768,
+    "height": 512,
+    "dedicated": true
+  },
+  "family-disaster-meeting": {
+    "path": "assets/family-disaster-meeting.webp",
+    "alt": "家族が机を囲み、架空の地図とノートを前に防災の話し合いをしている。",
     "hotspots": [],
     "width": 768,
     "height": 512,

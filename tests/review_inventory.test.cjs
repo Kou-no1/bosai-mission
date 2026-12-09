@@ -1,7 +1,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs'),crypto=require('node:crypto'),{build,approvalTemplate,html}=require('../tools/review_inventory.cjs');
 const root=path.resolve(__dirname,'..'),inv=build(root);
 test('inventory covers all 85 questions and expanded review scope, no implicit approval',()=>{
- assert.equal(inv.counts.question,85);assert.equal(inv.counts['timeline-card'],18);assert.equal(inv.counts.lesson,8);assert.equal(inv.counts['regional-link'],47);assert.equal(inv.counts['inquiry-project'],12);assert.equal(inv.counts.illustration,12);assert.equal(inv.counts['screen-review'],4);
+ assert.equal(inv.counts.question,85);assert.equal(inv.counts['timeline-card'],18);assert.equal(inv.counts.lesson,8);assert.equal(inv.counts['regional-link'],47);assert.equal(inv.counts['inquiry-project'],12);assert.equal(inv.counts.illustration,16);assert.equal(inv.counts['screen-review'],4);
  assert.equal(new Set(inv.rows.map(r=>r.id)).size,inv.rows.length);
  for(const r of inv.rows){assert.match(r.sha256,/^[a-f0-9]{64}$/);const {sha256,...body}=r;assert.equal(sha256,crypto.createHash('sha256').update(JSON.stringify(body)).digest('hex'));for(const s of r.refs)assert.match(s.url,/^https:\/\//);}
  assert.equal(build(root).inventorySHA256,inv.inventorySHA256);

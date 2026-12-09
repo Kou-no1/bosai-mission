@@ -6,9 +6,9 @@ manifest = json.loads((root / "release-manifest.json").read_text(encoding="utf-8
 assert isinstance(manifest["version"], str) and manifest["version"].startswith("v")
 assert manifest["status"] in {"unapproved-release-candidate", "approved-release"}
 hashes = manifest["sha256"]
-assert len(hashes) == 23
+assert len(hashes) == 27
 for path, digest in hashes.items():
     file = root / path
     assert file.is_file() and file.resolve().is_relative_to(root)
     assert hashlib.sha256(file.read_bytes()).hexdigest() == digest, path
-print("PASS: all 23 runtime files match release manifest. Not deployment approval.")
+print("PASS: all 27 runtime files match release manifest. Not deployment approval.")
