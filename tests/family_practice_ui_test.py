@@ -40,9 +40,16 @@ def verify_family_practice(page):
     expect(page.locator('.practice-edit').first).to_be_hidden()
     expect(page.locator('header')).to_be_hidden()
     page.emulate_media(media='screen')
-    page.evaluate('window.__practicePrint=0;window.print=()=>window.__practicePrint++')
-    page.locator('[data-action=practice-print]').click()
-    assert page.evaluate('window.__practicePrint')==1
+    import re
+    pdf=page.pdf(prefer_css_page_size=True,print_background=True)
+    assert len(re.findall(rb'/Type\s*/Page\b',pdf))==1
+    # Explicit function body returns undefined: do not let evaluate auto-call a returned function.
+    page.evaluate('() => { window.__practicePrint=0; window.__originalPracticePrint=window.print; window.print=()=>{window.__practicePrint+=1;}; }')
+    assert page.evaluate('window.__practicePrint')==0
+    page.locator('[data-action=practice-print]').press('Enter')
+    expect(page.locator('.practice-summary')).to_be_visible()
+    page.wait_for_function('window.__practicePrint===1')
+    page.evaluate('() => { window.print=window.__originalPracticePrint; delete window.__originalPracticePrint; }')
     home()
     page.locator('.practice-home [data-action=practice-open]').click()
     expect(page.locator('.practice-counts')).to_contain_text('話し合った')

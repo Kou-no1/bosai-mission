@@ -182,5 +182,337 @@ function familyPracticeOverview(record,data){
  const rows=FAMILY_PRACTICE_TASKS.map(t=>({id:t.id,status:Object.hasOwn(record||{},t.id)&&['discussed','later'].includes(record[t.id])?record[t.id]:'pending',checks:t.checks.map(id=>data.familyChecks.find(c=>c.id===id)).filter(Boolean)}));
  return {rows,discussed:rows.filter(r=>r.status==='discussed').length,later:rows.filter(r=>r.status==='later').length,pending:rows.filter(r=>r.status==='pending').length};
 }
-const engine={FAMILY_PRACTICE_TASKS,familyPracticeOverview,reviewSelection,reviewNeedsRevisit,reviewGradeTopics,LESSON_META,filterLessons,courseResumeActions,courseStatus,courseOverview,COURSE_MANUAL_KEYS,recordEarth,updateClassVotes,recordStorm,KEY,PREVIOUS_KEY,V2_KEY,LEGACY_KEY,VERSION,blank,validate,load,save,checkTimeline,stockWater};if(typeof module!=='undefined')module.exports=engine;else root.BOSAI_ENGINE=engine;
+/* RC19: evidence-building projects based on existing fictional records and reference activities.
+   Selection is a learning note, not a correct-answer/safety assessment. */
+const INQUIRY_PROJECTS=[
+  {
+    "id": "rain",
+    "title": "大雨に備える町を考えよう",
+    "grade": "小4〜6・中学生の目安",
+    "media": "road",
+    "subjects": "理科・算数・社会・国語・総合",
+    "goal": "雨量・水位の記録と地図を読み、説明の根拠を組み立てる。",
+    "steps": [
+      {
+        "title": "雨の記録を観察",
+        "subject": "理科",
+        "prompt": "8時から13時の架空の記録にはどんな変化がある？",
+        "cards": [
+          [
+            "rain-change",
+            "雨量：3 mm → 48 mm（1時間雨量）"
+          ],
+          [
+            "river-change",
+            "水位：0.6 m → 2.8 m"
+          ]
+        ],
+        "example": "この記録では雨量と水位がともに増えた。雨量だけから氾濫時刻は予測できない。",
+        "link": [
+          "雨量と水位の資料を見る",
+          "lab:research"
+        ],
+        "sources": [
+          "rain",
+          "curriculum"
+        ]
+      },
+      {
+        "title": "変化を数で説明",
+        "subject": "算数",
+        "prompt": "数を使うと変化をどのように説明できる？",
+        "cards": [
+          [
+            "rain-total",
+            "11〜13時の1時間雨量：23＋36＋48＝107 mm"
+          ],
+          [
+            "water-diff",
+            "8〜13時の水位の差：2.8−0.6＝2.2 m"
+          ]
+        ],
+        "example": "107 mmは3時間分の雨量の合計。2.2 mは水位の差で、浸水深ではない。",
+        "link": [
+          "グラフを使って確かめる",
+          "nav:inquiry"
+        ],
+        "sources": [
+          "curriculum",
+          "rain"
+        ]
+      },
+      {
+        "title": "地図の条件を読む",
+        "subject": "社会",
+        "prompt": "町の備えを考えるには、どのような情報を確かめたい？",
+        "cards": [
+          [
+            "hazard-legend",
+            "災害別ハザードマップの想定条件と凡例"
+          ],
+          [
+            "destination",
+            "災害の種類に合った避難場所・経路・開設状況"
+          ]
+        ],
+        "example": "一枚の地図や近さだけで判断せず、災害の種類に合った公式資料を確認する。",
+        "link": [
+          "地域の資料を探す",
+          "lab:region"
+        ],
+        "sources": [
+          "map",
+          "evacPlaces",
+          "level"
+        ]
+      },
+      {
+        "title": "根拠をつないで発表",
+        "subject": "国語・総合",
+        "prompt": "資料からわかったこと、まだ調べたいこと、家族と相談することを順に伝えよう。",
+        "cards": [
+          [
+            "observed",
+            "架空の記録では雨量と水位が増加"
+          ],
+          [
+            "condition",
+            "家族の移動時間などは家庭によって違う"
+          ]
+        ],
+        "example": "観察した事実と家族の条件を区別して、平常時の備えについて話し合いたい。",
+        "link": [
+          "行動計画を練習する",
+          "nav:timeline"
+        ],
+        "sources": [
+          "timeline",
+          "level",
+          "curriculum"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quake",
+    "title": "地震と学校・家の備えを考えよう",
+    "grade": "小3〜6・中学生の目安",
+    "media": "geo-fault",
+    "subjects": "理科・社会・国語・特別活動・家庭科",
+    "goal": "自然現象と生活の場面を比べ、備えについて説明する。",
+    "steps": [
+      {
+        "title": "揺れと土地の変化を考える",
+        "subject": "理科",
+        "prompt": "地震の仕組みを学ぶとき、どんな資料を使いたい？",
+        "cards": [
+          [
+            "mechanism",
+            "断層の動きを示す学習用モデル"
+          ],
+          [
+            "observations",
+            "観測資料を比べる大地の変化研究室"
+          ]
+        ],
+        "example": "モデルと実際の観測は区別し、揺れや土地の変化の仕組みを考える。",
+        "link": [
+          "地震の仕組みを見る",
+          "lab:mechanism"
+        ],
+        "sources": [
+          "earthquake",
+          "quakeFaq",
+          "curriculum"
+        ]
+      },
+      {
+        "title": "部屋の条件を比べる",
+        "subject": "家庭科・生活",
+        "prompt": "架空の部屋のどの条件が備えの話し合いにつながる？",
+        "cards": [
+          [
+            "shelf",
+            "固定していない背の高い棚"
+          ],
+          [
+            "door",
+            "荷物でふさがれた出口"
+          ]
+        ],
+        "example": "家具の固定や通り道を平常時に大人と確認する。児童だけで重い物を動かさない。",
+        "link": [
+          "絵の中を観察する",
+          "lesson-scene:room"
+        ],
+        "sources": [
+          "furniture",
+          "family"
+        ]
+      },
+      {
+        "title": "学校と家の場面を比べる",
+        "subject": "社会・特別活動",
+        "prompt": "学校と家庭の学習場面では、どんな条件が違う？",
+        "cards": [
+          [
+            "school",
+            "学校：丈夫な机、窓や棚、先生の指示"
+          ],
+          [
+            "home",
+            "家：食器棚から離れた近くの丈夫なテーブル"
+          ]
+        ],
+        "example": "場面によって周囲の条件が違う。架空の例と実際の学校・家庭の計画を区別する。",
+        "link": [
+          "教室の場面を体験する",
+          "lesson-mission:eq-school"
+        ],
+        "sources": [
+          "earthquake",
+          "curriculum"
+        ]
+      },
+      {
+        "title": "家族に説明してみる",
+        "subject": "国語・総合",
+        "prompt": "調べた条件と、家族で確認したいことをつないで説明しよう。",
+        "cards": [
+          [
+            "furniture",
+            "家具と通り道の確認"
+          ],
+          [
+            "school-plan",
+            "学校や自治体の情報を確認する方法"
+          ]
+        ],
+        "example": "気づいた点を家族と話し合い、実際の備えを平常時に確認したい。",
+        "link": [
+          "おうち防災ミッションへ",
+          "practice-open"
+        ],
+        "sources": [
+          "family",
+          "furniture",
+          "curriculum"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "stock",
+    "title": "家族の備蓄を考える研究",
+    "grade": "小4〜6・中学生・家庭の目安",
+    "media": "room",
+    "subjects": "算数・家庭科・国語・総合",
+    "goal": "架空の人数と日数から量を計算し、生活に必要な備えの違いを考える。",
+    "steps": [
+      {
+        "title": "計算の条件を読む",
+        "subject": "算数",
+        "prompt": "4人家族・3日分の架空の条件で、水の量を考えるときに使う数は？",
+        "cards": [
+          [
+            "people-days",
+            "4人・3日分という架空の条件"
+          ],
+          [
+            "water-rate",
+            "飲料・調理用の目安：1人1日約3 L"
+          ]
+        ],
+        "example": "人数×日数×1人1日分の量で計算する。これは実際の家庭の必要量を決める診断ではない。",
+        "link": [
+          "備蓄研究室へ",
+          "lab:stock"
+        ],
+        "sources": [
+          "water",
+          "stock",
+          "curriculum"
+        ]
+      },
+      {
+        "title": "必要量を比べる",
+        "subject": "算数",
+        "prompt": "同じ4人の例で、3日分と7日分の量はどう違う？",
+        "cards": [
+          [
+            "three",
+            "4×3×3＝36 L（2 Lボトル18本分）"
+          ],
+          [
+            "seven",
+            "4×7×3＝84 L（2 Lボトル42本分）"
+          ]
+        ],
+        "example": "この計算例では7日分は48 L多い。水の用途や家族の事情に応じた備えは別に考える。",
+        "link": [
+          "人数と日数を変えて比べる",
+          "lab:stock"
+        ],
+        "sources": [
+          "water",
+          "stock",
+          "curriculum"
+        ]
+      },
+      {
+        "title": "生活の備えを分類",
+        "subject": "家庭科",
+        "prompt": "飲料・調理用の水以外に、どんな備えを家族と話し合いたい？",
+        "cards": [
+          [
+            "toilet",
+            "トイレ・衛生用品など、別に必要な生活の備え"
+          ],
+          [
+            "bag",
+            "持ち出し品と家庭備蓄の違い"
+          ]
+        ],
+        "example": "計算した飲料・調理用の水だけで生活の備え全体は決まらない。家庭の事情を考えて話し合う。",
+        "link": [
+          "持ち出し品を点検する",
+          "lab:stock"
+        ],
+        "sources": [
+          "stock",
+          "water",
+          "family"
+        ]
+      },
+      {
+        "title": "備えの提案をまとめる",
+        "subject": "国語・総合",
+        "prompt": "計算例と家庭で確認したいことを区別して発表しよう。",
+        "cards": [
+          [
+            "example",
+            "4人・3日分は36 Lという架空の計算例"
+          ],
+          [
+            "discussion",
+            "家族の事情に応じた水・食料・衛生用品の相談"
+          ]
+        ],
+        "example": "計算で求めたのは一例。実際の備えは家族で確認し、見直したい。",
+        "link": [
+          "家族と話し合う",
+          "practice-open"
+        ],
+        "sources": [
+          "water",
+          "stock",
+          "family",
+          "curriculum"
+        ]
+      }
+    ]
+  }
+];
+function inquiryProjectSummary(project,record){const rows=project.steps.map((s,i)=>{const chosen=Array.isArray(record?.[i])?record[i]:[];return {index:i,cards:s.cards.filter(c=>chosen.includes(c[0]))};});return {rows,selectedSteps:rows.filter(r=>r.cards.length>0).length};}
+const engine={INQUIRY_PROJECTS,inquiryProjectSummary,FAMILY_PRACTICE_TASKS,familyPracticeOverview,reviewSelection,reviewNeedsRevisit,reviewGradeTopics,LESSON_META,filterLessons,courseResumeActions,courseStatus,courseOverview,COURSE_MANUAL_KEYS,recordEarth,updateClassVotes,recordStorm,KEY,PREVIOUS_KEY,V2_KEY,LEGACY_KEY,VERSION,blank,validate,load,save,checkTimeline,stockWater};if(typeof module!=='undefined')module.exports=engine;else root.BOSAI_ENGINE=engine;
 })(globalThis);

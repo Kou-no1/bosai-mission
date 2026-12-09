@@ -2,7 +2,7 @@
 const FILES=['./','./index.html','./guide.html','./style.css','./data/content.js','./engine.js','./app.js','./manifest.webmanifest','./favicon.png','./icon-192.png','./icon-512.png','./assets/room.webp','./assets/school.webp','./assets/road.webp','./assets/town.webp','./assets/geo-fault.webp','./assets/geo-coast.webp','./assets/geo-volcano.webp','./assets/geo-slope.webp'];
 const SCOPE=new URL(self.registration.scope);
 const PREFIX='manabitane-bosai-mission-scope:'+encodeURIComponent(SCOPE.pathname)+':';
-const CACHE=PREFIX+'v1.0.0-rc18-dev';
+const CACHE=PREFIX+'v1.0.0-rc19-dev';
 const ALLOWED=new Set(FILES.map(f=>new URL(f,SCOPE).pathname));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(new URL(f,SCOPE),{cache:'reload'}))))));
 // No skipWaiting: existing tabs keep the old compatible bundle until closed.

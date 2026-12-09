@@ -1,4 +1,4 @@
-name: Bosai RC18 isolated development QA (no deployment)
+name: Bosai RC19 isolated development QA (no deployment)
 on:
   push:
     branches: [dev/rc13-learning-flow]
@@ -22,7 +22,7 @@ jobs:
           node --check engine.js
           node --check data/content.js
           node --check sw.js
-          node --test tests/content_review.test.cjs tests/timeline.test.cjs tests/grade_progress.test.cjs tests/course_resume.test.cjs tests/classroom_kit.test.cjs tests/lower_grade_lessons.test.cjs tests/review_center.test.cjs tests/family_practice.test.cjs
+          node --test tests/content_review.test.cjs tests/timeline.test.cjs tests/grade_progress.test.cjs tests/course_resume.test.cjs tests/classroom_kit.test.cjs tests/lower_grade_lessons.test.cjs tests/review_center.test.cjs tests/family_practice.test.cjs tests/inquiry_project.test.cjs
   pwa:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
