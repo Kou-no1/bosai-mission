@@ -14,7 +14,7 @@ def verify_family_practice(page):
         assert page.locator('.practice-card,.practice-footer button').evaluate_all('els=>els.every(e=>e.getBoundingClientRect().height>=48&&e.getBoundingClientRect().width>=48)'),w
     for i in range(5):
         page.locator(f'[data-action="practice-step:{i}"]').click()
-        expect(page.locator('.practice-task li')).to_have_count(page.evaluate(f'BOSAI_ENGINE.FAMILY_PRACTICE_TASKS[{i}].checks.length'))
+        expect(page.locator('.practice-task > ul > li')).to_have_count(page.evaluate(f'BOSAI_ENGINE.FAMILY_PRACTICE_TASKS[{i}].checks.length'))
         for w in (320,375,768,1440):
             page.set_viewport_size({'width':w,'height':900})
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(i,w)
