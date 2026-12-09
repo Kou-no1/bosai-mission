@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "baseRuntimeVersion": "v1.0.0-rc24-dev",
+  "targetRuntimeVersion": "v1.0.0-rc25-dev",
+  "edits": [
+    {
+      "path": "data/content.js",
+      "from": "    \"id\": \"rv1-03\",\n    \"grade\": 1,\n    \"topic\": \"earthquake\",\n    \"media\": \"room\"",
+      "to": "    \"id\": \"rv1-03\",\n    \"grade\": 1,\n    \"topic\": \"earthquake\",\n    \"media\": \"review-quake-classroom\""
+    },
+    {
+      "path": "engine.js",
+      "from": "\"rv1-03\": null",
+      "to": "\"rv1-03\": \"review-quake-classroom\""
+    },
+    {
+      "path": "data/content.js",
+      "from": "    \"id\": \"rv2-01\",\n    \"grade\": 2,\n    \"topic\": \"earthquake\",\n    \"media\": \"town\"",
+      "to": "    \"id\": \"rv2-01\",\n    \"grade\": 2,\n    \"topic\": \"earthquake\",\n    \"media\": \"review-quake-road\""
+    },
+    {
+      "path": "engine.js",
+      "from": "\"rv2-01\": null",
+      "to": "\"rv2-01\": \"review-quake-road\""
+    },
+    {
+      "path": "data/content.js",
+      "from": "    \"id\": \"rv2-06\",\n    \"grade\": 2,\n    \"topic\": \"lightning\",\n    \"media\": \"school\"",
+      "to": "    \"id\": \"rv2-06\",\n    \"grade\": 2,\n    \"topic\": \"lightning\",\n    \"media\": \"review-lightning-schoolyard\""
+    },
+    {
+      "path": "engine.js",
+      "from": "\"rv2-06\": null",
+      "to": "\"rv2-06\": \"review-lightning-schoolyard\""
+    },
+    {
+      "path": "data/content.js",
+      "from": "    \"id\": \"rv3-02\",\n    \"grade\": 3,\n    \"topic\": \"fire\",\n    \"media\": \"school\"",
+      "to": "    \"id\": \"rv3-02\",\n    \"grade\": 3,\n    \"topic\": \"fire\",\n    \"media\": \"review-corridor-before-fire\""
+    },
+    {
+      "path": "engine.js",
+      "from": "\"rv3-02\": null",
+      "to": "\"rv3-02\": \"review-corridor-before-fire\""
+    },
+    {
+      "path": "data/content.js",
+      "from": "const content={",
+      "to": "Object.assign(sceneMedia,{\n  \"review-quake-classroom\": {\n    \"path\": \"assets/review-quake-classroom.webp\",\n    \"alt\": \"教室で机に座った児童たちが、授業中に異変に気づいた架空の場面。机と窓、棚が見える。\",\n    \"hotspots\": [],\n    \"width\": 768,\n    \"height\": 512,\n    \"dedicated\": true\n  },\n  \"review-quake-road\": {\n    \"path\": \"assets/review-quake-road.webp\",\n    \"alt\": \"住宅街の通学路で、ランドセルを背負った児童がブロック塀の近くにいる架空の場面。\",\n    \"hotspots\": [],\n    \"width\": 768,\n    \"height\": 512,\n    \"dedicated\": true\n  },\n  \"review-lightning-schoolyard\": {\n    \"path\": \"assets/review-lightning-schoolyard.webp\",\n    \"alt\": \"暗い雲が広がる校庭で、児童が空の異変に気づいた架空の場面。近くに校舎が見える。\",\n    \"hotspots\": [],\n    \"width\": 768,\n    \"height\": 512,\n    \"dedicated\": true\n  },\n  \"review-corridor-before-fire\": {\n    \"path\": \"assets/review-corridor-before-fire.webp\",\n    \"alt\": \"平常時の学校の廊下に、箱やかばんが置かれている架空の場面。火や煙はない。\",\n    \"hotspots\": [],\n    \"width\": 768,\n    \"height\": 512,\n    \"dedicated\": true\n  }\n});\nconst content={"
+    },
+    {
+      "path": "app.js",
+      "from": "media=E.reviewSceneMedia(q);",
+      "to": "media=E.reviewSceneMedia(q),art=media?D.sceneMedia[media]:null;"
+    },
+    {
+      "path": "app.js",
+      "from": "data-scene-media=\"${media?'related':'text'}\"",
+      "to": "data-scene-media=\"${art?.dedicated?'dedicated':media?'related':'text'}\""
+    },
+    {
+      "path": "app.js",
+      "from": "<img src=\"assets/${esc(media)}.webp\" width=\"883\" height=\"440\" alt=\"\" loading=\"eager\"><p class=\"muted review-image-note\">関連する絵（生成イラスト）。問題の場面そのものではありません。文にある条件で考えよう。</p>",
+      "to": "<img src=\"${esc(art.path)}\" width=\"${art.width||883}\" height=\"${art.height||440}\" alt=\"${art.dedicated?esc(art.alt):''}\" loading=\"eager\"><p class=\"muted review-image-note\">${art.dedicated?'この問題に合わせた生成イラスト。実際の写真ではありません。文にある条件で考えよう。':'関連する絵（生成イラスト）。問題の場面そのものではありません。文にある条件で考えよう。'}</p>"
+    },
+    {
+      "path": "index.html",
+      "from": "RC24（未公開）",
+      "to": "RC25（未公開）"
+    },
+    {
+      "path": "guide.html",
+      "from": "v1.0.0-rc24-dev",
+      "to": "v1.0.0-rc25-dev"
+    },
+    {
+      "path": "guide.html",
+      "from": "関連する絵と問題文の条件を区別して学べます。",
+      "to": "4場面に専用の生成イラストを追加。関連する絵と問題文の条件を区別して学べます。"
+    },
+    {
+      "path": "sw.js",
+      "from": "v1.0.0-rc24-dev",
+      "to": "v1.0.0-rc25-dev"
+    },
+    {
+      "path": "sw.js",
+      "from": "'./assets/geo-slope.webp'];",
+      "to": "'./assets/geo-slope.webp','./assets/review-quake-classroom.webp','./assets/review-quake-road.webp','./assets/review-lightning-schoolyard.webp','./assets/review-corridor-before-fire.webp'];"
+    },
+    {
+      "path": "tools/check_release.py",
+      "from": "assert len(hashes) == 19",
+      "to": "assert len(hashes) == 23"
+    },
+    {
+      "path": "tools/check_release.py",
+      "from": "all 19 runtime files",
+      "to": "all 23 runtime files"
+    },
+    {
+      "path": "tools/stage_release.py",
+      "from": "    'assets/geo-slope.webp',\n}",
+      "to": "    'assets/geo-slope.webp',\n    'assets/review-quake-classroom.webp',\n    'assets/review-quake-road.webp',\n    'assets/review-lightning-schoolyard.webp',\n    'assets/review-corridor-before-fire.webp',\n}"
+    },
+    {
+      "path": "tools/stage_release.py",
+      "from": "Staged 19 verified runtime files",
+      "to": "Staged 23 verified runtime files"
+    },
+    {
+      "path": "tests/pwa_http_test.py",
+      "from": "'assets/geo-slope.webp','sw.js']",
+      "to": "'assets/geo-slope.webp','assets/review-quake-classroom.webp','assets/review-quake-road.webp','assets/review-lightning-schoolyard.webp','assets/review-corridor-before-fire.webp','sw.js']"
+    },
+    {
+      "path": "tests/pwa_http_test.py",
+      "from": "oldkey)==19",
+      "to": "oldkey)==23"
+    },
+    {
+      "path": "tests/pwa_http_test.py",
+      "from": "PASS HTTP navigation, 19 precache entries",
+      "to": "PASS HTTP navigation, 23 precache entries"
+    },
+    {
+      "path": "tests/pwa_http_test.py",
+      "from": "            pg.locator('nav [data-nav=lab]').click();pg.locator('.subjects [data-action=\"lab:storm\"]').click();assert pg.locator('[data-action^=\"storm-answer:\"]').count()>=2",
+      "to": "            for asset in ['assets/review-quake-classroom.webp','assets/review-quake-road.webp','assets/review-lightning-schoolyard.webp','assets/review-corridor-before-fire.webp']:\n                assert pg.evaluate('async p=>{const r=await fetch(p);const i=await createImageBitmap(await r.blob());return r.ok&&i.width===768&&i.height===512}',asset),asset\n            pg.locator('nav [data-nav=lab]').click();pg.locator('.subjects [data-action=\"lab:storm\"]').click();assert pg.locator('[data-action^=\"storm-answer:\"]').count()>=2"
+    },
+    {
+      "path": "tools/review_inventory.cjs",
+      "from": "illustration:8}))",
+      "to": "illustration:12}))"
+    },
+    {
+      "path": "tools/review_inventory.cjs",
+      "from": "caption:E.reviewSceneMedia(s)?'関連する絵。問題の場面そのものではない。文の条件を優先。':'文・数字で考える'",
+      "to": "caption:D.sceneMedia[E.reviewSceneMedia(s)]?.dedicated?'この問題に合わせた生成イラスト。実際の写真ではない。文の条件を優先。':E.reviewSceneMedia(s)?'関連する絵。問題の場面そのものではない。文の条件を優先。':'文・数字で考える'"
+    },
+    {
+      "path": "tests/review_inventory.test.cjs",
+      "from": "inv.counts.illustration,8",
+      "to": "inv.counts.illustration,12"
+    },
+    {
+      "path": "tests/reading_support.test.cjs",
+      "from": "['rv1-03','rv1-04','rv1-06','rv2-01','rv2-06','rv3-02','rv3-06','rv5-01','rv5-05']",
+      "to": "['rv1-04','rv1-06','rv3-06','rv5-01','rv5-05']"
+    },
+    {
+      "path": "tests/reading_support.test.cjs",
+      "from": "E.reviewSceneMedia(q)).length,14",
+      "to": "E.reviewSceneMedia(q)).length,18"
+    },
+    {
+      "path": "tests/reading_support_ui_test.py",
+      "from": "expect(page.locator('.review-scenario > img')).to_have_count(0)\n                expect(page.locator('.review-context')).to_contain_text('校庭')",
+      "to": "expect(page.locator('.review-scenario > img')).to_have_count(1)\n                expect(page.locator('.review-scenario')).to_have_attribute('data-scene-media','dedicated')\n                expect(page.locator('.review-scenario > img')).to_have_attribute('src','assets/review-lightning-schoolyard.webp')\n                expect(page.locator('.review-context')).to_contain_text('校庭')"
+    },
+    {
+      "path": "tests/review_center_ui_test.py",
+      "from": "        for i in range(start,len(qs)):\n            page.locator(f'[data-action=\"review-answer:{qs[i][1]}\"]').click()",
+      "to": "        for i in range(start,len(qs)):\n            dedicated=page.evaluate('(id)=>{const q=BOSAI_CONTENT.reviewQuestions.find(q=>q.id===id),m=BOSAI_CONTENT.sceneMedia[BOSAI_ENGINE.reviewSceneMedia(q)];return m?.dedicated?m:null}',qs[i][0])\n            if dedicated:\n                expect(page.locator('.review-scenario')).to_have_attribute('data-scene-media','dedicated')\n                image=page.locator('.review-scenario > img')\n                expect(image).to_have_attribute('src',dedicated['path'])\n                expect(image).to_have_attribute('alt',dedicated['alt'])\n                page.wait_for_function('()=>{const i=document.querySelector(\".review-scenario>img\");return i?.complete&&i.naturalWidth===768&&i.naturalHeight===512}')\n            page.locator(f'[data-action=\"review-answer:{qs[i][1]}\"]').click()"
+    },
+    {
+      "path": ".github/workflows/dev-learning-qa.yml",
+      "from": "name: Bosai RC25 artwork intake QA (no deployment)",
+      "to": "name: Bosai RC25 dedicated artwork QA (no deployment)"
+    },
+    {
+      "path": ".github/workflows/dev-learning-qa.yml",
+      "from": "      - run: python tools/activate_rc25_artwork.py --plan\n",
+      "to": ""
+    },
+    {
+      "path": ".github/workflows/dev-learning-qa.yml",
+      "from": "tests/reading_support.test.cjs\n",
+      "to": "tests/reading_support.test.cjs tests/rc25_artwork.test.cjs\n"
+    },
+    {
+      "path": ".github/workflows/dev-learning-qa.yml",
+      "from": "name: bosai-rc24-unreviewed-review-packet",
+      "to": "name: bosai-rc25-unreviewed-review-packet"
+    },
+    {
+      "path": "README.md",
+      "from": "画像バイナリ登録・RC25実行版への切替は未完了。現在はRC24。",
+      "to": "画像バイナリ登録後、専用画像4枚、23ランタイムファイル、復習18問の画像表示、301レビュー項目へ切替。独立レビュー・実機・本番公開は未完了。自動試験結果を確認すること。"
+    }
+  ],
+  "newFiles": {
+    "tests/rc25_artwork.test.cjs": "const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto'),D=require('../data/content.js'),E=require('../engine.js'),C=require('../tools/rc25_scene_art.json');\ntest('four exact dedicated assets map to their questions',()=>{for(const a of C.assets){const q=D.reviewQuestions.find(q=>q.id===a.questionId),m=D.sceneMedia[a.id];assert.equal(q.media,a.id);assert.equal(E.reviewSceneMedia(q),a.id);assert.equal(m.path,a.path);assert.equal(m.dedicated,true);assert.equal(m.alt,a.alt);assert.equal(m.width,768);assert.equal(m.height,512);const b=fs.readFileSync(a.path);assert.equal(b.length,a.bytes);assert.equal(crypto.createHash('sha256').update(b).digest('hex'),a.sha256);}});\n"
+  }
+}

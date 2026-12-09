@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "baseRuntimeVersion": "v1.0.0-rc24-dev",
+  "targetRuntimeVersion": "v1.0.0-rc25-dev",
+  "status": "generated-awaiting-binary-intake-and-independent-review",
+  "generator": "GPT Images",
+  "sourceGenId": "0cff9ecf-8633-440e-a5e6-a1360946bb43",
+  "sourceSize": [
+    1536,
+    1024
+  ],
+  "assets": [
+    {
+      "id": "review-quake-classroom",
+      "questionId": "rv1-03",
+      "oldMedia": "room",
+      "path": "assets/review-quake-classroom.webp",
+      "sha256": "2b27246f15283b750114f3d92a3a8b07cff859f058c9986bcd42f737ef98b844",
+      "bytes": 132256,
+      "width": 768,
+      "height": 512,
+      "alt": "教室で机に座った児童たちが、授業中に異変に気づいた架空の場面。机と窓、棚が見える。"
+    },
+    {
+      "id": "review-quake-road",
+      "questionId": "rv2-01",
+      "oldMedia": "town",
+      "path": "assets/review-quake-road.webp",
+      "sha256": "eabadafdfd7461c8401f63ecb8db1cdeb9feac9e42d131ba7c7ca3f3661d032d",
+      "bytes": 143622,
+      "width": 768,
+      "height": 512,
+      "alt": "住宅街の通学路で、ランドセルを背負った児童がブロック塀の近くにいる架空の場面。"
+    },
+    {
+      "id": "review-lightning-schoolyard",
+      "questionId": "rv2-06",
+      "oldMedia": "school",
+      "path": "assets/review-lightning-schoolyard.webp",
+      "sha256": "331264b9f7a3317b09ab8e5c4d758f07a883184430b241f1b60b8e3a2264ba9a",
+      "bytes": 128796,
+      "width": 768,
+      "height": 512,
+      "alt": "暗い雲が広がる校庭で、児童が空の異変に気づいた架空の場面。近くに校舎が見える。"
+    },
+    {
+      "id": "review-corridor-before-fire",
+      "questionId": "rv3-02",
+      "oldMedia": "school",
+      "path": "assets/review-corridor-before-fire.webp",
+      "sha256": "32994b08fdedab58888ab2e20bbd020b3faa3ff3ba8209b164ec51f690a25ccf",
+      "bytes": 84244,
+      "width": 768,
+      "height": 512,
+      "alt": "平常時の学校の廊下に、箱やかばんが置かれている架空の場面。火や煙はない。"
+    }
+  ]
+}
