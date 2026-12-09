@@ -2245,7 +2245,7 @@ const reviewQuestions=[
     "id": "rv1-03",
     "grade": 1,
     "topic": "earthquake",
-    "media": "room",
+    "media": "review-quake-classroom",
     "context": "きょうしつで 大きく ゆれた。目の前に じょうぶな つくえが ある。",
     "prompt": "つくえの 下に 入ったら、どこを まもる？",
     "options": [
@@ -2323,7 +2323,7 @@ const reviewQuestions=[
     "id": "rv2-01",
     "grade": 2,
     "topic": "earthquake",
-    "media": "town",
+    "media": "review-quake-road",
     "context": "かえり道で ゆれた。近くに ブロックの かべが ある。",
     "prompt": "かべに 近づかない ほうが よいのは なぜ？",
     "options": [
@@ -2423,7 +2423,7 @@ const reviewQuestions=[
     "id": "rv2-06",
     "grade": 2,
     "topic": "lightning",
-    "media": "school",
+    "media": "review-lightning-schoolyard",
     "context": "校庭で あそんでいたら 雷の 音。すぐ 入れる 安全な 校舎が 近くに ある。",
     "prompt": "光るのを 見てから にげる？",
     "options": [
@@ -2462,7 +2462,7 @@ const reviewQuestions=[
     "id": "rv3-02",
     "grade": 3,
     "topic": "fire",
-    "media": "school",
+    "media": "review-corridor-before-fire",
     "context": "まだ火災は起きていません。廊下にたくさん荷物があります。",
     "prompt": "学校で普段から確認することは？",
     "options": [
@@ -2918,6 +2918,40 @@ const reviewQuestions=[
     ]
   }
 ];
+Object.assign(sceneMedia,{
+  "review-quake-classroom": {
+    "path": "assets/review-quake-classroom.webp",
+    "alt": "教室で机に座った児童たちが、授業中に異変に気づいた架空の場面。机と窓、棚が見える。",
+    "hotspots": [],
+    "width": 768,
+    "height": 512,
+    "dedicated": true
+  },
+  "review-quake-road": {
+    "path": "assets/review-quake-road.webp",
+    "alt": "住宅街の通学路で、ランドセルを背負った児童がブロック塀の近くにいる架空の場面。",
+    "hotspots": [],
+    "width": 768,
+    "height": 512,
+    "dedicated": true
+  },
+  "review-lightning-schoolyard": {
+    "path": "assets/review-lightning-schoolyard.webp",
+    "alt": "暗い雲が広がる校庭で、児童が空の異変に気づいた架空の場面。近くに校舎が見える。",
+    "hotspots": [],
+    "width": 768,
+    "height": 512,
+    "dedicated": true
+  },
+  "review-corridor-before-fire": {
+    "path": "assets/review-corridor-before-fire.webp",
+    "alt": "平常時の学校の廊下に、箱やかばんが置かれている架空の場面。火や煙はない。",
+    "hotspots": [],
+    "width": 768,
+    "height": 512,
+    "dedicated": true
+  }
+});
 const content={reviewTopics,reviewQuestions,easyMissions,prefecturePortals,regionHazards,regionFields,familyPlanFields,mechanisms,earthLabs,lessons,storm,sceneMedia,encyclopedia,prefectureGroups,localSourceIds,checkedAt,sources,missions,rain,inquiry,stages,actions,waterSeries,research,discoveries,mapCells,mapQuestion,familyChecks,bagItems};
 if(typeof module!=='undefined')module.exports=content;else root.BOSAI_CONTENT=content;
 })(globalThis);

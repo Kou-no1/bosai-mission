@@ -14,6 +14,10 @@ FILES = {
     'assets/room.webp', 'assets/school.webp', 'assets/road.webp', 'assets/town.webp',
     'assets/geo-fault.webp', 'assets/geo-coast.webp', 'assets/geo-volcano.webp',
     'assets/geo-slope.webp',
+    'assets/review-quake-classroom.webp',
+    'assets/review-quake-road.webp',
+    'assets/review-lightning-schoolyard.webp',
+    'assets/review-corridor-before-fire.webp',
 }
 CHECKS = ('deviceQA', 'pwaQA', 'regionalLinkQA', 'accessibilityQA', 'contentReviewQA',
           'printQA', 'assetRightsQA', 'learnerUsabilityQA', 'ownerApprovalQA')
@@ -79,7 +83,7 @@ def stage(root, out):
         target = out / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(root / name, target)
-    print('Staged 19 verified runtime files and release manifest. No developer/review files.')
+    print('Staged 23 verified runtime files and release manifest. No developer/review files.')
 
 
 if __name__ == '__main__':

@@ -35,6 +35,13 @@ def verify_review_center(page):
             start=1
         else: start=0
         for i in range(start,len(qs)):
+            dedicated=page.evaluate('(id)=>{const q=BOSAI_CONTENT.reviewQuestions.find(q=>q.id===id),m=BOSAI_CONTENT.sceneMedia[BOSAI_ENGINE.reviewSceneMedia(q)];return m?.dedicated?m:null}',qs[i][0])
+            if dedicated:
+                expect(page.locator('.review-scenario')).to_have_attribute('data-scene-media','dedicated')
+                image=page.locator('.review-scenario > img')
+                expect(image).to_have_attribute('src',dedicated['path'])
+                expect(image).to_have_attribute('alt',dedicated['alt'])
+                page.wait_for_function('()=>{const i=document.querySelector(".review-scenario>img");return i?.complete&&i.naturalWidth===768&&i.naturalHeight===512}')
             page.locator(f'[data-action="review-answer:{qs[i][1]}"]').click()
             expect(page.locator('.review-feedback')).to_contain_text('確かめ')
             page.locator('[data-action=review-next]').click()

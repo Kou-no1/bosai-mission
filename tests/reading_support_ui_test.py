@@ -51,7 +51,9 @@ def verify_reading_support(page):
         qs=page.evaluate('BOSAI_ENGINE.reviewSelection(BOSAI_CONTENT,"grade","2")')
         for q in qs:
             if q['id']=='rv2-06':
-                expect(page.locator('.review-scenario > img')).to_have_count(0)
+                expect(page.locator('.review-scenario > img')).to_have_count(1)
+                expect(page.locator('.review-scenario')).to_have_attribute('data-scene-media','dedicated')
+                expect(page.locator('.review-scenario > img')).to_have_attribute('src','assets/review-lightning-schoolyard.webp')
                 expect(page.locator('.review-context')).to_contain_text('校庭')
             page.locator(f'[data-action="review-answer:{q["correct"]}"]').click()
             page.locator('[data-action=review-next]').click()

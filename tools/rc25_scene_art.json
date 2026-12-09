@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "baseRuntimeVersion": "v1.0.0-rc24-dev",
   "targetRuntimeVersion": "v1.0.0-rc25-dev",
-  "status": "generated-awaiting-binary-intake-and-independent-review",
+  "status": "registered-runtime-integration-awaiting-independent-review",
   "generator": "GPT Images",
   "sourceGenId": "0cff9ecf-8633-440e-a5e6-a1360946bb43",
   "sourceSize": [

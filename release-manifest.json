@@ -1,13 +1,13 @@
 {
-  "version": "v1.0.0-rc24-dev",
+  "version": "v1.0.0-rc25-dev",
   "status": "unapproved-release-candidate",
   "sha256": {
-    "index.html": "85c11ba0558ebf1970df5a35bff80571683f4b394375257f09076571c863e314",
-    "guide.html": "f5ef9b21daf8475b25830a1177ba0e874530526ce9d185ee25e4f8be39a2563d",
+    "index.html": "48dbb99f3ed9fe4a23ae367093099ecc7aa4391007f297f18cc0d09d4e86854e",
+    "guide.html": "5ea1314ec55e46fc0c1f682ee6224743faaf9c4c0568b8b361e471833c98f5ad",
     "style.css": "77dcf0b5d930d85d3d6203eb41b30bfe46df975080fc2749f55be53d0a89ccf4",
-    "data/content.js": "ead1fca2d015b6504ae5f420bd57d9a4bf0c11e49186e49b385f2467548b87c6",
-    "engine.js": "46da226a099da56de1a16e5a552b6e858bc24075d5ffcc5038a2bcb88c01c268",
-    "app.js": "467821a1141646b02299fd677e97b99d3670dc31034de5138dff5ab714754e5c",
+    "data/content.js": "2f90e0ffd6c18212beec0a5e5aaf4334b4af847239dbdff9334c3b4a6c2dc83f",
+    "engine.js": "632507fda116b42bd4c91c9b3f7ab60df3c559f4c28ae67214b3e96b7d732e22",
+    "app.js": "ec65d43af6d5fe0af6b9ffee16818825770f55bda912c95fe7f51a995af6bf3a",
     "manifest.webmanifest": "47b709e0f7bce2320ed3af95b471d77e49017da8382631cc9e24f864d9d9830b",
     "icon-192.png": "fb9a0d9cfcf78f47a81122e3eecc4e79691223576e6c0b9062d206b5b4a785ca",
     "icon-512.png": "5ce4d4713301c94f966375308e46d77478d4ee538b5486538e6fee4ddc2aae5d",
@@ -19,7 +19,11 @@
     "assets/geo-coast.webp": "3c3b2dba22e485059c0aeffc6c38eb07315b6775a460907ef1f15b34a3329cbe",
     "assets/geo-volcano.webp": "780e8f786152aa3019e7afddd44a2389ce04d201deea40d92172fe85aaf1fe72",
     "assets/geo-slope.webp": "6b289156327fd6796bc2036258fc69f2ed1fd111642ad981dcf2215f4e40ecee",
-    "sw.js": "31ebef65b1bdf06e3cee0eb765c634ee4a907d42ac26da682412f80a210d590c",
-    "favicon.png": "dfb6607437a2c26b5a06cbcf3cf3d6507a9ef8be11fc38d7525cf57c1ea43923"
+    "sw.js": "dce7d64f8d054f0b0ef3632592fabb6229e14de68c76eb2511d0f0de6956f47c",
+    "favicon.png": "dfb6607437a2c26b5a06cbcf3cf3d6507a9ef8be11fc38d7525cf57c1ea43923",
+    "assets/review-quake-classroom.webp": "2b27246f15283b750114f3d92a3a8b07cff859f058c9986bcd42f737ef98b844",
+    "assets/review-quake-road.webp": "eabadafdfd7461c8401f63ecb8db1cdeb9feac9e42d131ba7c7ca3f3661d032d",
+    "assets/review-lightning-schoolyard.webp": "331264b9f7a3317b09ab8e5c4d758f07a883184430b241f1b60b8e3a2264ba9a",
+    "assets/review-corridor-before-fire.webp": "32994b08fdedab58888ab2e20bbd020b3faa3ff3ba8209b164ec51f690a25ccf"
   }
 }
