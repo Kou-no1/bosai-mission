@@ -1,4 +1,4 @@
-name: Bosai RC20 isolated development QA (no deployment)
+name: Bosai RC22 isolated development QA (no deployment)
 on:
   push:
     branches: [dev/rc13-learning-flow]

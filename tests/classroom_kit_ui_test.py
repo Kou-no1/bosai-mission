@@ -59,7 +59,11 @@ def verify_classroom_kit(page):
             expect(page.locator('[data-paper-stage]')).to_have_count(5 if mode=='board' else 0)
             expected_size=paper+(' landscape' if mode=='board' else ' portrait')
             assert expected_size in page.locator('#worksheet-page-style').evaluate('el=>el.textContent')
-            pdf=page.pdf(prefer_css_page_size=True,print_background=True)
+            page.emulate_media(media='print')
+            try:
+                pdf=page.pdf(prefer_css_page_size=True,print_background=True)
+            finally:
+                page.emulate_media(media='screen')
             count=len(re.findall(rb'/Type\s*/Page\b',pdf))
             assert count==1,(paper,mode,count)
     page.locator('[data-action="worksheet-format:work"]').click()

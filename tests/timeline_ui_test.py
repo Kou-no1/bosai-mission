@@ -37,7 +37,7 @@ def verify_timeline(page):
     page.locator('nav [data-nav=timeline]').click()
     assert page.locator('.tl-stage[data-drop-stage=normal] [data-card=map]').count()==1
     assert page.locator('.tl-stage[data-drop-stage=normal] [data-card="hazard-map"]').count()==1
-    page.on('dialog',lambda d:d.accept())
+    page.once('dialog',lambda d:d.accept())
     page.locator('[data-action=tl-reset]').click()
     assert page.locator('.tl-stage .tl-tile').count()==0
     assert page.locator('.tl-bank .tl-tile').count()==18

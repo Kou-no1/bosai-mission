@@ -27,7 +27,11 @@ def verify_lower_grade_lessons(page):
                 expect(page.locator('.picture-correct')).to_have_count(1 if teacher else 0)
                 if teacher and grade=='3': expect(page.locator('.picture-paper-choice .picture-answer')).to_contain_text('自分で119番')
                 assert paper+' portrait' in page.locator('#worksheet-page-style').evaluate('el=>el.textContent')
-                pdf=page.pdf(prefer_css_page_size=True,print_background=True)
+                page.emulate_media(media='print')
+                try:
+                    pdf=page.pdf(prefer_css_page_size=True,print_background=True)
+                finally:
+                    page.emulate_media(media='screen')
                 assert len(re.findall(rb'/Type\s*/Page\b',pdf))==1,(id,paper,teacher)
                 if teacher: page.locator('[data-action=worksheet-key]').click()
         page.locator('[data-action=worksheet-close]').click()
