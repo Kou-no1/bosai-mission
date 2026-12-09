@@ -572,5 +572,46 @@ const TEACHER_KIT_CHECKS=[
   }
 ];
 function teacherKitOverview(record){const groups=TEACHER_KIT_CHECKS.map(g=>({phase:g.phase,title:g.title,items:g.items.map(([id,label])=>({id,label,checked:Object.hasOwn(record||{},id)&&record[id]===true}))}));return {groups,checked:groups.flatMap(g=>g.items).filter(i=>i.checked).length,total:groups.reduce((n,g)=>n+g.items.length,0)};}
-const engine={TEACHER_KIT_CHECKS,teacherKitOverview,INQUIRY_PROJECTS,inquiryProjectSummary,FAMILY_PRACTICE_TASKS,familyPracticeOverview,reviewSelection,reviewNeedsRevisit,reviewGradeTopics,LESSON_META,filterLessons,courseResumeActions,courseStatus,courseOverview,COURSE_MANUAL_KEYS,recordEarth,updateClassVotes,recordStorm,KEY,PREVIOUS_KEY,V2_KEY,LEGACY_KEY,VERSION,blank,validate,load,save,checkTimeline,stockWater};if(typeof module!=='undefined')module.exports=engine;else root.BOSAI_ENGINE=engine;
+/* RC24: explicit visual policy; no image when it risks contradicting the question. */
+const REVIEW_SCENE_MEDIA=Object.freeze({
+  "rv1-01": "room",
+  "rv1-02": "room",
+  "rv1-03": null,
+  "rv1-04": null,
+  "rv1-05": "room",
+  "rv1-06": null,
+  "rv2-01": null,
+  "rv2-02": "road",
+  "rv2-03": "road",
+  "rv2-04": "road",
+  "rv2-05": "road",
+  "rv2-06": null,
+  "rv3-01": "school",
+  "rv3-02": null,
+  "rv3-03": null,
+  "rv3-04": null,
+  "rv3-05": null,
+  "rv3-06": null,
+  "rv4-01": null,
+  "rv4-02": null,
+  "rv4-03": null,
+  "rv4-04": null,
+  "rv4-05": null,
+  "rv4-06": null,
+  "rv5-01": null,
+  "rv5-02": null,
+  "rv5-03": null,
+  "rv5-04": null,
+  "rv5-05": null,
+  "rv5-06": null,
+  "rv6-01": "geo-fault",
+  "rv6-02": "geo-fault",
+  "rv6-03": "geo-coast",
+  "rv6-04": "geo-coast",
+  "rv6-05": "geo-volcano",
+  "rv6-06": "geo-slope"
+});
+function reviewSceneMedia(q){return q&&Object.hasOwn(REVIEW_SCENE_MEDIA,q.id)?REVIEW_SCENE_MEDIA[q.id]:null;}
+function orderedChoices(q,scope='inquiry'){const choices=q.choices;if(!choices.length)return [];const salt=scope+q.id,offset=[...salt].reduce((n,c)=>n+c.charCodeAt(0),0)%choices.length;return [...choices.slice(offset),...choices.slice(0,offset)];}
+const engine={REVIEW_SCENE_MEDIA,reviewSceneMedia,orderedChoices,TEACHER_KIT_CHECKS,teacherKitOverview,INQUIRY_PROJECTS,inquiryProjectSummary,FAMILY_PRACTICE_TASKS,familyPracticeOverview,reviewSelection,reviewNeedsRevisit,reviewGradeTopics,LESSON_META,filterLessons,courseResumeActions,courseStatus,courseOverview,COURSE_MANUAL_KEYS,recordEarth,updateClassVotes,recordStorm,KEY,PREVIOUS_KEY,V2_KEY,LEGACY_KEY,VERSION,blank,validate,load,save,checkTimeline,stockWater};if(typeof module!=='undefined')module.exports=engine;else root.BOSAI_ENGINE=engine;
 })(globalThis);

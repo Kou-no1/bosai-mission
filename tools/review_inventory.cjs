@@ -21,7 +21,7 @@ function build(root){
  for(const s of D.storm.steps)q('storm/'+s.id,s.time+' / '+s.question,{family:D.storm.family,question:s},s.sourceIds);
  for(const l of D.earthLabs)for(const s of l.steps)q('earth/'+l.id+'/'+s.id,l.title+' / '+s.title,s,s.sourceIds);
  for(const s of D.mechanisms)q('model/'+s.id,s.title,s,s.sourceIds);
- for(const s of D.reviewQuestions)q('review/'+s.id,s.grade+'年 / '+s.prompt,s,s.sourceIds);
+ for(const s of D.reviewQuestions)q('review/'+s.id,s.grade+'年 / '+s.prompt,{question:s,displayMedia:E.reviewSceneMedia(s),caption:E.reviewSceneMedia(s)?'関連する絵。問題の場面そのものではない。文の条件を優先。':'文・数字で考える'},s.sourceIds);
  for(const s of D.actions)add('timeline-card',s.id,s.label,s,['timeline','level']);
  for(const s of D.stages)add('timeline-stage',s.id,s.name,s,['timeline','level']);
  for(const l of D.lessons)add('lesson',l.id,l.title,l,l.sourceIds);

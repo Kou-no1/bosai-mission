@@ -144,3 +144,14 @@ body.printing-project .project-line{height:5mm}
 .mono .home-shortcuts{filter:grayscale(1)}
 @media(max-width:760px){.home-shortcuts{padding:8px}.home-shortcut-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.home-shortcut{min-height:53px;padding:6px 3px}.home-shortcut strong{font-size:13px}.home-shortcut small{font-size:10px}.home-shortcuts h2{font-size:14px}}
 @media print{.home-shortcuts{display:none!important}}
+
+/* RC24: readable low-grade review and explicit visual context. */
+.review-text-note{font-size:14px;font-weight:700;background:#edf6f8;border:1px solid #c3dbe0;border-radius:9px;padding:10px 12px;margin:0 0 10px;color:var(--ink)}
+.review-image-note{margin:5px 0 10px;font-size:12px;line-height:1.55}
+.review-easy .review-context,.review-easy .review-option,.review-easy .review-feedback p{font-size:18px;line-height:1.85;overflow-wrap:anywhere}
+.review-easy .review-question h2{font-size:clamp(20px,3vw,24px);line-height:1.65}
+.review-easy .review-option{min-height:64px}
+.review-easy rt{font-size:.56em;font-weight:500;letter-spacing:0}
+.reading-tools button{min-height:48px;min-width:48px;white-space:normal}
+.reading-tools .speech-speed[aria-pressed=true]{background:#e2f1ed;color:#214c3d;border:2px solid #39785d}
+@media(max-width:600px){.reading-tools button{flex:1 1 calc(50% - 6px);padding:7px 5px;font-size:13px}.review-easy .review-context,.review-easy .review-option{font-size:17px}}
