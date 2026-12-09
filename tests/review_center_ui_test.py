@@ -55,6 +55,29 @@ def verify_review_center(page):
     page.locator('[data-action=review-menu]').click()
     page.locator('[data-action="review-learn:review-model:volcano"]').click()
     expect(page.locator('.model-panel h2')).to_contain_text('火山')
+    home()
+    page.locator('[data-action=review-grade-themes]').click()
+    expect(page.locator('#review-grade-theme-title')).to_be_focused()
+    for grade in range(1,7):
+        page.locator(f'[data-action="review-theme-grade:{grade}"]').click()
+        expect(page.locator(f'[data-action="review-theme-grade:{grade}"]')).to_have_attribute('aria-pressed','true')
+        rows=page.evaluate(f'BOSAI_ENGINE.reviewGradeTopics(BOSAI_CONTENT,"{grade}").map(r=>[r.topic.id,r.count])')
+        expect(page.locator('.review-grade-topic-card')).to_have_count(len(rows))
+        for w in (320,375,390,768,1024,1440):
+            page.set_viewport_size({'width':w,'height':900})
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(grade,w)
+            assert page.locator('.review-theme-grade,.review-grade-topic-card').evaluate_all('els=>els.every(e=>e.getBoundingClientRect().height>=48&&e.getBoundingClientRect().width>=48)'),(grade,w)
+        topic,count=rows[0]
+        page.locator(f'[data-action="review-start:grade-topic:{grade}~{topic}"]').click()
+        expect(page.locator('#review-question-title')).to_contain_text(f'1 / {count}')
+        questions=page.evaluate(f'BOSAI_ENGINE.reviewSelection(BOSAI_CONTENT,"grade-topic","{grade}~{topic}").map(q=>q.correct)')
+        for correct in questions:
+            page.locator(f'[data-action="review-answer:{correct}"]').click()
+            page.locator('[data-action=review-next]').click()
+        expect(page.locator('.review-result-count')).to_contain_text(f'{count} / {count}')
+        page.locator('[data-action=review-restart]').click()
+        expect(page.locator('#review-question-title')).to_contain_text(f'1 / {count}')
+        page.locator('[data-action=review-menu]').click()
     assert page.evaluate('localStorage.getItem(BOSAI_ENGINE.KEY)')==before
     home()
     print('PASS review center: 36 questions, six grade runs, hint/reveal/retry, eight themes, continuation, model route, six widths, persistent storage unchanged')

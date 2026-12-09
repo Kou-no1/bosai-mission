@@ -18,3 +18,9 @@ test('numeric review agrees with existing observations; first answer tracking is
  const before=JSON.stringify(first);assert.deepEqual(E.reviewNeedsRevisit(qs,first),[qs[0].id]);assert.equal(JSON.stringify(first),before);
  const blank=E.blank();assert.ok(!Object.hasOwn(blank,'reviewQuestions')&&!Object.hasOwn(blank,'reviewRun'));
 });
+
+test('grade-topic subsets partition each grade; invalid and empty choices are rejected',()=>{
+ for(let i=1;i<=6;i++){const grade=String(i),rows=E.reviewGradeTopics(D,grade),full=E.reviewSelection(D,'grade',grade);assert.ok(rows.length>0);assert.equal(rows.reduce((n,r)=>n+r.count,0),full.length);const ids=rows.flatMap(({topic,count})=>{const qs=E.reviewSelection(D,'grade-topic',grade+'~'+topic.id);assert.equal(qs.length,count);assert.ok(qs.every(q=>q.grade===i&&q.topic===topic.id));return qs.map(q=>q.id)});assert.deepEqual(ids.sort(),full.map(q=>q.id).sort());}
+ for(const bad of ['7~fire','1~unknown','1~fire~extra','01~fire','1:fire','__proto__',null])assert.deepEqual(E.reviewSelection(D,'grade-topic',bad),[]);
+ assert.deepEqual(E.reviewGradeTopics(D,'junior'),[]);assert.deepEqual(E.reviewGradeTopics(D,'7'),[]);
+});
