@@ -187,6 +187,16 @@
       "path": "tools/rc26_scene_art.json",
       "from": "\"status\": \"generated-awaiting-binary-intake-and-independent-review\"",
       "to": "\"status\": \"registered-runtime-integration-awaiting-independent-review\""
+    },
+    {
+      "path": ".github/workflows/dev-learning-qa.yml",
+      "from": "      - run: python tools/verify_rc26_projection.py\n",
+      "to": ""
+    },
+    {
+      "path": ".github/workflows/dev-learning-qa.yml",
+      "from": "      - name: Projected RC26 browser QA when all artwork is registered\n        run: python tools/verify_rc26_projection.py --browser\n",
+      "to": ""
     }
   ],
   "newFiles": {

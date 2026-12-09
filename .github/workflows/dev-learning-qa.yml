@@ -18,6 +18,7 @@ jobs:
           node-version: '22'
       - run: python tools/check_release.py
       - run: python tools/activate_rc26_artwork.py --plan
+      - run: python tools/verify_rc26_projection.py
       - run: |
           node --check app.js
           node --check engine.js
@@ -44,3 +45,5 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - name: Real HTTP, offline, storage and upgrade
         run: python tests/pwa_http_test.py
+      - name: Projected RC26 browser QA when all artwork is registered
+        run: python tools/verify_rc26_projection.py --browser
