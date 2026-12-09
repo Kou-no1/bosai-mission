@@ -1,0 +1,54 @@
+"""RC16 development-only: review questions and topic entry; no persistent writes."""
+from playwright.sync_api import expect
+
+def verify_review_center(page):
+    page.set_viewport_size({'width':1280,'height':1000})
+    home=lambda: page.locator('header .brand-button').click()
+    home()
+    before=page.evaluate('localStorage.getItem(BOSAI_ENGINE.KEY)')
+    page.locator('.review-home [data-action="review-menu"]').click()
+    expect(page.locator('.review-grade')).to_have_count(6)
+    expect(page.locator('.review-topic')).to_have_count(8)
+    for w in (320,375,390,768,1024,1440):
+        page.set_viewport_size({'width':w,'height':900})
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),w
+        assert page.locator('.review-grade,.review-topic-actions button').evaluate_all('els=>els.every(e=>e.getBoundingClientRect().height>=48&&e.getBoundingClientRect().width>=48)'),w
+    for grade in range(1,7):
+        page.locator(f'[data-action="review-start:grade:{grade}"]').click()
+        expect(page.locator('#review-question-title')).to_contain_text('1 / 6')
+        qs=page.evaluate(f'BOSAI_ENGINE.reviewSelection(BOSAI_CONTENT,"grade","{grade}").map(q=>[q.id,q.correct])')
+        if grade==1:
+            page.locator('[data-action=review-hint]').click()
+            expect(page.locator('.review-hint')).to_be_visible()
+            page.locator(f'[data-action="review-answer:{(qs[0][1]+1)%3}"]').click()
+            expect(page.locator('.review-feedback')).to_contain_text('もう一度')
+            expect(page.locator('[data-action=review-next]')).to_have_count(0)
+            page.locator('[data-action=review-reveal]').click()
+            expect(page.locator('[data-action=review-next]')).to_be_visible()
+            page.locator('[data-action=review-next]').click()
+            start=1
+        else: start=0
+        for i in range(start,len(qs)):
+            page.locator(f'[data-action="review-answer:{qs[i][1]}"]').click()
+            expect(page.locator('.review-feedback')).to_contain_text('確かめ')
+            page.locator('[data-action=review-next]').click()
+        expect(page.locator('.review-result-count')).to_contain_text('6 / 6')
+        if grade==1:
+            expect(page.locator('.review-revisit-list article')).to_have_count(1)
+            page.locator('[data-action=review-missed]').click()
+            expect(page.locator('#review-question-title')).to_contain_text('1 / 1')
+            page.locator(f'[data-action="review-answer:{qs[0][1]}"]').click()
+            page.locator('[data-action=review-next]').click()
+            expect(page.locator('.review-result-count')).to_contain_text('1 / 1')
+        page.locator('.review-result [data-action=review-menu]').click()
+    page.locator('[data-action="review-start:topic:tsunami"]').click()
+    expect(page.locator('#review-question-title')).to_contain_text('1 / 2')
+    home();page.locator('.review-home [data-action=review-menu]').click()
+    page.locator('[data-action=review-resume]').click()
+    expect(page.locator('#review-question-title')).to_contain_text('1 / 2')
+    page.locator('[data-action=review-menu]').click()
+    page.locator('[data-action="review-learn:review-model:volcano"]').click()
+    expect(page.locator('.model-panel h2')).to_contain_text('火山')
+    assert page.evaluate('localStorage.getItem(BOSAI_ENGINE.KEY)')==before
+    home()
+    print('PASS review center: 36 questions, six grade runs, hint/reveal/retry, eight themes, continuation, model route, six widths, persistent storage unchanged')

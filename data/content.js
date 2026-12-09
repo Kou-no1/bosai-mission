@@ -2058,6 +2058,866 @@ lessons.push(...[
     }
   }
 ]);
-const content={easyMissions,prefecturePortals,regionHazards,regionFields,familyPlanFields,mechanisms,earthLabs,lessons,storm,sceneMedia,encyclopedia,prefectureGroups,localSourceIds,checkedAt,sources,missions,rain,inquiry,stages,actions,waterSeries,research,discoveries,mapCells,mapQuestion,familyChecks,bagItems};
+// RC16 DEV: original review variants based on existing fictional observations and referenced learning materials.
+const reviewTopics=[
+  {
+    "id": "earthquake",
+    "title": "地震",
+    "media": "room",
+    "desc": "揺れと落下物から身を守る",
+    "learn": [
+      [
+        "地震の場面を考える",
+        "lesson-mission:eq-school"
+      ],
+      [
+        "地震の仕組みを見る",
+        "review-model:quake"
+      ],
+      [
+        "地震の図鑑",
+        "lesson-book:earthquake"
+      ]
+    ]
+  },
+  {
+    "id": "fire",
+    "title": "火災",
+    "media": "school",
+    "desc": "煙を避け、安全な場所から助けを求める",
+    "learn": [
+      [
+        "学校の火災を考える",
+        "lesson-mission:fire-school"
+      ],
+      [
+        "家の火災を考える",
+        "lesson-mission:fire-home"
+      ],
+      [
+        "火災の図鑑",
+        "lesson-book:fire"
+      ]
+    ]
+  },
+  {
+    "id": "flood",
+    "title": "大雨・洪水・内水氾濫",
+    "media": "road",
+    "desc": "雨・川・道路の変化を調べる",
+    "learn": [
+      [
+        "台風接近を体験する",
+        "lab:storm"
+      ],
+      [
+        "大雨の道を観察する",
+        "lesson-scene:road"
+      ],
+      [
+        "雨量と水位を調べる",
+        "lab:research"
+      ]
+    ]
+  },
+  {
+    "id": "tsunami",
+    "title": "津波",
+    "media": "geo-coast",
+    "desc": "海底の変化と波の伝わり方",
+    "learn": [
+      [
+        "津波の仕組みを見る",
+        "review-model:tsunami"
+      ],
+      [
+        "津波の図鑑",
+        "lesson-book:tsunami"
+      ]
+    ]
+  },
+  {
+    "id": "slope",
+    "title": "土砂災害",
+    "media": "geo-slope",
+    "desc": "雨水と斜面の変化を調べる",
+    "learn": [
+      [
+        "斜面の仕組みを見る",
+        "review-model:slope"
+      ],
+      [
+        "土砂災害の図鑑",
+        "lesson-book:landslide"
+      ]
+    ]
+  },
+  {
+    "id": "lightning",
+    "title": "雷",
+    "media": "school",
+    "desc": "雷に気づいたときの行動を考える",
+    "learn": [
+      [
+        "雷の図鑑",
+        "lesson-book:lightning"
+      ]
+    ]
+  },
+  {
+    "id": "volcano",
+    "title": "火山",
+    "media": "geo-volcano",
+    "desc": "噴出物と土地の変化を調べる",
+    "learn": [
+      [
+        "火山の仕組みを見る",
+        "review-model:volcano"
+      ],
+      [
+        "大地の変化研究室",
+        "lab:earth"
+      ]
+    ]
+  },
+  {
+    "id": "prep",
+    "title": "地域の防災・備え",
+    "media": "town",
+    "desc": "地図、備蓄、家族の計画を考える",
+    "learn": [
+      [
+        "防災マップ",
+        "lab:map"
+      ],
+      [
+        "地域防災探究",
+        "lab:region"
+      ],
+      [
+        "家族の計画を作る",
+        "nav:timeline"
+      ]
+    ]
+  }
+];
+const reviewQuestions=[
+  {
+    "id": "rv1-01",
+    "grade": 1,
+    "topic": "earthquake",
+    "media": "room",
+    "context": "まだ じめんは ゆれていないよ。たなの 上に おもい はこが ある。",
+    "prompt": "ふだん、どうして おくと よい？",
+    "options": [
+      "もっと 高い ところに おく",
+      "おとなと ひくい ところに うつす",
+      "はこを いくつも つむ"
+    ],
+    "correct": 1,
+    "reason": "ゆれた ときに はこが おちる きけんを へらそう。おもい ものは おとなと かたづける。",
+    "hint": "おもい ものが 上から おちたら？",
+    "sourceIds": [
+      "furniture"
+    ]
+  },
+  {
+    "id": "rv1-02",
+    "grade": 1,
+    "topic": "earthquake",
+    "media": "room",
+    "context": "げんかんへの とおりみちに、にもつが たくさん ある。",
+    "prompt": "ゆれる まえに、何を する？",
+    "options": [
+      "にもつで 出口を ふさぐ",
+      "そのままに する",
+      "おとなと とおりみちを かたづける"
+    ],
+    "correct": 2,
+    "reason": "とおりみちを あけて おくと、安全に うごきやすくなるよ。",
+    "hint": "にげる とき、通れる みちが ひつようだね。",
+    "sourceIds": [
+      "furniture",
+      "fdma"
+    ]
+  },
+  {
+    "id": "rv1-03",
+    "grade": 1,
+    "topic": "earthquake",
+    "media": "room",
+    "context": "きょうしつで 大きく ゆれた。目の前に じょうぶな つくえが ある。",
+    "prompt": "つくえの 下に 入ったら、どこを まもる？",
+    "options": [
+      "頭と 体",
+      "ランドセルだけ",
+      "つくえの 上の もの"
+    ],
+    "correct": 0,
+    "reason": "おちてくる ものから、頭と 体を まもろう。近くに 安全な つくえが なければ、むりに うごかない。",
+    "hint": "いちばん 大切なのは じぶんの からだ。",
+    "sourceIds": [
+      "earthquake"
+    ]
+  },
+  {
+    "id": "rv1-04",
+    "grade": 1,
+    "topic": "earthquake",
+    "media": "room",
+    "context": "ゆれが おさまった。先生は 安全な 道を たしかめている。",
+    "prompt": "先生が 道を たしかめた あと、どうする？",
+    "options": [
+      "にもつを さがしに もどる",
+      "先生の 話を 聞いて うごく",
+      "ともだちと べつの 道に 行く"
+    ],
+    "correct": 1,
+    "reason": "学校では 安全な 道を たしかめた 先生の 話を 聞こう。にもつより 命が 大切。",
+    "hint": "みんなで 安全に うごくには？",
+    "sourceIds": [
+      "earthquake"
+    ]
+  },
+  {
+    "id": "rv1-05",
+    "grade": 1,
+    "topic": "prep",
+    "media": "room",
+    "context": "へやの 手の とどく 場所に かいちゅうでんとうが ある。",
+    "prompt": "どんな ときの そなえに なる？",
+    "options": [
+      "水が ふえる ときに 道を わたる",
+      "ゆれを とめる",
+      "でんきが つかなくなった とき"
+    ],
+    "correct": 2,
+    "reason": "かいちゅうでんとうは 停電への そなえ。ふだんから おとなと でんちを たしかめよう。",
+    "hint": "くらい ときに つかう ものだね。",
+    "sourceIds": [
+      "family",
+      "stock"
+    ]
+  },
+  {
+    "id": "rv1-06",
+    "grade": 1,
+    "topic": "earthquake",
+    "media": "room",
+    "context": "おとなと たなの 固定を たしかめた。",
+    "prompt": "これで どんな ゆれでも ぜったい 安全？",
+    "options": [
+      "ぜったいとは いえない",
+      "どんな ときも たなの そばが 安全",
+      "ゆれても 何も しなくて よい"
+    ],
+    "correct": 0,
+    "reason": "固定は たおれる きけんを へらす そなえ。でも ぜったい 安全とは いえない。ゆれたら 身を まもろう。",
+    "hint": "そなえを しても、ゆれた ときの 行動は 大切。",
+    "sourceIds": [
+      "furniture",
+      "earthquake"
+    ]
+  },
+  {
+    "id": "rv2-01",
+    "grade": 2,
+    "topic": "earthquake",
+    "media": "town",
+    "context": "かえり道で ゆれた。近くに ブロックの かべが ある。",
+    "prompt": "かべに 近づかない ほうが よいのは なぜ？",
+    "options": [
+      "かべの 色が くらいから",
+      "たおれる ことが あるから",
+      "かべは ゆれないから"
+    ],
+    "correct": 1,
+    "reason": "ゆれで かべが たおれる きけんが あるよ。まわりの 車や おちる ものも たしかめ、安全な 場所で 身を まもる。",
+    "hint": "ゆれで 大きな ものが どうなるかな。",
+    "sourceIds": [
+      "earthquake"
+    ]
+  },
+  {
+    "id": "rv2-02",
+    "grade": 2,
+    "topic": "flood",
+    "media": "road",
+    "context": "いつもの 道に 水が たまった。深さも 足元も 見えない。",
+    "prompt": "道の 何が 分からない？",
+    "options": [
+      "いつも 通るから 全部 分かる",
+      "水の 色だけで 安全が 分かる",
+      "水の 深さや 流れ、足元の ようす"
+    ],
+    "correct": 2,
+    "reason": "水に かくれた 穴や 流れが 分からない。入らず、安全な 場所で 大人に そうだんしよう。",
+    "hint": "水の 下に 何が あるか 見える？",
+    "sourceIds": [
+      "rain",
+      "level",
+      "map"
+    ]
+  },
+  {
+    "id": "rv2-03",
+    "grade": 2,
+    "topic": "flood",
+    "media": "road",
+    "context": "学校の 下校前に 大雨。いつもの 道に 水が たまっている という 知らせが ある。",
+    "prompt": "どんな かえり方を 考える？",
+    "options": [
+      "学校と 家ぞくが たしかめた 安全な 方法",
+      "友だちと 川を 見に 行く",
+      "いつもの 道なら そのまま 帰る"
+    ],
+    "correct": 0,
+    "reason": "いつもの 道が 安全とは かぎらない。学校や 家ぞくが 安全を たしかめた 方法を 選ぼう。",
+    "hint": "いつもと 違う 道の ようすに 注意しよう。",
+    "sourceIds": [
+      "rain",
+      "level"
+    ]
+  },
+  {
+    "id": "rv2-04",
+    "grade": 2,
+    "topic": "flood",
+    "media": "road",
+    "context": "雨で、川の 水が ふえている かもしれない。",
+    "prompt": "川の ようすを 知りたい ときは？",
+    "options": [
+      "川の すぐそばへ 行く",
+      "安全な 場所で 大人と 公式の 情報を 見る",
+      "橋から のぞきこむ"
+    ],
+    "correct": 1,
+    "reason": "川に 近づいて 調べない。安全な 場所で 大人と 気象庁や 自治体などの 情報を たしかめよう。",
+    "hint": "見に 行かなくても 分かる 方法を 考えよう。",
+    "sourceIds": [
+      "rain",
+      "rainPortal"
+    ]
+  },
+  {
+    "id": "rv2-05",
+    "grade": 2,
+    "topic": "flood",
+    "media": "road",
+    "context": "大雨の あと、低い 道が 水びたしに なっている。",
+    "prompt": "川から 離れていても 水が たまる ことは ある？",
+    "options": [
+      "川の そば だけ",
+      "ない。低い 道は いつも 安全",
+      "ある。雨水を 流しきれない ことが ある"
+    ],
+    "correct": 2,
+    "reason": "雨水が 流しきれない と、低い 道などにも 水が たまる ことが ある。水の 中には 入らない。",
+    "hint": "雨は 川だけに ふる わけでは ないね。",
+    "sourceIds": [
+      "inlandTerms",
+      "map"
+    ]
+  },
+  {
+    "id": "rv2-06",
+    "grade": 2,
+    "topic": "lightning",
+    "media": "school",
+    "context": "校庭で あそんでいたら 雷の 音。すぐ 入れる 安全な 校舎が 近くに ある。",
+    "prompt": "光るのを 見てから にげる？",
+    "options": [
+      "音に 気づいたら 早く 安全な 校舎へ",
+      "木の 下で 待つ",
+      "もう少し あそぶ"
+    ],
+    "correct": 0,
+    "reason": "雷の 音が 聞こえたら、外の 活動を やめて すぐ 安全な 建物へ。情報を 待つため 外に とどまらない。",
+    "hint": "雷の 音も、早く 身を まもる 手がかり。",
+    "sourceIds": [
+      "thunder"
+    ]
+  },
+  {
+    "id": "rv3-01",
+    "grade": 3,
+    "topic": "fire",
+    "media": "school",
+    "context": "火災の知らせ。煙のない別の経路を先生が確認しました。",
+    "prompt": "煙を避ける理由として適切なのは？",
+    "options": [
+      "煙があれば道がよく見える",
+      "煙には有害な成分が含まれ、視界も悪くなることがある",
+      "煙には危険がない"
+    ],
+    "correct": 1,
+    "reason": "煙には有害な気体などが含まれることがあり、視界が悪くなる危険もある。安全が確認された経路を使う。",
+    "hint": "煙の中では、息をすることや周囲を見ることはどうなる？",
+    "sourceIds": [
+      "fire",
+      "fireEvac"
+    ]
+  },
+  {
+    "id": "rv3-02",
+    "grade": 3,
+    "topic": "fire",
+    "media": "school",
+    "context": "まだ火災は起きていません。廊下にたくさん荷物があります。",
+    "prompt": "学校で普段から確認することは？",
+    "options": [
+      "避難する道に荷物を置く",
+      "通り道を気にしない",
+      "通り道を片付け、先生と避難方法を確認する"
+    ],
+    "correct": 2,
+    "reason": "通り道に荷物があると避難を妨げる。平常時の整理と学校の避難訓練が大切。",
+    "hint": "みんなが通る道を想像しよう。",
+    "sourceIds": [
+      "fire",
+      "fdma"
+    ]
+  },
+  {
+    "id": "rv3-03",
+    "grade": 3,
+    "topic": "fire",
+    "media": "school",
+    "context": "火災から安全な場所に出ました。教室に大事な物が残っています。",
+    "prompt": "どうする理由を説明できる？",
+    "options": [
+      "命を優先し、取りに戻らない",
+      "大事な物なら取りに戻る",
+      "火が見えなくなるまで入口に近づく"
+    ],
+    "correct": 0,
+    "reason": "危険な建物には戻らない。持ち物より命を優先し、安全な場所で先生などの指示を確認する。",
+    "hint": "取りに戻ると、また危険に近づくことになるね。",
+    "sourceIds": [
+      "fireEvac"
+    ]
+  },
+  {
+    "id": "rv3-04",
+    "grade": 3,
+    "topic": "fire",
+    "media": "room",
+    "context": "家で火災が起き、煙のない安全な出口から外に出ました。まだ通報していません。",
+    "prompt": "119番通報ができる大人が近くにいない場合は？",
+    "options": [
+      "大人が来るまで何もしない",
+      "安全な場所から自分で119番する",
+      "建物の中へ戻って電話を探す"
+    ],
+    "correct": 1,
+    "reason": "安全を確保してから助けを求める。大人がいない、または通報できない場合は、安全な場所から自分で119番する。",
+    "hint": "安全な場所から、消防の助けにつなげよう。",
+    "sourceIds": [
+      "call",
+      "fireEvac"
+    ]
+  },
+  {
+    "id": "rv3-05",
+    "grade": 3,
+    "topic": "fire",
+    "media": "room",
+    "context": "火災から離れた安全な場所で119番通報をします。",
+    "prompt": "消防に伝えることは？",
+    "options": [
+      "好きな食べ物だけ",
+      "写真を撮ってから話す",
+      "火災の場所や状況"
+    ],
+    "correct": 2,
+    "reason": "場所や状況を伝え、消防の質問を聞く。通報は実際の緊急時だけ。授業中に本当に119番へ電話しない。",
+    "hint": "助けに来る人が必要とする情報は何だろう。",
+    "sourceIds": [
+      "call"
+    ]
+  },
+  {
+    "id": "rv3-06",
+    "grade": 3,
+    "topic": "fire",
+    "media": "school",
+    "context": "社会の授業で119番の役割を学習しています。",
+    "prompt": "通報の練習はどうする？",
+    "options": [
+      "電話をかけず、先生と役割を決めて練習する",
+      "本当に119番に電話して練習する",
+      "緊急でないのに消防を呼ぶ"
+    ],
+    "correct": 0,
+    "reason": "緊急通報は実際の緊急時に利用する。授業では発信せず、先生と安全な場所から知らせる場面を話し合う。",
+    "hint": "本当に助けが必要な人のための電話だね。",
+    "sourceIds": [
+      "call"
+    ]
+  },
+  {
+    "id": "rv4-01",
+    "grade": 4,
+    "topic": "prep",
+    "media": "town",
+    "context": "地域の洪水ハザードマップを調べています。",
+    "prompt": "色や模様の意味を知るため、まず見るものは？",
+    "options": [
+      "地図の見た目のきれいさ",
+      "凡例と地図の想定条件",
+      "自分の好きな色"
+    ],
+    "correct": 1,
+    "reason": "凡例は地図に使われる色や記号の意味を示す。何を想定した地図なのかも確認する。",
+    "hint": "地図の説明部分に注目しよう。",
+    "sourceIds": [
+      "map",
+      "mapTerms"
+    ]
+  },
+  {
+    "id": "rv4-02",
+    "grade": 4,
+    "topic": "prep",
+    "media": "town",
+    "context": "架空の町では、高い土地が洪水の想定浸水区域外とされています。",
+    "prompt": "洪水の区域外なら、すべての災害で安全と言える？",
+    "options": [
+      "すべての災害で安全",
+      "地図の外側なら何も調べなくてよい",
+      "言えない。土砂災害など別の資料や状況も確認する"
+    ],
+    "correct": 2,
+    "reason": "災害の種類や地図の想定条件は異なる。区域外でも別の災害や経路、当日の状況を確認する。",
+    "hint": "洪水の地図は何を想定しているかな。",
+    "sourceIds": [
+      "map",
+      "hazardGuide"
+    ]
+  },
+  {
+    "id": "rv4-03",
+    "grade": 4,
+    "topic": "prep",
+    "media": "town",
+    "context": "架空の地図で南の体育館は地震向けに指定され、洪水向けには指定されていません。",
+    "prompt": "洪水への備えではどう考える？",
+    "options": [
+      "洪水に対応する指定の場所を別に確認する",
+      "地震向けなら洪水でも必ず使える",
+      "施設の名前だけで決める"
+    ],
+    "correct": 0,
+    "reason": "指定緊急避難場所は災害の種類によって異なる。指定種別、開設状況、経路を自治体資料などで確認する。",
+    "hint": "「何の災害に対応するか」が重要。",
+    "sourceIds": [
+      "map",
+      "evacPlaces",
+      "level"
+    ]
+  },
+  {
+    "id": "rv4-04",
+    "grade": 4,
+    "topic": "prep",
+    "media": "town",
+    "context": "平常時、家族で洪水に対応する避難先を確認しました。",
+    "prompt": "実際の避難時、ほかに確認することは？",
+    "options": [
+      "建物の名前だけで出発する",
+      "開設状況、道路の安全、家族の条件",
+      "いつも通る橋なら必ず通れる"
+    ],
+    "correct": 1,
+    "reason": "指定されていても、実際の開設や道の安全は当日の条件による。危険が迫る前に家族と計画し、無理な移動をしない。",
+    "hint": "場所が分かることと、安全に行けることは別。",
+    "sourceIds": [
+      "evacPlaces",
+      "timeline",
+      "level"
+    ]
+  },
+  {
+    "id": "rv4-05",
+    "grade": 4,
+    "topic": "prep",
+    "media": "room",
+    "context": "家族で防災計画を話し合っています。",
+    "prompt": "今のうちに確認することとして適切なのは？",
+    "options": [
+      "危険になってから初めて連絡方法を考える",
+      "大人だけに任せて何も聞かない",
+      "安否確認の方法や連絡方法を家族と相談する"
+    ],
+    "correct": 2,
+    "reason": "平常時から連絡方法などを話し合うと備えになる。教材に個人の住所や電話番号を入力する必要はない。",
+    "hint": "離れている場合にも考えられる備えを探そう。",
+    "sourceIds": [
+      "family",
+      "homePrepare"
+    ]
+  },
+  {
+    "id": "rv4-06",
+    "grade": 4,
+    "topic": "prep",
+    "media": "room",
+    "context": "水の備蓄を計算する教材では、飲料・調理用の水を考えています。",
+    "prompt": "この水以外に考える備えは？",
+    "options": [
+      "トイレや衛生用品、食料なども家族で確認する",
+      "飲み水があれば他の備えはすべて不要",
+      "必要な物はどの家庭も完全に同じ"
+    ],
+    "correct": 0,
+    "reason": "飲料・調理用の水と生活用水などは区別する。季節や家族の状況に合わせ、食料、トイレ、衛生用品なども確認する。",
+    "hint": "水を飲むこと以外にも生活に必要なものがあるね。",
+    "sourceIds": [
+      "stock",
+      "water",
+      "family"
+    ]
+  },
+  {
+    "id": "rv5-01",
+    "grade": 5,
+    "topic": "flood",
+    "media": "road",
+    "context": "架空の雨量記録：9時は7 mm、10時は12 mm。",
+    "prompt": "1時間の記録どうしの差は？",
+    "options": [
+      "19 mm",
+      "5 mm",
+      "7 mm"
+    ],
+    "correct": 1,
+    "reason": "12−7＝5 mm。記録した雨量の差で、川の増水時刻や避難時刻を決める計算ではない。",
+    "hint": "後の数から前の数を引こう。",
+    "sourceIds": [
+      "curriculum",
+      "rain"
+    ]
+  },
+  {
+    "id": "rv5-02",
+    "grade": 5,
+    "topic": "flood",
+    "media": "road",
+    "context": "架空の川の水位：11時は1.4 m、12時は2.1 m。",
+    "prompt": "水位の変化は？",
+    "options": [
+      "3.5 m 下がった",
+      "0.7 m 下がった",
+      "0.7 m 上がった"
+    ],
+    "correct": 2,
+    "reason": "2.1−1.4＝0.7 m。水位は決められた基準からの高さであり、水深や浸水深とは別の量。",
+    "hint": "後の水位は前より大きいかな。",
+    "sourceIds": [
+      "curriculum",
+      "rainPortal"
+    ]
+  },
+  {
+    "id": "rv5-03",
+    "grade": 5,
+    "topic": "flood",
+    "media": "road",
+    "context": "架空の台風資料。当日9時：町の雨量9 mm、上流の雨量28 mm。",
+    "prompt": "どちらの記録が何mm多い？",
+    "options": [
+      "上流が19 mm多い",
+      "町が19 mm多い",
+      "上流が37 mm多い"
+    ],
+    "correct": 0,
+    "reason": "28−9＝19 mm。町と上流は別の観測地点。上流の雨も川の水位に関係し、これだけでは安全を判断できない。",
+    "hint": "28と9の差を求めよう。",
+    "sourceIds": [
+      "curriculum",
+      "rainPortal"
+    ]
+  },
+  {
+    "id": "rv5-04",
+    "grade": 5,
+    "topic": "flood",
+    "media": "road",
+    "context": "架空の台風資料。15時：雨量45 mm、水位2.4 m。18時：雨量6 mm、水位2.9 m。",
+    "prompt": "この記録の特徴は？",
+    "options": [
+      "雨量も水位も下がった",
+      "雨量が減ったのに水位が上がった",
+      "雨量も水位も変わらない"
+    ],
+    "correct": 1,
+    "reason": "雨量は39 mm減り、水位は0.5 m上がった。上流など流域の水が集まる時間差も考えられる。雨が弱くなっただけで安全とは言えない。",
+    "hint": "二つの数値の変化を別々に比べよう。",
+    "sourceIds": [
+      "rainPortal",
+      "curriculum",
+      "level"
+    ]
+  },
+  {
+    "id": "rv5-05",
+    "grade": 5,
+    "topic": "flood",
+    "media": "road",
+    "context": "台風の予報円を見ています。",
+    "prompt": "予報円と雨・風の範囲の関係は？",
+    "options": [
+      "予報円の外は必ず安全",
+      "予報円は雨が降る範囲そのもの",
+      "予報円は台風の中心位置の予想範囲で、雨・風の範囲そのものではない"
+    ],
+    "correct": 2,
+    "reason": "予報円は予報時刻の台風の中心位置の不確かさを示す。円の外でも雨や風の影響を受けることがある。",
+    "hint": "円が何の位置を表すのかに注目。",
+    "sourceIds": [
+      "typhoon"
+    ]
+  },
+  {
+    "id": "rv5-06",
+    "grade": 5,
+    "topic": "prep",
+    "media": "town",
+    "context": "架空の家族は危険な場所に住み、移動に時間がかかる人がいます。安全な移動経路が確認され、警戒レベル3の高齢者等避難が出ました。",
+    "prompt": "この場面での計画として適切なのは？",
+    "options": [
+      "時間がかかる家族と早めに安全な場所へ避難する",
+      "警戒レベル5まで待つ",
+      "川を近くで見てから決める"
+    ],
+    "correct": 0,
+    "reason": "危険な場所にいる避難に時間がかかる人などは警戒レベル3を目安に早めに避難する。支援する人も安全を確かめて行動する。レベル5を待たない。",
+    "hint": "移動に時間が必要な家族がいるという条件を考えよう。",
+    "sourceIds": [
+      "timeline",
+      "level"
+    ]
+  },
+  {
+    "id": "rv6-01",
+    "grade": 6,
+    "topic": "earthquake",
+    "media": "geo-fault",
+    "context": "地震と断層の学習モデルで、P波とS波の広がりを比べました。",
+    "prompt": "モデルで示した伝わる速さの関係は？",
+    "options": [
+      "S波はいつもP波より速い",
+      "P波はS波より速く伝わる",
+      "P波もS波も伝わらない"
+    ],
+    "correct": 1,
+    "reason": "P波はS波より速く伝わる性質がある。模式図は概念を示すもので、実際の揺れの時刻や安全を計算するものではない。",
+    "hint": "先に伝わる波と後から伝わる波を思い出そう。",
+    "sourceIds": [
+      "modelFault",
+      "modelEEW"
+    ]
+  },
+  {
+    "id": "rv6-02",
+    "grade": 6,
+    "topic": "earthquake",
+    "media": "geo-fault",
+    "context": "地下で岩盤が急激にずれる例を学習しました。地表から断層が見えない場所もあります。",
+    "prompt": "地表に断層が見えない場合、揺れないと言える？",
+    "options": [
+      "断層が見えない場所は必ず揺れない",
+      "地表のひびだけが地震を起こす",
+      "言えない。地下のずれによる地震波が地中を伝わる"
+    ],
+    "correct": 2,
+    "reason": "地震波は地下から伝わるため、地表に断層が見えるかどうかだけでは揺れを判断できない。",
+    "hint": "揺れを伝える波は地下から広がる。",
+    "sourceIds": [
+      "modelFault",
+      "modelEEW"
+    ]
+  },
+  {
+    "id": "rv6-03",
+    "grade": 6,
+    "topic": "tsunami",
+    "media": "geo-coast",
+    "context": "津波のモデルで、海底の変形により海水が動く例を観察しました。",
+    "prompt": "津波が浅い海へ近づくとどうなる場合がある？",
+    "options": [
+      "伝わる速さが低下し、波が高くなることがある",
+      "必ず消える",
+      "波の高さも速さも常に同じ"
+    ],
+    "correct": 0,
+    "reason": "浅い海では伝わる速さが低下し、波が高くなる場合がある。実際の高さや到達時刻は模式図から決められない。",
+    "hint": "海の深さと波の変化を比べよう。",
+    "sourceIds": [
+      "modelTsunami"
+    ]
+  },
+  {
+    "id": "rv6-04",
+    "grade": 6,
+    "topic": "tsunami",
+    "media": "geo-coast",
+    "context": "海岸近くで強い揺れを感じ、揺れから身を守った後、高い安全な場所へ避難しました。",
+    "prompt": "第1波の後の行動として適切なのは？",
+    "options": [
+      "第1波の後は必ず海岸に戻れる",
+      "警報等の解除まで戻らず、安全を確保する",
+      "潮が引いたか確かめるため海へ行く"
+    ],
+    "correct": 1,
+    "reason": "第1波が最大とは限らず、津波は繰り返す場合がある。海岸へ確認しに行かず、警報等が解除されるまで安全を確保する。",
+    "hint": "津波は一度で終わるとは限らない。",
+    "sourceIds": [
+      "modelTsunamiSafe",
+      "tsunami"
+    ]
+  },
+  {
+    "id": "rv6-05",
+    "grade": 6,
+    "topic": "volcano",
+    "media": "geo-volcano",
+    "context": "火山の学習モデルで、噴火後の土地の変化を観察しました。",
+    "prompt": "土地が変化する例として適切なのは？",
+    "options": [
+      "噴出物は土地に影響しない",
+      "噴火はすべて同じように進む",
+      "溶岩が冷えて固まったり、火山灰などが積もったりする"
+    ],
+    "correct": 2,
+    "reason": "溶岩や火山灰などによって土地が変化することがある。噴火の様式はさまざまで、図だけで安全な距離を決めない。",
+    "hint": "火口から出た物がどこへ行くか考えよう。",
+    "sourceIds": [
+      "modelVolcano",
+      "modelAsh"
+    ]
+  },
+  {
+    "id": "rv6-06",
+    "grade": 6,
+    "topic": "slope",
+    "media": "geo-slope",
+    "context": "雨水と斜面のモデルで、地中へ水がしみ込む例を見ました。",
+    "prompt": "水分が増えた斜面について適切な説明は？",
+    "options": [
+      "土の抵抗力が弱まる場合があり、前兆なしに崩れることもある",
+      "雨量だけで崩れる時刻を必ず予測できる",
+      "前兆が見えなければ必ず安全"
+    ],
+    "correct": 0,
+    "reason": "地質や傾き、水分などが関係し、崩壊が突然起こることもある。危険な斜面を見に行かず、公式情報と状況を確認して早めに安全を確保する。",
+    "hint": "水分だけでなく場所による違いもある。",
+    "sourceIds": [
+      "modelSlope",
+      "geoSlope"
+    ]
+  }
+];
+const content={reviewTopics,reviewQuestions,easyMissions,prefecturePortals,regionHazards,regionFields,familyPlanFields,mechanisms,earthLabs,lessons,storm,sceneMedia,encyclopedia,prefectureGroups,localSourceIds,checkedAt,sources,missions,rain,inquiry,stages,actions,waterSeries,research,discoveries,mapCells,mapQuestion,familyChecks,bagItems};
 if(typeof module!=='undefined')module.exports=content;else root.BOSAI_CONTENT=content;
 })(globalThis);

@@ -72,5 +72,10 @@ const LESSON_META={
 };
 function filterLessons(lessons,grade='all',topic='all'){return lessons.filter(l=>{const m=LESSON_META[l.id];return (grade==='all'||m?.grades.includes(grade))&&(topic==='all'||m?.topic===topic);});}
 
-const engine={LESSON_META,filterLessons,courseResumeActions,courseStatus,courseOverview,COURSE_MANUAL_KEYS,recordEarth,updateClassVotes,recordStorm,KEY,PREVIOUS_KEY,V2_KEY,LEGACY_KEY,VERSION,blank,validate,load,save,checkTimeline,stockWater};if(typeof module!=='undefined')module.exports=engine;else root.BOSAI_ENGINE=engine;
+
+/* RC16: pure review-selection helpers. Review records are never written by the engine. */
+function reviewSelection(data,kind,id){const bank=Array.isArray(data.reviewQuestions)?data.reviewQuestions:[];if(kind==='grade'&&/^[1-6]$/.test(String(id)))return bank.filter(q=>q.grade===Number(id));if(kind==='topic'&&data.reviewTopics?.some(t=>t.id===id))return bank.filter(q=>q.topic===id);return [];}
+function reviewNeedsRevisit(items,first){return items.filter(q=>Number.isInteger(first?.[q.id])&&first[q.id]!==q.correct).map(q=>q.id);}
+
+const engine={reviewSelection,reviewNeedsRevisit,LESSON_META,filterLessons,courseResumeActions,courseStatus,courseOverview,COURSE_MANUAL_KEYS,recordEarth,updateClassVotes,recordStorm,KEY,PREVIOUS_KEY,V2_KEY,LEGACY_KEY,VERSION,blank,validate,load,save,checkTimeline,stockWater};if(typeof module!=='undefined')module.exports=engine;else root.BOSAI_ENGINE=engine;
 })(globalThis);
