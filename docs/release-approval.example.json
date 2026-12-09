@@ -1,9 +1,16 @@
 {
+  "schemaVersion": 2,
   "approvedManifestSHA256": "",
+  "approvedInventorySHA256": "",
   "reviewedQuestionCount": 0,
   "deviceQA": false,
   "pwaQA": false,
   "regionalLinkQA": false,
   "accessibilityQA": false,
-  "contentReviewQA": false
+  "contentReviewQA": false,
+  "printQA": false,
+  "assetRightsQA": false,
+  "learnerUsabilityQA": false,
+  "ownerApprovalQA": false,
+  "reviewedItems": []
 }
