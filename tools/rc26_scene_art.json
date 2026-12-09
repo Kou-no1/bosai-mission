@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "baseRuntimeVersion": "v1.0.0-rc25-dev",
+  "targetRuntimeVersion": "v1.0.0-rc26-dev",
+  "status": "generated-awaiting-binary-intake-and-independent-review",
+  "generator": "GPT Images",
+  "sourceGenId": "79e3343a-fac6-4ac4-9dc2-6eddb9c61aa7",
+  "sourceSize": [
+    1536,
+    1024
+  ],
+  "assets": [
+    {
+      "id": "review-quake-after-classroom",
+      "path": "assets/review-quake-after-classroom.webp",
+      "questionIds": [
+        "rv1-04"
+      ],
+      "practiceIds": [],
+      "sha256": "4bb60d28e378eb1b1c990d607e47e3d8cb1f0de34471168065866666e1afdfac",
+      "bytes": 125184,
+      "width": 768,
+      "height": 512,
+      "alt": "地震の揺れが収まった想定で、先生が教室の出入口から廊下を確認し、児童が先生を見ている。"
+    },
+    {
+      "id": "review-fire-call-safe",
+      "path": "assets/review-fire-call-safe.webp",
+      "questionIds": [
+        "rv3-05"
+      ],
+      "practiceIds": [],
+      "sha256": "c9aea25849fe43d820d043370f0a4e54d2b4d8825472f25348dd0cdf37a32c0e",
+      "bytes": 144830,
+      "width": 768,
+      "height": 512,
+      "alt": "火災の場所から離れた屋外で、児童が電話で通報している想定。遠くに煙が見える。"
+    },
+    {
+      "id": "family-emergency-bag",
+      "path": "assets/family-emergency-bag.webp",
+      "questionIds": [],
+      "practiceIds": [
+        "bag"
+      ],
+      "sha256": "690363978495ce4f33e06308095a01170466aed7215452c1fdbdc5d0ca829351",
+      "bytes": 136442,
+      "width": 768,
+      "height": 512,
+      "alt": "家族が開いた持ち出し袋と懐中電灯、水などを確認している架空の場面。"
+    },
+    {
+      "id": "family-disaster-meeting",
+      "path": "assets/family-disaster-meeting.webp",
+      "questionIds": [
+        "rv4-05"
+      ],
+      "practiceIds": [
+        "talk"
+      ],
+      "sha256": "5616823386656dd2570c785dd7b712006505f0ea7290d9deaa3382bea3a91bbf",
+      "bytes": 142876,
+      "width": 768,
+      "height": 512,
+      "alt": "家族が机を囲み、架空の地図とノートを前に防災の話し合いをしている。"
+    }
+  ]
+}

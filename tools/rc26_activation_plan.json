@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "baseRuntimeVersion": "v1.0.0-rc25-dev",
+  "targetRuntimeVersion": "v1.0.0-rc26-dev",
+  "edits": [
+    {
+      "path": "data/content.js",
+      "from": "    \"id\": \"rv1-04\",\n    \"grade\": 1,\n    \"topic\": \"earthquake\",\n    \"media\": \"room\"",
+      "to": "    \"id\": \"rv1-04\",\n    \"grade\": 1,\n    \"topic\": \"earthquake\",\n    \"media\": \"review-quake-after-classroom\""
+    },
+    {
+      "path": "engine.js",
+      "from": "\"rv1-04\": null",
+      "to": "\"rv1-04\": \"review-quake-after-classroom\""
+    },
+    {
+      "path": "data/content.js",
+      "from": "    \"id\": \"rv3-05\",\n    \"grade\": 3,\n    \"topic\": \"fire\",\n    \"media\": \"room\"",
+      "to": "    \"id\": \"rv3-05\",\n    \"grade\": 3,\n    \"topic\": \"fire\",\n    \"media\": \"review-fire-call-safe\""
+    },
+    {
+      "path": "engine.js",
+      "from": "\"rv3-05\": null",
+      "to": "\"rv3-05\": \"review-fire-call-safe\""
+    },
+    {
+      "path": "data/content.js",
+      "from": "    \"id\": \"rv4-05\",\n    \"grade\": 4,\n    \"topic\": \"prep\",\n    \"media\": \"room\"",
+      "to": "    \"id\": \"rv4-05\",\n    \"grade\": 4,\n    \"topic\": \"prep\",\n    \"media\": \"family-disaster-meeting\""
+    },
+    {
+      "path": "engine.js",
+      "from": "\"rv4-05\": null",
+      "to": "\"rv4-05\": \"family-disaster-meeting\""
+    },
+    {
+      "path": "data/content.js",
+      "from": "const content={",
+      "to": "Object.assign(sceneMedia,{\n  \"review-quake-after-classroom\": {\n    \"path\": \"assets/review-quake-after-classroom.webp\",\n    \"alt\": \"地震の揺れが収まった想定で、先生が教室の出入口から廊下を確認し、児童が先生を見ている。\",\n    \"hotspots\": [],\n    \"width\": 768,\n    \"height\": 512,\n    \"dedicated\": true\n  },\n  \"review-fire-call-safe\": {\n    \"path\": \"assets/review-fire-call-safe.webp\",\n    \"alt\": \"火災の場所から離れた屋外で、児童が電話で通報している想定。遠くに煙が見える。\",\n    \"hotspots\": [],\n    \"width\": 768,\n    \"height\": 512,\n    \"dedicated\": true\n  },\n  \"family-emergency-bag\": {\n    \"path\": \"assets/family-emergency-bag.webp\",\n    \"alt\": \"家族が開いた持ち出し袋と懐中電灯、水などを確認している架空の場面。\",\n    \"hotspots\": [],\n    \"width\": 768,\n    \"height\": 512,\n    \"dedicated\": true\n  },\n  \"family-disaster-meeting\": {\n    \"path\": \"assets/family-disaster-meeting.webp\",\n    \"alt\": \"家族が机を囲み、架空の地図とノートを前に防災の話し合いをしている。\",\n    \"hotspots\": [],\n    \"width\": 768,\n    \"height\": 512,\n    \"dedicated\": true\n  }\n});\nconst content={"
+    },
+    {
+      "path": "engine.js",
+      "from": "    \"id\": \"bag\",\n    \"title\": \"持ち出し袋を見直す\",\n    \"media\": \"room\"",
+      "to": "    \"id\": \"bag\",\n    \"title\": \"持ち出し袋を見直す\",\n    \"media\": \"family-emergency-bag\""
+    },
+    {
+      "path": "engine.js",
+      "from": "    \"id\": \"talk\",\n    \"title\": \"家族の防災会議をする\",\n    \"media\": \"school\"",
+      "to": "    \"id\": \"talk\",\n    \"title\": \"家族の防災会議をする\",\n    \"media\": \"family-disaster-meeting\""
+    },
+    {
+      "path": "app.js",
+      "from": "<img src=\"assets/${esc(t.media)}.webp\" alt=\"\" width=\"883\" height=\"440\" loading=\"lazy\"><span><small>ミッション",
+      "to": "<img src=\"${esc(D.sceneMedia[t.media].path)}\" alt=\"\" width=\"${D.sceneMedia[t.media].width||883}\" height=\"${D.sceneMedia[t.media].height||440}\" loading=\"lazy\"><span><small>ミッション"
+    },
+    {
+      "path": "app.js",
+      "from": "const t=practiceTasks[practiceIndex],row=practiceRows().rows[practiceIndex];return `<section",
+      "to": "const t=practiceTasks[practiceIndex],row=practiceRows().rows[practiceIndex],art=D.sceneMedia[t.media];return `<section"
+    },
+    {
+      "path": "app.js",
+      "from": "<figure class=\"panel practice-image\"><img src=\"assets/${esc(t.media)}.webp\" alt=\"\" width=\"883\" height=\"440\"><figcaption>生成イラスト・架空の学習場面</figcaption>",
+      "to": "<figure class=\"panel practice-image\" data-practice-media=\"${art.dedicated?'dedicated':'related'}\"><img src=\"${esc(art.path)}\" alt=\"${art.dedicated?esc(art.alt):''}\" width=\"${art.width||883}\" height=\"${art.height||440}\"><figcaption>${art.dedicated?'この活動に合わせた生成イラスト。写っている物や地図は学習用の例です。実際の備えは家族と確認してください。':'生成イラスト・架空の学習場面'}</figcaption>"
+    },
+    {
+      "path": "style.css",
+      "from": "/* RC24: readable low-grade review and explicit visual context. */",
+      "to": "/* RC26: retain entire 3:2 dedicated scenes, without cropping key context. */\n.review-scenario[data-scene-media=dedicated]>img,.practice-image[data-practice-media=dedicated] img{aspect-ratio:3/2;object-fit:contain;max-height:none;background:#eaf0f2}\n/* RC24: readable low-grade review and explicit visual context. */"
+    },
+    {
+      "path": "index.html",
+      "from": "RC25（未公開）",
+      "to": "RC26（未公開）"
+    },
+    {
+      "path": "guide.html",
+      "from": "v1.0.0-rc25-dev",
+      "to": "v1.0.0-rc26-dev"
+    },
+    {
+      "path": "guide.html",
+      "from": "4場面に専用の生成イラストを追加。",
+      "to": "地震・火災・雷・家庭の備えなど8場面に専用の生成イラストを追加。"
+    },
+    {
+      "path": "sw.js",
+      "from": "v1.0.0-rc25-dev",
+      "to": "v1.0.0-rc26-dev"
+    },
+    {
+      "path": "sw.js",
+      "from": "'./assets/review-corridor-before-fire.webp'];",
+      "to": "'./assets/review-corridor-before-fire.webp','./assets/review-quake-after-classroom.webp','./assets/review-fire-call-safe.webp','./assets/family-emergency-bag.webp','./assets/family-disaster-meeting.webp'];"
+    },
+    {
+      "path": "tools/check_release.py",
+      "from": "assert len(hashes) == 23",
+      "to": "assert len(hashes) == 27"
+    },
+    {
+      "path": "tools/check_release.py",
+      "from": "all 23 runtime files",
+      "to": "all 27 runtime files"
+    },
+    {
+      "path": "tools/stage_release.py",
+      "from": "    'assets/review-corridor-before-fire.webp',\n}",
+      "to": "    'assets/review-corridor-before-fire.webp',\n    'assets/review-quake-after-classroom.webp',\n    'assets/review-fire-call-safe.webp',\n    'assets/family-emergency-bag.webp',\n    'assets/family-disaster-meeting.webp',\n}"
+    },
+    {
+      "path": "tools/stage_release.py",
+      "from": "Staged 23 verified runtime files",
+      "to": "Staged 27 verified runtime files"
+    },
+    {
+      "path": "tests/pwa_http_test.py",
+      "from": "'assets/review-corridor-before-fire.webp','sw.js']",
+      "to": "'assets/review-corridor-before-fire.webp','assets/review-quake-after-classroom.webp','assets/review-fire-call-safe.webp','assets/family-emergency-bag.webp','assets/family-disaster-meeting.webp','sw.js']"
+    },
+    {
+      "path": "tests/pwa_http_test.py",
+      "from": "oldkey)==23",
+      "to": "oldkey)==27"
+    },
+    {
+      "path": "tests/pwa_http_test.py",
+      "from": "PASS HTTP navigation, 23 precache entries",
+      "to": "PASS HTTP navigation, 27 precache entries"
+    },
+    {
+      "path": "tests/pwa_http_test.py",
+      "from": "'assets/review-corridor-before-fire.webp']:\n",
+      "to": "'assets/review-corridor-before-fire.webp','assets/review-quake-after-classroom.webp','assets/review-fire-call-safe.webp','assets/family-emergency-bag.webp','assets/family-disaster-meeting.webp']:\n"
+    },
+    {
+      "path": "tools/review_inventory.cjs",
+      "from": "illustration:12}))",
+      "to": "illustration:16}))"
+    },
+    {
+      "path": "tests/review_inventory.test.cjs",
+      "from": "inv.counts.illustration,12",
+      "to": "inv.counts.illustration,16"
+    },
+    {
+      "path": "tests/reading_support.test.cjs",
+      "from": "['rv1-04','rv1-06','rv3-06','rv5-01','rv5-05']",
+      "to": "['rv1-06','rv3-04','rv3-06','rv5-01','rv5-05']"
+    },
+    {
+      "path": "tests/reading_support.test.cjs",
+      "from": "E.reviewSceneMedia(q)).length,18",
+      "to": "E.reviewSceneMedia(q)).length,21"
+    },
+    {
+      "path": "tests/family_practice_ui_test.py",
+      "from": "    for i in range(5):\n        page.locator(f'[data-action=\"practice-step:{i}\"]').click()",
+      "to": "    for i in range(5):\n        page.locator(f'[data-action=\"practice-step:{i}\"]').click()\n        if i in (2,4):\n            art=page.evaluate(f'BOSAI_CONTENT.sceneMedia[BOSAI_ENGINE.FAMILY_PRACTICE_TASKS[{i}].media]')\n            expect(page.locator('.practice-image')).to_have_attribute('data-practice-media','dedicated')\n            image=page.locator('.practice-image img')\n            expect(image).to_have_attribute('src',art['path'])\n            expect(image).to_have_attribute('alt',art['alt'])\n            page.wait_for_function('()=>{const i=document.querySelector(\".practice-image img\");return i?.complete&&i.naturalWidth===768&&i.naturalHeight===512}')"
+    },
+    {
+      "path": ".github/workflows/dev-learning-qa.yml",
+      "from": "name: Bosai RC26 artwork intake QA (no deployment)",
+      "to": "name: Bosai RC26 dedicated artwork QA (no deployment)"
+    },
+    {
+      "path": ".github/workflows/dev-learning-qa.yml",
+      "from": "      - run: python tools/activate_rc26_artwork.py --plan\n",
+      "to": ""
+    },
+    {
+      "path": ".github/workflows/dev-learning-qa.yml",
+      "from": "tests/rc25_artwork.test.cjs\n",
+      "to": "tests/rc25_artwork.test.cjs tests/rc26_artwork.test.cjs\n"
+    },
+    {
+      "path": ".github/workflows/dev-learning-qa.yml",
+      "from": "name: bosai-rc25-unreviewed-review-packet",
+      "to": "name: bosai-rc26-unreviewed-review-packet"
+    },
+    {
+      "path": "README.md",
+      "from": "画像バイナリ登録・RC26有効化は未完了。",
+      "to": "画像バイナリ登録・RC26有効化済み。自動試験結果を確認すること。"
+    },
+    {
+      "path": "tools/rc26_scene_art.json",
+      "from": "\"status\": \"generated-awaiting-binary-intake-and-independent-review\"",
+      "to": "\"status\": \"registered-runtime-integration-awaiting-independent-review\""
+    }
+  ],
+  "newFiles": {
+    "tests/rc26_artwork.test.cjs": "const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto'),D=require('../data/content.js'),E=require('../engine.js'),C=require('../tools/rc26_scene_art.json');\ntest('four exact RC26 assets, questions and family tasks',()=>{for(const a of C.assets){const m=D.sceneMedia[a.id];assert.equal(m.path,a.path);assert.equal(m.dedicated,true);assert.equal(m.alt,a.alt);assert.equal(m.width,768);assert.equal(m.height,512);const b=fs.readFileSync(a.path);assert.equal(b.length,a.bytes);assert.equal(crypto.createHash('sha256').update(b).digest('hex'),a.sha256);for(const id of a.questionIds){const q=D.reviewQuestions.find(q=>q.id===id);assert.equal(q.media,a.id);assert.equal(E.reviewSceneMedia(q),a.id);}for(const id of a.practiceIds)assert.equal(E.FAMILY_PRACTICE_TASKS.find(t=>t.id===id).media,a.id);}\nassert.equal(E.reviewSceneMedia(D.reviewQuestions.find(q=>q.id==='rv3-04')),null,'Do not reveal the correct action in the pre-call question');\n});\n"
+  }
+}

@@ -1,4 +1,4 @@
-name: Bosai RC25 dedicated artwork QA (no deployment)
+name: Bosai RC26 artwork intake QA (no deployment)
 on:
   push:
     branches: [dev/rc13-learning-flow]
@@ -17,6 +17,7 @@ jobs:
         with:
           node-version: '22'
       - run: python tools/check_release.py
+      - run: python tools/activate_rc26_artwork.py --plan
       - run: |
           node --check app.js
           node --check engine.js
