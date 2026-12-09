@@ -54,7 +54,7 @@ def verify_teacher_kit(page):
         pdf=page.pdf(prefer_css_page_size=True,print_background=True)
         count=len(re.findall(rb'/Type\s*/Page\b',pdf))
         assert count==1,(id,count)
-        page.emulate_media(media=None)
+        page.emulate_media(media='screen')
         page.locator('.kit-sheet [data-action=kit-menu]').click()
     page.locator('[data-action="kit-select:grade1-safety"]').click()
     expect(page.locator('[data-action="kit-check:official"]')).to_have_attribute('aria-pressed','true')

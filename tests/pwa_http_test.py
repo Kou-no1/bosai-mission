@@ -46,13 +46,17 @@ with TemporaryDirectory() as tmp:
             # older screen never hides the timeline diagnostics. Either failure still blocks release.
             failures=[]
             for verify in (verify_timeline,verify_home,verify_grade_progress,verify_resume,verify_classroom_kit,verify_lower_grade_lessons,verify_review_center,verify_family_practice,verify_inquiry_project,verify_teacher_kit):
+                pg.emulate_media(media='screen')
                 try:
                     verify(pg)
                 except Exception as exc:
                     import traceback
                     traceback.print_exc()
                     failures.append(verify.__name__+': '+str(exc))
+                    pg.emulate_media(media='screen')
                     pg.reload(wait_until='load')
+                finally:
+                    pg.emulate_media(media='screen')
             assert not page_errors, page_errors
             assert not failures, failures
             pg.locator('nav [data-nav=mission]').click();pg.locator('[data-action="start:eq-school"]').click()

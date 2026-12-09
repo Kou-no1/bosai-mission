@@ -51,7 +51,7 @@ def verify_inquiry_project(page):
         pdf=page.pdf(prefer_css_page_size=True,print_background=True)
         count=len(re.findall(rb'/Type\s*/Page\b',pdf))
         assert count==1,(p,count)
-        page.emulate_media(media=None)
+        page.emulate_media(media='screen')
         page.locator('.project-sheet [data-action=project-menu]').click()
     assert page.evaluate('localStorage.getItem(BOSAI_ENGINE.KEY)')==before
     page.reload(wait_until='load')
