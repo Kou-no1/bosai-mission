@@ -78,5 +78,109 @@ function reviewSelection(data,kind,id){const bank=Array.isArray(data.reviewQuest
 function reviewGradeTopics(data,grade){if(!/^[1-6]$/.test(String(grade)))return [];return (data.reviewTopics||[]).map(topic=>({topic,count:reviewSelection(data,'grade-topic',String(grade)+'~'+topic.id).length})).filter(row=>row.count>0);}
 function reviewNeedsRevisit(items,first){return items.filter(q=>Number.isInteger(first?.[q.id])&&first[q.id]!==q.correct).map(q=>q.id);}
 
-const engine={reviewSelection,reviewNeedsRevisit,reviewGradeTopics,LESSON_META,filterLessons,courseResumeActions,courseStatus,courseOverview,COURSE_MANUAL_KEYS,recordEarth,updateClassVotes,recordStorm,KEY,PREVIOUS_KEY,V2_KEY,LEGACY_KEY,VERSION,blank,validate,load,save,checkTimeline,stockWater};if(typeof module!=='undefined')module.exports=engine;else root.BOSAI_ENGINE=engine;
+/* RC18: discussion cards derived from the existing eight family-check IDs.
+   Separate session status, never part of the persistent learner state. */
+const FAMILY_PRACTICE_TASKS=[
+  {
+    "id": "room",
+    "title": "へやの きけんを見つける",
+    "media": "room",
+    "goal": "家具や通り道を大人と確認する",
+    "checks": [
+      "furniture"
+    ],
+    "talk": "いつも通る場所を見て、家族に気づいたことを伝えよう。重い物を動かしたり、家具を固定したりするのは大人と相談しよう。",
+    "link": [
+      "絵で危険を探す",
+      "lesson-scene:room"
+    ],
+    "sources": [
+      "furniture",
+      "family"
+    ]
+  },
+  {
+    "id": "stock",
+    "title": "おうちの備蓄を調べる",
+    "media": "room",
+    "goal": "水・食料・トイレなどを家族と点検する",
+    "checks": [
+      "stock"
+    ],
+    "talk": "家族が使う物を確認し、足りない物や点検したい物について話そう。水の計算は目安。必要な量は家族の事情に合わせよう。",
+    "link": [
+      "水の備蓄量を計算する",
+      "lab:stock"
+    ],
+    "sources": [
+      "stock",
+      "water",
+      "family"
+    ]
+  },
+  {
+    "id": "bag",
+    "title": "持ち出し袋を見直す",
+    "media": "room",
+    "goal": "必要な持ち物と持てる重さを話し合う",
+    "checks": [
+      "bag"
+    ],
+    "talk": "家族と持ち出し品を点検しよう。必要な物や持ち運べる重さを相談し、持ち出し袋と家庭備蓄を区別しよう。",
+    "link": [
+      "持ち出し品を点検する",
+      "lab:stock"
+    ],
+    "sources": [
+      "stock",
+      "family"
+    ]
+  },
+  {
+    "id": "map",
+    "title": "まちの防災地図を読む",
+    "media": "town",
+    "goal": "災害別の地図と避難先を調べる",
+    "checks": [
+      "hazard",
+      "destination"
+    ],
+    "talk": "大人と自治体の公式資料を読み、災害の種類・地図の凡例・避難先の指定や開設の確認方法を話し合おう。危険な場所に見に行く活動ではありません。",
+    "link": [
+      "地域の公式資料を探す",
+      "lab:region"
+    ],
+    "sources": [
+      "map",
+      "evacPlaces",
+      "family"
+    ]
+  },
+  {
+    "id": "talk",
+    "title": "家族の防災会議をする",
+    "media": "school",
+    "goal": "連絡方法・支援・学校の情報を話し合う",
+    "checks": [
+      "contact",
+      "support",
+      "school"
+    ],
+    "talk": "離れている時の連絡方法、手助けが必要な場合、学校や自治体の情報の確認方法を相談しよう。実際の災害時は連絡や集合より命を守ることを優先します。",
+    "link": [
+      "家族の防災会議を開く",
+      "lab:family"
+    ],
+    "sources": [
+      "family",
+      "homePrepare",
+      "timeline"
+    ]
+  }
+];
+function familyPracticeOverview(record,data){
+ const rows=FAMILY_PRACTICE_TASKS.map(t=>({id:t.id,status:Object.hasOwn(record||{},t.id)&&['discussed','later'].includes(record[t.id])?record[t.id]:'pending',checks:t.checks.map(id=>data.familyChecks.find(c=>c.id===id)).filter(Boolean)}));
+ return {rows,discussed:rows.filter(r=>r.status==='discussed').length,later:rows.filter(r=>r.status==='later').length,pending:rows.filter(r=>r.status==='pending').length};
+}
+const engine={FAMILY_PRACTICE_TASKS,familyPracticeOverview,reviewSelection,reviewNeedsRevisit,reviewGradeTopics,LESSON_META,filterLessons,courseResumeActions,courseStatus,courseOverview,COURSE_MANUAL_KEYS,recordEarth,updateClassVotes,recordStorm,KEY,PREVIOUS_KEY,V2_KEY,LEGACY_KEY,VERSION,blank,validate,load,save,checkTimeline,stockWater};if(typeof module!=='undefined')module.exports=engine;else root.BOSAI_ENGINE=engine;
 })(globalThis);
