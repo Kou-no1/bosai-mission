@@ -39,10 +39,11 @@ def verify_family_practice(page):
     expect(page.locator('.practice-summary-row')).to_have_count(5)
     expect(page.locator('.practice-edit').first).to_be_hidden()
     expect(page.locator('header')).to_be_hidden()
-    page.emulate_media(media='screen')
     import re
     pdf=page.pdf(prefer_css_page_size=True,print_background=True)
-    assert len(re.findall(rb'/Type\s*/Page\b',pdf))==1
+    count=len(re.findall(rb'/Type\s*/Page\b',pdf))
+    assert count==1,('family sheet pages',count)
+    page.emulate_media(media=None)
     # Explicit function body returns undefined: do not let evaluate auto-call a returned function.
     page.evaluate('() => { window.__practicePrint=0; window.__originalPracticePrint=window.print; window.print=()=>{window.__practicePrint+=1;}; }')
     assert page.evaluate('window.__practicePrint')==0

@@ -514,5 +514,63 @@ const INQUIRY_PROJECTS=[
   }
 ];
 function inquiryProjectSummary(project,record){const rows=project.steps.map((s,i)=>{const chosen=Array.isArray(record?.[i])?record[i]:[];return {index:i,cards:s.cards.filter(c=>chosen.includes(c[0]))};});return {rows,selectedSteps:rows.filter(r=>r.cards.length>0).length};}
-const engine={INQUIRY_PROJECTS,inquiryProjectSummary,FAMILY_PRACTICE_TASKS,familyPracticeOverview,reviewSelection,reviewNeedsRevisit,reviewGradeTopics,LESSON_META,filterLessons,courseResumeActions,courseStatus,courseOverview,COURSE_MANUAL_KEYS,recordEarth,updateClassVotes,recordStorm,KEY,PREVIOUS_KEY,V2_KEY,LEGACY_KEY,VERSION,blank,validate,load,save,checkTimeline,stockWater};if(typeof module!=='undefined')module.exports=engine;else root.BOSAI_ENGINE=engine;
+/* RC20: teacher-only lesson preparation workflow, no student records. */
+const TEACHER_KIT_CHECKS=[
+  {
+    "phase": "before",
+    "title": "授業前",
+    "items": [
+      [
+        "official",
+        "学校の防災計画・自治体の公式情報を確認"
+      ],
+      [
+        "materials",
+        "投影画面・ワークシート・読みやすい表示を確認"
+      ],
+      [
+        "care",
+        "被災経験等への配慮・別活動や中断の方法を準備"
+      ]
+    ]
+  },
+  {
+    "phase": "during",
+    "title": "授業中",
+    "items": [
+      [
+        "fiction",
+        "架空の場面・数値と実際の情報を区別して提示"
+      ],
+      [
+        "reasons",
+        "選択の速さや多数決でなく、理由や資料に注目"
+      ],
+      [
+        "participation",
+        "発言・口頭回答・別活動など参加方法に配慮"
+      ]
+    ]
+  },
+  {
+    "phase": "after",
+    "title": "授業後",
+    "items": [
+      [
+        "reflect",
+        "根拠・理解・次に調べたいことを振り返る"
+      ],
+      [
+        "family",
+        "家庭で確認する活動を案内（個人情報の発表は不要）"
+      ],
+      [
+        "revise",
+        "授業・教材の改善点を次の実践につなげる"
+      ]
+    ]
+  }
+];
+function teacherKitOverview(record){const groups=TEACHER_KIT_CHECKS.map(g=>({phase:g.phase,title:g.title,items:g.items.map(([id,label])=>({id,label,checked:Object.hasOwn(record||{},id)&&record[id]===true}))}));return {groups,checked:groups.flatMap(g=>g.items).filter(i=>i.checked).length,total:groups.reduce((n,g)=>n+g.items.length,0)};}
+const engine={TEACHER_KIT_CHECKS,teacherKitOverview,INQUIRY_PROJECTS,inquiryProjectSummary,FAMILY_PRACTICE_TASKS,familyPracticeOverview,reviewSelection,reviewNeedsRevisit,reviewGradeTopics,LESSON_META,filterLessons,courseResumeActions,courseStatus,courseOverview,COURSE_MANUAL_KEYS,recordEarth,updateClassVotes,recordStorm,KEY,PREVIOUS_KEY,V2_KEY,LEGACY_KEY,VERSION,blank,validate,load,save,checkTimeline,stockWater};if(typeof module!=='undefined')module.exports=engine;else root.BOSAI_ENGINE=engine;
 })(globalThis);

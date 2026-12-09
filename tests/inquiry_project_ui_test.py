@@ -17,7 +17,7 @@ def verify_inquiry_project(page):
         page.locator(f'[data-action="project-start:{p}"]').click()
         for i in range(4):
             expect(page.locator('.project-evidence-card')).to_have_count(2)
-            expect(page.locator(f'[data-action="project-step:{i}"]')).to_have_attribute('aria-pressed','true')
+            expect(page.locator(f'.project-stepper [data-action="project-step:{i}"]')).to_have_attribute('aria-pressed','true')
             for w in (320,375,768,1440):
                 page.set_viewport_size({'width':w,'height':900})
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(p,i,w)
@@ -40,15 +40,18 @@ def verify_inquiry_project(page):
                     home()
                     page.locator('.project-home [data-action=project-open]').click()
                     page.locator('[data-action="project-start:rain"]').click()
-                    expect(page.locator('[data-action="project-step:1"]')).to_have_attribute('aria-pressed','true')
-                    page.locator('[data-action="project-step:0"]').click()
+                    expect(page.locator('.project-stepper [data-action="project-step:1"]')).to_have_attribute('aria-pressed','true')
+                    page.locator('.project-stepper [data-action="project-step:0"]').click()
                     expect(page.locator('.project-evidence-card').first).to_have_attribute('aria-pressed','true')
             page.locator('.project-footer [data-action="'+('project-summary' if i==3 else f'project-step:{i+1}')+'"]').first.click()
         expect(page.locator('.project-sheet-row')).to_have_count(4)
         expect(page.locator('.project-sheet')).to_contain_text('資料選択 4 / 4')
         assert 'A4 portrait' in page.locator('#worksheet-page-style').evaluate('el=>el.textContent')
+        page.emulate_media(media='print')
         pdf=page.pdf(prefer_css_page_size=True,print_background=True)
-        assert len(re.findall(rb'/Type\s*/Page\b',pdf))==1,p
+        count=len(re.findall(rb'/Type\s*/Page\b',pdf))
+        assert count==1,(p,count)
+        page.emulate_media(media=None)
         page.locator('.project-sheet [data-action=project-menu]').click()
     assert page.evaluate('localStorage.getItem(BOSAI_ENGINE.KEY)')==before
     page.reload(wait_until='load')
