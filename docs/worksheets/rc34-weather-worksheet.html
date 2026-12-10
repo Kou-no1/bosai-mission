@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>雨がやんだら、川は安全？｜5年理科・印刷教材試作</title>
+<style>
+:root{font-family:"BIZ UDPGothic","Noto Sans JP",sans-serif;color:#182c38;background:#edf2f4;line-height:1.55}
+*{box-sizing:border-box}body{margin:0}header,.controls{max-width:850px;margin:auto;padding:16px}
+header h1{font-size:clamp(21px,4vw,30px);margin:4px 0}p{margin:5px 0}
+.controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+button{font:inherit;font-weight:bold;min-height:48px;padding:10px 15px;color:#18354b;background:white;border:2px solid #587680;border-radius:9px;cursor:pointer}
+button[aria-pressed=true],#print{background:#18354b;color:white}button:focus-visible{outline:3px solid #ad6c13;outline-offset:3px}
+#sheet{background:white;max-width:810px;margin:0 auto 24px;padding:26px;box-shadow:0 3px 18px #18354b18;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;font-size:13px;font-weight:bold;border-bottom:2px solid #18354b;padding-bottom:6px;gap:5px}
+.sheet-title{font-size:25px;line-height:1.3;margin:8px 0}.name{border-bottom:1px solid #637681;padding:5px 0;margin:6px 0 12px}
+.notice{border:1px solid #66717a;padding:6px 8px;font-size:12px;margin:8px 0;color:#17232c}
+.step{display:flex;align-items:baseline;gap:8px;font-size:18px;margin:9px 0 5px;line-height:1.4}
+.step b{border:1.6px solid currentColor;border-radius:50%;width:29px;height:29px;flex:none;display:grid;place-items:center;font-size:16px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;text-align:center;font-size:15px}th,td{border:1px solid #53636d;padding:5px}th{background:#e9eff2}
+figure{margin:8px 0}figcaption{font-weight:bold;font-size:14px;margin-bottom:4px}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.chart{border:1px solid #6d7b84;padding:9px;min-width:0}
+.plot{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;align-items:center;margin:7px 0}
+.plot-time{font-size:12px;font-weight:bold}.track{border-left:1.5px solid #26323a;display:grid;gap:4px}
+.barline{display:grid;grid-template-columns:minmax(0,1fr) 42px;align-items:center;gap:3px;font-size:11px;font-weight:bold}
+.bar{display:block;height:12px;min-width:0;border:1px solid #26323a;background:#a4c7d2}
+.bar.up{background:repeating-linear-gradient(135deg,#fff 0,#fff 3px,#4b626d 3px,#4b626d 5px)}
+.bar.water{background:#7d929c}
+.axis{display:flex;justify-content:space-between;border-top:1px solid #26323a;margin-left:50px;margin-right:45px;font-size:10px}
+.legend{font-size:11px;margin:3px 0}.swatch{display:inline-block;width:16px;height:10px;border:1px solid #26323a;vertical-align:middle;background:#a4c7d2}.swatch.up{background:repeating-linear-gradient(135deg,#fff 0,#fff 3px,#4b626d 3px,#4b626d 5px)}
+.predictions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.prediction{border:1.5px solid #526770;text-align:center;padding:10px;min-height:78px;font-weight:bold}.symbol{font-size:32px;display:block;line-height:1.15}
+.write{min-height:36px;border-bottom:1px solid #7a868c;margin-bottom:3px}
+.delta{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.delta article{border:1px solid #54636b;padding:6px;text-align:center}.delta strong{display:block;font-size:17px;margin:4px 0}
+.delta .blank{display:block;border-bottom:1px solid #526770;height:30px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}.flow>div{border:1px solid #637681;padding:8px;min-height:56px}.arrow{font-size:24px;text-align:center}
+.answer{border:1px solid #344c59;padding:8px;background:#edf2f4;margin:5px 0}
+.sources{font-size:10px;line-height:1.4;margin-top:10px;border-top:1px solid #68777e;padding-top:5px}.sources a{color:inherit;overflow-wrap:anywhere}.sources ul{padding-left:17px;margin:3px 0}
+.small{font-size:12px}
+@media(max-width:560px){#sheet{padding:15px;margin:0 6px 20px}.charts{grid-template-columns:1fr}.delta{grid-template-columns:1fr}.sheet-title{font-size:21px}.flow{gap:4px}.step{font-size:16px}}
+@page{size:A4 portrait;margin:11mm}
+@media print{html,body{background:white}header,.controls{display:none!important}#sheet{margin:0;padding:0;box-shadow:none;width:100%;max-width:none;color:#111;font-size:10.5pt;line-height:1.35}.sheet-title{font-size:18pt;margin:2mm 0}.meta,.name{font-size:10pt}.name{margin:1mm 0 2mm}.notice{font-size:8.5pt;margin:1.5mm 0;padding:1.5mm}.step{font-size:12pt;margin:2.5mm 0 1.2mm}.step b{width:6mm;height:6mm;font-size:10pt}th,td{font-size:10pt;padding:1.5mm}.charts{grid-template-columns:1fr 1fr;gap:2mm;margin:2mm 0}.chart{padding:2mm;break-inside:avoid}.plot{margin:1.2mm 0;gap:1mm;grid-template-columns:9mm minmax(0,1fr)}.barline{grid-template-columns:minmax(0,1fr) 9mm;font-size:7.5pt}.bar{height:3mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}.swatch{print-color-adjust:exact;-webkit-print-color-adjust:exact}.axis{margin-left:10mm;margin-right:10mm}.write{min-height:8mm;margin:0}.prediction{min-height:19mm;padding:2mm}.delta{grid-template-columns:repeat(3,1fr);gap:2mm}.delta article{padding:1.5mm}.delta .blank{height:6mm}.flow>div{min-height:13mm;padding:2mm}.answer{padding:2mm;margin:1mm 0}.sources{font-size:7.5pt;margin-top:2mm}.small{font-size:8.5pt}section,figure,.delta,.predictions,.flow{break-inside:avoid}}
+</style>
+<script defer src="../../data/content.js"></script>
+<script defer src="../../engine.js"></script>
+</head>
+<body>
+<header><p>まなびたね / 防災ミッション / 開発ブランチ限定</p><h1>5年理科・資料を読んで考える</h1><p>配布する段階を選んでから印刷。予想用には後の観測値も解答も表示しません。独立レビュー前の試作です。</p></header>
+<div class="controls" role="group" aria-label="印刷する教材">
+<button data-sheet="predict" aria-pressed="true">1 予想（児童）</button><button data-sheet="compare" aria-pressed="false">2 比較・考察（児童）</button><button data-sheet="teacher" aria-pressed="false">3 解答・指導用（先生）</button><button id="print" disabled>印刷・PDF保存（A4）</button>
+</div>
+<main id="sheet" aria-labelledby="sheet-title" tabindex="-1"><p role="status">教材データを読み込んでいます。</p></main>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+'use strict';
+const D=globalThis.BOSAI_CONTENT,E=globalThis.BOSAI_ENGINE;
+const sheet=document.querySelector('#sheet'),print=document.querySelector('#print');
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lesson=D?.lessons?.find(x=>x.id==='science');
+const views=[0,1,2,3].map(i=>E?.weatherLessonView?.(D,i));
+if(!lesson||views.some(v=>!v)){sheet.innerHTML='<p role="alert">既存教材データを読み込めません。開発ブランチのルート構成を確認してください。</p>';return;}
+const warning='<p class="notice">学習用の架空の観測記録。雨量は各時点の直前1時間、水位は基準からの高さ（水深・浸水深ではありません）。実際の予測・避難時刻・安全判定には使えません。専門家レビュー前。</p>';
+const head=(label,title)=>'<div class="meta"><span>まなびたね / 防災ミッション / 小5理科</span><span>'+esc(label)+'　S05-WEATHER</span></div><h2 id="sheet-title" class="sheet-title">'+esc(title)+'</h2><div class="name">月　　　日　　名前：　　　　　　　　　　　　　　</div>'+warning;
+const section=(n,title)=>'<h3 class="step"><b>'+n+'</b>'+esc(title)+'</h3>';
+const lines=n=>Array.from({length:n},()=>'<div class="write" aria-hidden="true"></div>').join('');
+const table=rows=>'<table aria-label="架空の観測値"><thead><tr><th scope="col">時刻</th><th scope="col">町の雨量（mm）</th><th scope="col">上流の雨量（mm）</th><th scope="col">川の水位（m）</th></tr></thead><tbody>'+rows.map(r=>'<tr data-time="'+esc(r.id)+'"><th scope="row">'+esc(r.time)+'</th><td>'+r.rain+'</td><td>'+r.upstream+'</td><td>'+r.water.toFixed(1)+'</td></tr>').join('')+'</tbody></table>';
+const bar=(val,max,kind,unit,digits=0)=>'<div class="barline"><div><i class="bar '+kind+'" style="width:'+val/max*100+'%"></i></div><span>'+val.toFixed(digits)+' '+unit+'</span></div>';
+const chart=(rows,water)=>'<figure class="chart" aria-hidden="true"><figcaption>'+(water?'川の水位（m）':'町・上流の雨量（mm）')+'</figcaption>'+(!water?'<div class="legend"><span class="swatch"></span> 町　<span class="swatch up"></span> 上流</div>':'<div class="legend">基準からの高さ</div>')+rows.map(r=>'<div class="plot"><span class="plot-time">'+esc(r.time.replace('当日 ',''))+'</span><div class="track">'+(water?bar(r.water,3,'water','',1):bar(r.rain,50,'','')+bar(r.upstream,50,'up',''))+'</div></div>').join('')+'<div class="axis"><span>0</span><span>'+(water?'1.5':'25')+'</span><span>'+(water?'3':'50')+'</span></div></figure>';
+const charts=rows=>'<div class="charts">'+chart(rows,false)+chart(rows,true)+'</div><p class="small">横棒は同じ種類の値を比較するための図です。雨量と水位では単位・目盛りが異なります。</p>';
+const source=()=>'<section class="sources"><b>参照資料（先生用・既存台帳の確認日）</b><ul>'+lesson.sourceIds.map(id=>D.sources[id]).filter(Boolean).map(s=>'<li>'+esc(s.name)+'　<a href="'+esc(s.url)+'">'+esc(s.url)+'</a>（'+esc(s.checkedAt||D.checkedAt)+'）</li>').join('')+'</ul><p>独立レビュー・実機・実印刷は未確認。実際の災害では学校・自治体等の情報と周囲の安全を優先。</p></section>';
+const foot='<p class="sources">授業との対応：5年理科「雨がやんだら、川は安全？」／防災ミッション RC33 既存架空資料。実際の災害時は川を見に行かず、学校・自治体等の情報を確認。名前は紙だけに書きます。</p>';
+const predict=()=>head('児童用・予想','雨がやんだら、川はどうなる？')+'<section>'+section(1,'15時の資料を見よう')+table(views[0].rows)+'</section><section>'+section(2,'雨が弱くなったと仮定し、18時の川の水位を予想しよう')+'<div class="predictions"><div class="prediction"><span class="symbol">↗</span>□ 上がる</div><div class="prediction"><span class="symbol">→</span>□ ほぼ同じ</div><div class="prediction"><span class="symbol">↘</span>□ 下がる</div></div><p class="small">まだ決められないと考えたときも、理由を書こう。</p></section><section>'+section(3,'どうしてそう予想したのかな？')+lines(4)+'</section><section>'+section(4,'予想を確かめるために、どんな資料を見たい？')+lines(3)+'</section>'+foot;
+const difference=(key,label,unit,digits=0,teacher=false)=>{const d=views[2].difference[key];return '<article><b>'+label+'</b>'+(teacher?'<strong>'+Math.abs(d).toFixed(digits)+' '+unit+' '+(d>0?'増加':d<0?'減少':'変化なし')+'</strong>':'<span class="blank"></span><span>'+unit+'　増加 / 減少 / 変化なし</span>')+'</article>'};
+const delta=teacher=>'<div class="delta">'+difference('rain','町の雨量','mm',0,teacher)+difference('upstream','上流の雨量','mm',0,teacher)+difference('water','川の水位','m',1,teacher)+'</div>';
+const compare=()=>head('児童用・比較と考察','雨が弱くなっても、水位はどう変わる？')+'<section>'+section(1,'9時・15時・18時の資料を比べよう')+table(views[1].rows)+charts(views[1].rows)+'</section><section>'+section(2,'15時から18時に、どれだけ変わった？')+delta(false)+'</section><section>'+section(3,'資料を根拠に説明しよう')+'<div class="flow"><div><b>資料から分かったこと</b>'+lines(1)+'</div><span class="arrow" aria-hidden="true">→</span><div><b>考えられる理由</b>'+lines(1)+'</div></div><p>予想と比べて、気づいたこと：</p>'+lines(1)+'</section><section>'+section(4,'雨が弱くなったとき、安全を確かめるために何を調べる？')+lines(2)+'</section>'+foot;
+const teacher=()=>head('先生用・解答と指導','雨量と水位を別々の資料として読む')+'<section>'+section(1,'観測値と図')+table(views[1].rows)+charts(views[1].rows)+'</section><section>'+section(2,'15時から18時の変化（解答）')+delta(true)+'</section><section>'+section(3,'考察例・指導のポイント')+'<div class="answer">'+esc(views[2].explanation)+' これは理由の一例であり、すべての川で同じ変化になるわけではありません。</div><p class="small">予想は正誤で評価せず、資料と結び付けて考察できたかを見取る。水位と水深を区別する。</p></section><section>'+section(4,'生活につなげる（解答例）')+'<div class="answer">'+esc(views[3].safety.information)+' 架空の家族は避難先にいて、避難指示は継続中という設定です。</div></section>'+source();
+const renderers={predict,compare,teacher};
+function render(mode){if(!Object.hasOwn(renderers,mode))return;sheet.innerHTML=renderers[mode]();sheet.dataset.mode=mode;document.querySelectorAll('[data-sheet]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sheet===mode)));print.disabled=false;sheet.focus({preventScroll:true});}
+document.querySelectorAll('[data-sheet]').forEach(b=>b.addEventListener('click',()=>render(b.dataset.sheet)));
+print.addEventListener('click',()=>window.print());render('predict');
+});
+</script>
+</body></html>
