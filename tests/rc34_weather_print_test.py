@@ -1,12 +1,13 @@
 """RC34 dev-only printable weather worksheets; no production staging or storage writes.
 Run: python tests/rc34_weather_print_test.py
-Requires Playwright Chromium and (for PDF raster/greyscale previews) poppler-utils.
+Requires Playwright Chromium and PyMuPDF for PDF raster/greyscale previews.
 """
 from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
 from threading import Thread
-import os, re, shutil, subprocess
+import os, re
+import fitz
 from playwright.sync_api import sync_playwright, expect
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -66,9 +67,13 @@ try:
                 assert box,(mode,"MediaBox missing")
                 coords=[float(x) for x in box.group(1).split()]
                 assert abs(coords[2]-595.3)<3 and abs(coords[3]-841.9)<3,(mode,coords)
-                if shutil.which("pdftoppm"):
-                    for suffix,args in (("color",[]),("gray",["-gray"])):
-                        subprocess.run(["pdftoppm","-f","1","-l","1","-r","150","-png",*args,str(path),str(OUT/f"{mode}-{suffix}")],check=True)
+                with fitz.open(stream=pdf,filetype="pdf") as doc:
+                    assert len(doc)==1
+                    extracted=doc[0].get_text()
+                    assert "架空" in extracted and "レビュー前" in extracted,(mode,"Japanese text missing")
+                    assert "\ufffd" not in extracted,(mode,"replacement character")
+                    for suffix,colorspace in (("color",fitz.csRGB),("gray",fitz.csGRAY)):
+                        doc[0].get_pixmap(dpi=150,colorspace=colorspace,alpha=False).save(str(OUT/f"{mode}-{suffix}.png"))
             finally:
                 page.emulate_media(media="screen")
         assert page.evaluate("JSON.stringify(localStorage)")==before
