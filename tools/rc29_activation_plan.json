@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "baseRuntimeVersion": "v1.0.0-rc28.1-dev",
+  "baseRuntimeVersion": "v1.0.0-rc28.2-dev",
   "targetRuntimeVersion": "v1.0.0-rc29-dev",
   "edits": [
     {
@@ -40,12 +40,12 @@
     },
     {
       "path": "index.html",
-      "from": "RC28.1（未公開）",
+      "from": "RC28.2（未公開）",
       "to": "RC29（未公開）"
     },
     {
       "path": "guide.html",
-      "from": "v1.0.0-rc28.1-dev",
+      "from": "v1.0.0-rc28.2-dev",
       "to": "v1.0.0-rc29-dev"
     },
     {
@@ -55,7 +55,7 @@
     },
     {
       "path": "sw.js",
-      "from": "v1.0.0-rc28.1-dev",
+      "from": "v1.0.0-rc28.2-dev",
       "to": "v1.0.0-rc29-dev"
     },
     {
@@ -145,7 +145,7 @@
     },
     {
       "path": ".github/workflows/dev-learning-qa.yml",
-      "from": "name: bosai-rc28-1-unreviewed-review-packet",
+      "from": "name: bosai-rc28-2-unreviewed-review-packet",
       "to": "name: bosai-rc29-unreviewed-review-packet"
     },
     {

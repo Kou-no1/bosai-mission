@@ -37,10 +37,10 @@ def check_source():
     m=json.loads(raw)
     if m['status']!='unapproved-release-candidate':
         raise ValueError('This exporter is for unapproved preview material only.')
-    if m['version'] not in ('v1.0.0-rc28.1-dev','v1.0.0-rc29-dev'):
+    if m['version'] not in ('v1.0.0-rc28.1-dev','v1.0.0-rc28.2-dev','v1.0.0-rc29-dev'):
         raise ValueError('Unsupported version; review exporter for this runtime.')
     hashes=m['sha256']
-    assert len(hashes)==(27 if m['version']=='v1.0.0-rc28.1-dev' else 28)
+    assert len(hashes)==(28 if m['version']=='v1.0.0-rc29-dev' else 27)
     for rel,h in hashes.items():
         p=ROOT/rel
         if not p.is_file() or p.is_symlink() or not p.resolve().is_relative_to(ROOT):
@@ -56,7 +56,7 @@ class QuietHandler(SimpleHTTPRequestHandler):
 def normalize(s):
     return re.sub(r'\s+','',s)
 
-def check_pdf(data,paper,topic_name,fmt_name,pair,preview=None):
+def check_pdf(data,paper,topic_name,fmt_name,pair,expected_sources,preview=None):
     expected=SIZES[paper]
     with pymupdf.open(stream=data,filetype='pdf') as doc:
         assert len(doc)==1,(topic_name,paper,fmt_name,pair,len(doc))
@@ -65,6 +65,8 @@ def check_pdf(data,paper,topic_name,fmt_name,pair,preview=None):
         raw=normalize(page.get_text())
         for word in [NOTICE,'観察ワークシート','前の図','後の図','参照資料',fmt_name,paper]:
             assert normalize(word) in raw,(word,topic_name,paper,fmt_name,pair)
+        for url in expected_sources:
+            assert normalize(url) in raw,(topic_name,pair,'missing source URL',url)
         assert '印刷・PDF保存' not in raw
         assert '比較画面に戻る' not in raw
         assert '\ufffd' not in raw,(topic_name,pair,'replacement glyph')
@@ -115,6 +117,8 @@ def export(out):
                     page.locator('[data-action=model-compare]').click()
                     actual=page.evaluate('(id)=>BOSAI_ENGINE.mechanismPairs(BOSAI_CONTENT.mechanisms.find(m=>m.id===id)).map(p=>p.id)',topic)
                     assert actual==PAIRS,(topic,actual)
+                    expected_sources=page.evaluate('(id)=>BOSAI_CONTENT.mechanisms.find(m=>m.id===id).sourceIds.map(s=>BOSAI_CONTENT.sources[s].url)',topic)
+                    assert expected_sources
                     for pair in PAIRS:
                         page.locator(f'[data-action="model-pair:{pair}"]').click()
                         page.locator('[data-action=model-sheet-open]').click()
@@ -139,11 +143,13 @@ def export(out):
                                 try:
                                     expect(page.locator('.science-sheet-controls')).to_be_hidden()
                                     expect(page.locator('.lab-subjects')).to_be_hidden()
+                                    expect(page.locator('.science-sheet-sources')).to_be_visible()
+                                    assert page.locator('.science-sheet-sources li').count()==len(expected_sources)
                                     page.evaluate('document.fonts.ready')
                                     pdf=page.pdf(prefer_css_page_size=True,print_background=True)
                                     stem=f'{topic}-{int(pair[0])+1}-{int(pair[2])+1}-{fmt}-{paper}'
                                     sample=preview/(stem+'.png') if pair=='0~3' else None
-                                    metrics=check_pdf(pdf,paper,name,fmt_name,pair,sample)
+                                    metrics=check_pdf(pdf,paper,name,fmt_name,pair,expected_sources,sample)
                                     rel=Path('sheets')/paper/fmt/topic/(stem+'.pdf')
                                     dest=out/rel;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(pdf)
                                     rows.append({'topic':topic,'theme':name,'pair':pair,'before':pair_data['before'][0],'after':pair_data['after'][0],'paper':paper,'format':fmt,'formatLabel':fmt_name,'path':rel.as_posix(),'sha256':digest(pdf),'bytes':len(pdf),**metrics})

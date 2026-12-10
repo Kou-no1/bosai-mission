@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "baseRuntimeVersion": "v1.0.0-rc28.1-dev",
+  "baseRuntimeVersion": "v1.0.0-rc28.2-dev",
   "targetRuntimeVersion": "v1.0.0-rc29-dev",
   "status": "generated-awaiting-binary-intake-and-independent-review",
   "generator": "GPT Images",

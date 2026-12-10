@@ -30,7 +30,7 @@ jobs:
         run: node tools/review_inventory.cjs --out _review
       - uses: actions/upload-artifact@v4
         with:
-          name: bosai-rc28-1-unreviewed-review-packet
+          name: bosai-rc28-2-unreviewed-review-packet
           path: _review/
           retention-days: 14
   pwa:

@@ -35,6 +35,12 @@ def verify_science_sheet(page):
             try:
                 expect(page.locator('.science-sheet-controls')).to_be_hidden()
                 expect(page.locator('.lab-subjects')).to_be_hidden()
+                expect(page.locator('.science-sheet-sources')).to_be_visible()
+                expect(page.locator('.science-sheet-sources')).to_contain_text('参照資料')
+                expected_sources=page.evaluate('(id)=>BOSAI_CONTENT.mechanisms.find(m=>m.id===id).sourceIds.map(s=>BOSAI_CONTENT.sources[s].url)',topic)
+                assert page.locator('.science-sheet-sources li').count()==len(expected_sources)
+                for url in expected_sources:
+                    assert url in page.locator('.science-sheet-sources').inner_text()
                 pdf=page.pdf(prefer_css_page_size=True,print_background=True)
                 assert len(re.findall(rb'/Type\s*/Page\b',pdf))==1,(topic,fmt,paper)
                 boxes=re.findall(rb'/MediaBox\s*\[([^\]]+)\]',pdf)
