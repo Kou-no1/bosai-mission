@@ -283,3 +283,14 @@ body.printing-science-sheet .science-sheet[data-paper=A3] .science-sheet-sources
 @media(max-width:800px){.science-board-pairs{grid-template-columns:repeat(3,minmax(0,1fr))}.science-board-diagrams,.science-board-explanation>div{grid-template-columns:1fr}.science-board-phases button{font-size:13px;padding:8px}.science-board-figure{padding:9px}.science-board-top .flex{flex-wrap:wrap}}
 @media screen{body.projecting-science>:not(main),body.projecting-science main>:not(.science-board){display:none!important}body.projecting-science,body.projecting-science main{min-height:100vh;max-width:none!important;margin:0!important;padding:0!important;background:#fff}}
 @media print{body.projecting-science main>:not(.science-board){display:none!important}.science-board{padding:0}.science-board-diagrams{grid-template-columns:repeat(2,minmax(0,1fr))}.science-board-figure{break-inside:avoid}}
+
+/* RC32: teacher lesson-stage links, paired by topic; no change to worksheet print content. */
+.science-lesson-tools{margin:12px 0 0;padding:12px;border:1px solid #c6d9df;border-radius:10px;background:#f2f7f9}
+.science-lesson-tools>strong{display:block;font-size:14px;margin-bottom:8px;color:#31596b}
+.science-lesson-tools>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.science-lesson-link{display:grid;gap:5px;align-content:center;min-width:48px;min-height:60px;padding:9px 12px;overflow-wrap:anywhere;white-space:normal}
+.science-lesson-link .tag{font-size:11px;color:#24687e}.science-lesson-link strong{font-size:15px;line-height:1.4}
+.science-lesson-return{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;border:1px solid #bed1dc;background:#edf5f8;padding:10px;border-radius:10px;margin:10px 0}
+.science-lesson-return span{font-size:13px;font-weight:700}.science-lesson-return button{min-height:48px;min-width:48px;white-space:normal}
+@media(max-width:640px){.science-lesson-tools{padding:8px}.science-lesson-tools>div{grid-template-columns:1fr}}
+@media print{.science-lesson-tools,.science-lesson-return{display:none!important}}

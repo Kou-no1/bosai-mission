@@ -691,5 +691,99 @@ const VOLCANO_CUTAWAY_VIEWS=Object.freeze([
   }
 ]);
 function volcanoCutawayView(data,id){const v=VOLCANO_CUTAWAY_VIEWS.find(x=>x.id===id),m=data.mechanisms.find(x=>x.id==='volcano');if(!v||!m)return null;return {...v,explanation:v.stage===null?m.summary:m.stages[v.stage][1],sourceIds:m.sourceIds};}
-const engine={VOLCANO_CUTAWAY_VIEWS,volcanoCutawayView,mechanismWorksheet,mechanismBook,MECHANISM_COMPARE_META,mechanismPairs,mechanismComparison,REVIEW_SCENE_MEDIA,reviewSceneMedia,orderedChoices,TEACHER_KIT_CHECKS,teacherKitOverview,INQUIRY_PROJECTS,inquiryProjectSummary,FAMILY_PRACTICE_TASKS,familyPracticeOverview,reviewSelection,reviewNeedsRevisit,reviewGradeTopics,LESSON_META,filterLessons,courseResumeActions,courseStatus,courseOverview,COURSE_MANUAL_KEYS,recordEarth,updateClassVotes,recordStorm,KEY,PREVIOUS_KEY,V2_KEY,LEGACY_KEY,VERSION,blank,validate,load,save,checkTimeline,stockWater};if(typeof module!=='undefined')module.exports=engine;else root.BOSAI_ENGINE=engine;
+/* RC32: explicit lesson-to-existing-material mapping; no new question or stored state. */
+const SCIENCE_LESSON_LINKS=Object.freeze([
+  {
+    "id": "quake-predict",
+    "stage": 0,
+    "label": "地震の変化を予想",
+    "mode": "board",
+    "topic": "quake",
+    "pair": "0~1",
+    "phase": 0
+  },
+  {
+    "id": "volcano-predict",
+    "stage": 0,
+    "label": "火山の変化を予想",
+    "mode": "board",
+    "topic": "volcano",
+    "pair": "0~3",
+    "phase": 0
+  },
+  {
+    "id": "quake-compare",
+    "stage": 1,
+    "label": "地震の前後を比較",
+    "mode": "board",
+    "topic": "quake",
+    "pair": "0~1",
+    "phase": 1
+  },
+  {
+    "id": "volcano-compare",
+    "stage": 1,
+    "label": "火山の前後を比較",
+    "mode": "board",
+    "topic": "volcano",
+    "pair": "0~3",
+    "phase": 1
+  },
+  {
+    "id": "quake-sheet",
+    "stage": 2,
+    "label": "地震の観察ワーク",
+    "mode": "sheet",
+    "topic": "quake",
+    "pair": "0~1",
+    "phase": null
+  },
+  {
+    "id": "volcano-sheet",
+    "stage": 2,
+    "label": "火山の観察ワーク",
+    "mode": "sheet",
+    "topic": "volcano",
+    "pair": "0~3",
+    "phase": null
+  },
+  {
+    "id": "quake-explain",
+    "stage": 2,
+    "label": "地震の解説を提示",
+    "mode": "board",
+    "topic": "quake",
+    "pair": "0~1",
+    "phase": 2
+  },
+  {
+    "id": "volcano-explain",
+    "stage": 2,
+    "label": "火山の解説を提示",
+    "mode": "board",
+    "topic": "volcano",
+    "pair": "0~3",
+    "phase": 2
+  },
+  {
+    "id": "quake-book",
+    "stage": 3,
+    "label": "地震の防災図鑑",
+    "mode": "book",
+    "topic": "quake",
+    "pair": null,
+    "phase": null
+  },
+  {
+    "id": "volcano-book",
+    "stage": 3,
+    "label": "火山の防災図鑑",
+    "mode": "book",
+    "topic": "volcano",
+    "pair": null,
+    "phase": null
+  }
+].map(x=>Object.freeze(x)));
+function scienceLessonLinks(data,lessonId,stage){if(lessonId!=='earth-science'||!Number.isInteger(stage)||stage<0||stage>3||!data.lessons.some(l=>l.id===lessonId&&l.stages[stage]))return [];return SCIENCE_LESSON_LINKS.filter(x=>x.stage===stage&&(x.mode==='book'?!!mechanismBook(data,MECHANISM_COMPARE_META[x.topic]?.book):!!mechanismComparison(data,x.topic,x.pair)));}
+const engine={SCIENCE_LESSON_LINKS,scienceLessonLinks,VOLCANO_CUTAWAY_VIEWS,volcanoCutawayView,mechanismWorksheet,mechanismBook,MECHANISM_COMPARE_META,mechanismPairs,mechanismComparison,REVIEW_SCENE_MEDIA,reviewSceneMedia,orderedChoices,TEACHER_KIT_CHECKS,teacherKitOverview,INQUIRY_PROJECTS,inquiryProjectSummary,FAMILY_PRACTICE_TASKS,familyPracticeOverview,reviewSelection,reviewNeedsRevisit,reviewGradeTopics,LESSON_META,filterLessons,courseResumeActions,courseStatus,courseOverview,COURSE_MANUAL_KEYS,recordEarth,updateClassVotes,recordStorm,KEY,PREVIOUS_KEY,V2_KEY,LEGACY_KEY,VERSION,blank,validate,load,save,checkTimeline,stockWater};if(typeof module!=='undefined')module.exports=engine;else root.BOSAI_ENGINE=engine;
 })(globalThis);

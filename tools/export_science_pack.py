@@ -37,10 +37,10 @@ def check_source():
     m=json.loads(raw)
     if m['status']!='unapproved-release-candidate':
         raise ValueError('This exporter is for unapproved preview material only.')
-    if m['version'] not in ('v1.0.0-rc28.1-dev','v1.0.0-rc28.2-dev','v1.0.0-rc29-dev','v1.0.0-rc30-dev','v1.0.0-rc31-dev'):
+    if m['version'] not in ('v1.0.0-rc28.1-dev','v1.0.0-rc28.2-dev','v1.0.0-rc29-dev','v1.0.0-rc30-dev','v1.0.0-rc31-dev','v1.0.0-rc32-dev'):
         raise ValueError('Unsupported version; review exporter for this runtime.')
     hashes=m['sha256']
-    assert len(hashes)==(28 if m['version'] in ('v1.0.0-rc29-dev','v1.0.0-rc30-dev','v1.0.0-rc31-dev') else 27)
+    assert len(hashes)==(28 if m['version'] in ('v1.0.0-rc29-dev','v1.0.0-rc30-dev','v1.0.0-rc31-dev','v1.0.0-rc32-dev') else 27)
     for rel,h in hashes.items():
         p=ROOT/rel
         if not p.is_file() or p.is_symlink() or not p.resolve().is_relative_to(ROOT):
