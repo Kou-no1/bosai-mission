@@ -61,13 +61,22 @@ def stage(out):
         raise ValueError("Use a new directory outside the repository")
     raw=(ROOT/"release-manifest.json").read_bytes()
     manifest=json.loads(raw)
-    if manifest["version"]!=SOURCE_VERSION or manifest["status"]!="unapproved-release-candidate":
-        raise ValueError("Expected the unapproved RC33 runtime")
+    if manifest["version"] not in (SOURCE_VERSION, VERSION) or manifest["status"]!="unapproved-release-candidate":
+        raise ValueError("Expected unapproved RC33 or RC34 runtime")
     if len(manifest["sha256"])!=28: raise ValueError("Unexpected runtime file count")
     for path,digest in manifest["sha256"].items():
         src=ROOT/path
         if not src.is_file() or ROOT not in src.resolve().parents or hashlib.sha256(src.read_bytes()).hexdigest()!=digest:
             raise ValueError("Source integrity mismatch: "+path)
+    if manifest["version"]==VERSION:
+        out.mkdir()
+        for path in manifest["sha256"]:
+            target=out/path
+            target.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copy2(ROOT/path,target)
+        (out/"release-manifest.json").write_bytes(raw)
+        print("Copied verified RC34 candidate; not approval or deployment",out)
+        return
     proto=(ROOT/"docs/worksheets/rc34-weather-worksheet.html").read_text(encoding="utf-8")
     start=proto.index("const warning=")
     end=proto.index("const renderers=")
