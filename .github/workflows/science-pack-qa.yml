@@ -1,0 +1,40 @@
+name: Bosai science observation print pack (unreviewed preview)
+on:
+  push:
+    branches: [dev/rc13-learning-flow]
+    paths:
+      - '.github/workflows/science-pack-qa.yml'
+      - 'tools/export_science_pack.py'
+      - 'app.js'
+      - 'engine.js'
+      - 'data/content.js'
+      - 'style.css'
+      - 'release-manifest.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: bosai-science-pack-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  export:
+    if: github.ref == 'refs/heads/dev/rc13-learning-flow'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/check_release.py
+      - run: python -m pip install playwright==1.57.0 PyMuPDF==1.26.5
+      - run: python -m playwright install --with-deps chromium
+      - name: Japanese print fonts
+        run: sudo apt-get install -y fonts-noto-cjk
+      - name: Export and validate every observation sheet
+        run: python tools/export_science_pack.py --out _science_pack
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bosai-science-observation-unreviewed-pdf-pack
+          path: _science_pack/
+          retention-days: 14
