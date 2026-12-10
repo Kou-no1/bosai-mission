@@ -1,0 +1,39 @@
+name: Bosai reference link observations (manual review pending)
+on:
+  push:
+    branches: [dev/rc13-learning-flow]
+    paths:
+      - '.github/workflows/reference-link-audit.yml'
+      - 'tools/audit_reference_links.py'
+      - 'tests/reference_link_audit_test.py'
+      - 'data/content.js'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: bosai-reference-audit-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/dev/rc13-learning-flow'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python tests/reference_link_audit_test.py
+      - run: python tools/audit_reference_links.py --out _link_plan
+      - name: Observe public reference URLs (not approval)
+        run: python tools/audit_reference_links.py --live --out _link_audit
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bosai-reference-links-manual-review-pending
+          path: |
+            _link_plan/
+            _link_audit/
+          retention-days: 14
