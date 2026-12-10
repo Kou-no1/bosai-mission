@@ -22,6 +22,7 @@ FILES = {
     'assets/review-fire-call-safe.webp',
     'assets/family-emergency-bag.webp',
     'assets/family-disaster-meeting.webp',
+    'assets/science-volcano-cutaway.webp',
 }
 CHECKS = ('deviceQA', 'pwaQA', 'regionalLinkQA', 'accessibilityQA', 'contentReviewQA',
           'printQA', 'assetRightsQA', 'learnerUsabilityQA', 'ownerApprovalQA')
@@ -87,7 +88,7 @@ def stage(root, out):
         target = out / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(root / name, target)
-    print('Staged 27 verified runtime files and release manifest. No developer/review files.')
+    print('Staged 28 verified runtime files and release manifest. No developer/review files.')
 
 
 if __name__ == '__main__':

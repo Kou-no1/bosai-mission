@@ -1,4 +1,4 @@
-name: Bosai RC29 cutaway intake QA (no deployment)
+name: Bosai RC29 cutaway exploration QA (no deployment)
 on:
   push:
     branches: [dev/rc13-learning-flow]
@@ -17,20 +17,18 @@ jobs:
         with:
           node-version: '22'
       - run: python tools/check_release.py
-      - run: python tools/activate_rc29_artwork.py --plan
-      - run: python tools/verify_rc29_projection.py
       - run: |
           node --check app.js
           node --check engine.js
           node --check data/content.js
           node --check sw.js
-          node --test tests/content_review.test.cjs tests/timeline.test.cjs tests/grade_progress.test.cjs tests/course_resume.test.cjs tests/classroom_kit.test.cjs tests/lower_grade_lessons.test.cjs tests/review_center.test.cjs tests/family_practice.test.cjs tests/inquiry_project.test.cjs tests/teacher_kit.test.cjs tests/review_inventory.test.cjs tests/reading_support.test.cjs tests/rc25_artwork.test.cjs tests/rc26_artwork.test.cjs tests/mechanism_compare.test.cjs tests/science_sheet.test.cjs
+          node --test tests/content_review.test.cjs tests/timeline.test.cjs tests/grade_progress.test.cjs tests/course_resume.test.cjs tests/classroom_kit.test.cjs tests/lower_grade_lessons.test.cjs tests/review_center.test.cjs tests/family_practice.test.cjs tests/inquiry_project.test.cjs tests/teacher_kit.test.cjs tests/review_inventory.test.cjs tests/reading_support.test.cjs tests/rc25_artwork.test.cjs tests/rc26_artwork.test.cjs tests/mechanism_compare.test.cjs tests/science_sheet.test.cjs tests/volcano_cutaway.test.cjs tests/rc29_artwork.test.cjs
       - run: python tests/release_gate_test.py
       - name: Generate unreviewed review materials (not approval)
         run: node tools/review_inventory.cjs --out _review
       - uses: actions/upload-artifact@v4
         with:
-          name: bosai-rc28-2-unreviewed-review-packet
+          name: bosai-rc29-unreviewed-review-packet
           path: _review/
           retention-days: 14
   pwa:
@@ -45,5 +43,3 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - name: Real HTTP, offline, storage and upgrade
         run: python tests/pwa_http_test.py
-      - name: Projected RC29 browser and offline QA when exact artwork is registered
-        run: python tools/verify_rc29_projection.py --browser

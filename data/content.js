@@ -2986,6 +2986,16 @@ Object.assign(sceneMedia,{
     "dedicated": true
   }
 });
+Object.assign(sceneMedia,{
+  "science-volcano-cutaway": {
+    "path": "assets/science-volcano-cutaway.webp",
+    "alt": "火山の断面を想像して描いた生成イラスト。地表の火口・噴煙・溶岩、地下の色の異なる岩石と赤橙色で描かれたマグマの通り道が見える。縮尺・位置・形状は実際の観測ではない。",
+    "hotspots": [],
+    "width": 1672,
+    "height": 941,
+    "conceptual": true
+  }
+});
 const content={reviewTopics,reviewQuestions,easyMissions,prefecturePortals,regionHazards,regionFields,familyPlanFields,mechanisms,earthLabs,lessons,storm,sceneMedia,encyclopedia,prefectureGroups,localSourceIds,checkedAt,sources,missions,rain,inquiry,stages,actions,waterSeries,research,discoveries,mapCells,mapQuestion,familyChecks,bagItems};
 if(typeof module!=='undefined')module.exports=content;else root.BOSAI_CONTENT=content;
 })(globalThis);

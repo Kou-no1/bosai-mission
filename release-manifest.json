@@ -1,13 +1,13 @@
 {
-  "version": "v1.0.0-rc28.2-dev",
+  "version": "v1.0.0-rc29-dev",
   "status": "unapproved-release-candidate",
   "sha256": {
-    "index.html": "93c057e61c19d0975d1b5d4fb384a99c2896956b5391062b22ff1fc452d64e4a",
-    "guide.html": "5e0d6e95a80245c5385ad35f031b35d78484b184de7e7796db67ede493b6e5c3",
-    "style.css": "3b6e31a66225c3398643f68b82c405b0ff3091d294a2ad0d1d0b4c2c9e322244",
-    "data/content.js": "ad0396bc2ff61b9272b057e4edcf8d385d96accea0a2cfb28ebf66634e08209c",
-    "engine.js": "0c05c74c08f24e0d7b962944d618ccfa7394610db534f22a79f2a3c2807c00ac",
-    "app.js": "993138f074450890402a1e1cc0459ace2f5abe03b634350e431ab2e2dd2c4b35",
+    "index.html": "c605bd30b6e73f1b900aebcb747f81b9cd8fa27c1dcebe3db9bd601d3bae558d",
+    "guide.html": "0500cafeea982846049301b2b223a15dcc174dce04a97bc4d350832abc7f099f",
+    "style.css": "b0c576e646b497fa73505cd720166c9d6d9bf3a6077fabafac6f8311a868116c",
+    "data/content.js": "bb881dee665065ff8e0c28c5160a15ad33975a942a7a8bf792d8375d0bc5d906",
+    "engine.js": "01385ea0d170812ff1d30c7f4a10dc7d9fd4636db497a3214d6c417138a3fba2",
+    "app.js": "6aef2d015fec5c75fa75c1a5650074b43df3b97451ac7bc2a8b4b25275feef3f",
     "manifest.webmanifest": "47b709e0f7bce2320ed3af95b471d77e49017da8382631cc9e24f864d9d9830b",
     "icon-192.png": "fb9a0d9cfcf78f47a81122e3eecc4e79691223576e6c0b9062d206b5b4a785ca",
     "icon-512.png": "5ce4d4713301c94f966375308e46d77478d4ee538b5486538e6fee4ddc2aae5d",
@@ -19,7 +19,7 @@
     "assets/geo-coast.webp": "3c3b2dba22e485059c0aeffc6c38eb07315b6775a460907ef1f15b34a3329cbe",
     "assets/geo-volcano.webp": "780e8f786152aa3019e7afddd44a2389ce04d201deea40d92172fe85aaf1fe72",
     "assets/geo-slope.webp": "6b289156327fd6796bc2036258fc69f2ed1fd111642ad981dcf2215f4e40ecee",
-    "sw.js": "e8d1096f51d39e5d65d3b56e45b1fd86bfd65a8af4931733a80c7d7f82f34a96",
+    "sw.js": "3be35d18f8fb40d0e93e8486c2e8668e5e49eabb30f467930be587f52fef03af",
     "favicon.png": "dfb6607437a2c26b5a06cbcf3cf3d6507a9ef8be11fc38d7525cf57c1ea43923",
     "assets/review-quake-classroom.webp": "2b27246f15283b750114f3d92a3a8b07cff859f058c9986bcd42f737ef98b844",
     "assets/review-quake-road.webp": "eabadafdfd7461c8401f63ecb8db1cdeb9feac9e42d131ba7c7ca3f3661d032d",
@@ -28,6 +28,7 @@
     "assets/review-quake-after-classroom.webp": "4bb60d28e378eb1b1c990d607e47e3d8cb1f0de34471168065866666e1afdfac",
     "assets/review-fire-call-safe.webp": "c9aea25849fe43d820d043370f0a4e54d2b4d8825472f25348dd0cdf37a32c0e",
     "assets/family-emergency-bag.webp": "690363978495ce4f33e06308095a01170466aed7215452c1fdbdc5d0ca829351",
-    "assets/family-disaster-meeting.webp": "5616823386656dd2570c785dd7b712006505f0ea7290d9deaa3382bea3a91bbf"
+    "assets/family-disaster-meeting.webp": "5616823386656dd2570c785dd7b712006505f0ea7290d9deaa3382bea3a91bbf",
+    "assets/science-volcano-cutaway.webp": "f8a2cbad78ddc0095e5e3d759004256cea33013aa72ec8d60d3236d8b654e9b6"
   }
 }

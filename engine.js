@@ -642,5 +642,54 @@ function mechanismComparison(data,id,pairId){if(!Object.hasOwn(MECHANISM_COMPARE
 function mechanismBook(data,id){const existing=data.encyclopedia.find(q=>q.id===id);if(existing)return {kind:'question',entry:existing};if(id!=='volcano')return null;const model=data.mechanisms.find(m=>m.id==='volcano');return model?{kind:'supplement',entry:{id:'volcano',title:'火山',reading:'かざん',media:'geo-'+model.image,summary:model.summary,stages:model.stages,action:model.action,sourceIds:model.sourceIds}}:null;}
 /* RC28.1: observation worksheets use exactly the selected pair, never new assessment data. */
 function mechanismWorksheet(data,id,pairId,format){if(!['student','teacher'].includes(format))return null;const c=mechanismComparison(data,id,pairId);if(!c)return null;const p=c.pair;const rows=[{title:'前の図から読み取れること',prompt:'前の図の形や位置、様子を言葉で表そう。',example:p.before[1]},{title:'後の図から読み取れること',prompt:'後の図の変わったところを言葉で表そう。',example:p.after[1]},{title:'どこを見て、そう考えた？',prompt:c.meta.prompt,example:'前：'+p.before[2]+' 後：'+p.after[2]}];return {title:c.model.title,modelId:id,pair:p,format,rows:rows.map(r=>format==='teacher'?r:{title:r.title,prompt:r.prompt}),sourceIds:c.model.sourceIds};}
-const engine={mechanismWorksheet,mechanismBook,MECHANISM_COMPARE_META,mechanismPairs,mechanismComparison,REVIEW_SCENE_MEDIA,reviewSceneMedia,orderedChoices,TEACHER_KIT_CHECKS,teacherKitOverview,INQUIRY_PROJECTS,inquiryProjectSummary,FAMILY_PRACTICE_TASKS,familyPracticeOverview,reviewSelection,reviewNeedsRevisit,reviewGradeTopics,LESSON_META,filterLessons,courseResumeActions,courseStatus,courseOverview,COURSE_MANUAL_KEYS,recordEarth,updateClassVotes,recordStorm,KEY,PREVIOUS_KEY,V2_KEY,LEGACY_KEY,VERSION,blank,validate,load,save,checkTimeline,stockWater};if(typeof module!=='undefined')module.exports=engine;else root.BOSAI_ENGINE=engine;
+/* RC29: visual exploration of an explicitly fictional, non-scale artwork. */
+const VOLCANO_CUTAWAY_VIEWS=Object.freeze([
+  {
+    "id": "overview",
+    "label": "全体を見る",
+    "scale": 1,
+    "x": 50,
+    "y": 50,
+    "stage": null,
+    "prompt": "地表と地下を見比べよう。"
+  },
+  {
+    "id": "crater",
+    "label": "火口・噴出物",
+    "scale": 2,
+    "x": 55,
+    "y": 6,
+    "stage": 2,
+    "prompt": "山頂の火口や噴出物の描かれ方を見よう。"
+  },
+  {
+    "id": "conduit",
+    "label": "地下の通り道",
+    "scale": 2,
+    "x": 52,
+    "y": 50,
+    "stage": 1,
+    "prompt": "地下から火口へつながる赤橙色の部分に注目しよう。"
+  },
+  {
+    "id": "magma",
+    "label": "地下のマグマ",
+    "scale": 2,
+    "x": 48,
+    "y": 100,
+    "stage": 0,
+    "prompt": "地下に描かれたマグマのイメージを見よう。"
+  },
+  {
+    "id": "surface",
+    "label": "地表の変化",
+    "scale": 2,
+    "x": 85,
+    "y": 38,
+    "stage": 3,
+    "prompt": "山の表面に描かれた流れた溶岩や岩石に注目しよう。"
+  }
+]);
+function volcanoCutawayView(data,id){const v=VOLCANO_CUTAWAY_VIEWS.find(x=>x.id===id),m=data.mechanisms.find(x=>x.id==='volcano');if(!v||!m)return null;return {...v,explanation:v.stage===null?m.summary:m.stages[v.stage][1],sourceIds:m.sourceIds};}
+const engine={VOLCANO_CUTAWAY_VIEWS,volcanoCutawayView,mechanismWorksheet,mechanismBook,MECHANISM_COMPARE_META,mechanismPairs,mechanismComparison,REVIEW_SCENE_MEDIA,reviewSceneMedia,orderedChoices,TEACHER_KIT_CHECKS,teacherKitOverview,INQUIRY_PROJECTS,inquiryProjectSummary,FAMILY_PRACTICE_TASKS,familyPracticeOverview,reviewSelection,reviewNeedsRevisit,reviewGradeTopics,LESSON_META,filterLessons,courseResumeActions,courseStatus,courseOverview,COURSE_MANUAL_KEYS,recordEarth,updateClassVotes,recordStorm,KEY,PREVIOUS_KEY,V2_KEY,LEGACY_KEY,VERSION,blank,validate,load,save,checkTimeline,stockWater};if(typeof module!=='undefined')module.exports=engine;else root.BOSAI_ENGINE=engine;
 })(globalThis);
