@@ -1,4 +1,4 @@
-name: Bosai RC35 social worksheet print QA (no deployment)
+name: Bosai RC35 social worksheet print and integration QA (no deployment)
 on:
   push:
     branches:
@@ -6,7 +6,14 @@ on:
     paths:
       - 'docs/worksheets/rc35-social-map-worksheet.html'
       - 'tests/rc35_social_map_print_test.py'
+      - 'tests/rc35_social_integration_test.py'
+      - 'tools/stage_rc35_social_integration.py'
+      - 'tools/stage_rc34_weather_integration.py'
+      - 'app.js'
+      - 'style.css'
       - 'data/content.js'
+      - 'engine.js'
+      - 'release-manifest.json'
       - '.github/workflows/rc35-social-print-qa.yml'
   workflow_dispatch:
 permissions:
@@ -15,7 +22,7 @@ jobs:
   print-test:
     if: github.ref == 'refs/heads/dev/rc13-learning-flow'
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,11 +35,31 @@ jobs:
           fc-list :lang=ja > /tmp/bosai-japanese-fonts.txt
           test -s /tmp/bosai-japanese-fonts.txt
           fc-match :lang=ja
-      - run: python tests/rc35_social_map_print_test.py
+      - name: Build verified RC35 integration candidate
+        run: |
+          python tools/stage_rc35_social_integration.py --out "$RUNNER_TEMP/bosai-rc35"
+          node --check "$RUNNER_TEMP/bosai-rc35/app.js"
+      - name: Standalone social print QA
+        run: python tests/rc35_social_map_print_test.py
+      - name: Integrated social print, stage routes and offline QA
+        if: always()
+        run: python tests/rc35_social_integration_test.py "$RUNNER_TEMP/bosai-rc35"
+      - name: Existing RC34 weather worksheet regression
+        if: always()
+        run: python tests/rc34_weather_integration_test.py "$RUNNER_TEMP/bosai-rc35"
+      - name: All existing real HTTP and offline regression tests
+        if: always()
+        run: BOSAI_SITE_ROOT="$RUNNER_TEMP/bosai-rc35" python tests/pwa_http_test.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: rc35-social-print-unreviewed
           path: artifacts/rc35-social-print
           if-no-files-found: warn
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: rc35-integrated-candidate-unreviewed
+          path: ${{ runner.temp }}/bosai-rc35
           retention-days: 14
