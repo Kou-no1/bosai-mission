@@ -14,7 +14,7 @@ def verify_mechanism_compare(page):
         for topic in ('quake','tsunami','volcano','slope'):
             page.locator(f'[data-action="model-open:{topic}"]').click()
             expect(page.locator('.model-quiz [data-action^="model-answer:"]')).to_have_count(0)
-            page.locator('[data-action=model-step:1]').click()
+            page.locator('[data-action="model-step:1"]').click()
             page.locator('[data-action=model-compare]').press('Enter')
             expect(page.locator('#model-compare-title')).to_be_focused()
             expect(page.locator('.model-pair')).to_have_count(6)
@@ -47,12 +47,20 @@ def verify_mechanism_compare(page):
             page.locator('[data-action=model-compare]').click()
             page.locator('[data-action=model-related-book]').click()
             book=page.evaluate(f'BOSAI_ENGINE.MECHANISM_COMPARE_META["{topic}"].book')
+            if topic=='volcano':
+                expect(page.locator('#volcano-book-title')).to_be_visible()
+                expect(page.locator('.volcano-book-stages li')).to_have_count(4)
+                expect(page.locator('.volcano-book [data-action^="book-answer:"]')).to_have_count(0)
             expect(page.locator(f'[data-action="book-mechanism:{book}"]')).to_be_visible()
             page.locator(f'[data-action="book-mechanism:{book}"]').click()
             expect(page.locator('.model-comparison')).to_be_visible()
             expect(page.locator('.model-compare-grid')).to_have_attribute('data-pair','0~3')
             page.locator('.model-comparison [data-action=model-list]').click()
             expect(page.locator('.model-card')).to_have_count(4)
+        page.locator('.lab-subjects [data-action="lab:book"]').click()
+        expect(page.locator('.book-card')).to_have_count(7)
+        page.locator('[data-action="book-open:volcano"]').click()
+        expect(page.locator('#volcano-book-title')).to_be_visible()
         assert page.evaluate('localStorage.getItem(BOSAI_ENGINE.KEY)')==before
     finally:
         page.evaluate('() => {speechSynthesis.speak=window.__previousSpeak;delete window.__previousSpeak;}')
