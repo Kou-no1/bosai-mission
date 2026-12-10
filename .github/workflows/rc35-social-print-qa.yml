@@ -1,0 +1,38 @@
+name: Bosai RC35 social worksheet print QA (no deployment)
+on:
+  push:
+    branches:
+      - dev/rc13-learning-flow
+    paths:
+      - 'docs/worksheets/rc35-social-map-worksheet.html'
+      - 'tests/rc35_social_map_print_test.py'
+      - 'data/content.js'
+      - '.github/workflows/rc35-social-print-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  print-test:
+    if: github.ref == 'refs/heads/dev/rc13-learning-flow'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.57.0 PyMuPDF==1.26.5
+      - run: python -m playwright install --with-deps chromium
+      - name: Verify Japanese fonts available
+        run: |
+          fc-list :lang=ja > /tmp/bosai-japanese-fonts.txt
+          test -s /tmp/bosai-japanese-fonts.txt
+          fc-match :lang=ja
+      - run: python tests/rc35_social_map_print_test.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rc35-social-print-unreviewed
+          path: artifacts/rc35-social-print
+          if-no-files-found: warn
+          retention-days: 14
