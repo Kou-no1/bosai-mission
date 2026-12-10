@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>地域の地形と避難先を調べよう｜小4〜5社会・防災ミッション</title>
+<style>
+:root{font-family:"BIZ UDPGothic","Noto Sans JP","IPAGothic",sans-serif;color:#18354b;background:#eef2f4;line-height:1.5}
+*{box-sizing:border-box}body{margin:0}header,.controls{max-width:850px;margin:auto;padding:12px 16px}h1{font-size:clamp(21px,4vw,29px);margin:4px 0}p{margin:5px 0}
+.controls{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;font-weight:bold;min-height:48px;min-width:48px;padding:9px 13px;border:2px solid #536f7c;border-radius:8px;background:white;color:#18354b;cursor:pointer}button[aria-pressed=true],#print{background:#18354b;color:white}button:focus-visible{outline:3px solid #b47b2c;outline-offset:3px}
+#sheet{max-width:815px;background:white;margin:0 auto 20px;padding:23px;color:#172a34;overflow-wrap:anywhere;box-shadow:0 3px 15px #18354b18}
+.meta{border-bottom:2px solid #18354b;display:flex;flex-wrap:wrap;justify-content:space-between;font-weight:bold;font-size:12px;gap:5px;padding-bottom:5px}h2{margin:7px 0;font-size:25px;line-height:1.3}.name{border-bottom:1px solid #6a7a82;padding:4px 0;margin-bottom:7px}
+.notice{font-size:12px;border:1px solid #526671;padding:6px 8px;margin:6px 0}.step{font-size:17px;margin:10px 0 4px;display:flex;align-items:center;gap:7px;line-height:1.3}.step b{border:1.5px solid currentColor;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:15px}
+.map-title{display:flex;justify-content:space-between;align-items:center;font-weight:bold;font-size:13px;margin:4px 0}.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-left:1.5px solid #3e5560;border-top:1.5px solid #3e5560}
+.cell{min-height:81px;position:relative;padding:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1px;border-right:1.5px solid #3e5560;border-bottom:1.5px solid #3e5560;min-width:0}
+.cell svg{width:35px;height:30px;color:#233e4b}.cell strong{font-size:14px;line-height:1.3}.cell small{font-size:10px;line-height:1.3}.cell .type{font-size:10px;font-weight:bold;padding:1px 3px;background:white;border:1px solid #526671}
+.cell.outside,.swatch.outside{background:#f5f7f7}.cell.flood,.swatch.flood{background:repeating-linear-gradient(135deg,#fff 0,#fff 5px,#b7cbd4 5px,#b7cbd4 7px)}.cell.river,.swatch.river{background:repeating-linear-gradient(0deg,#e5eef2 0,#e5eef2 5px,#8099a6 5px,#8099a6 6px)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;margin:5px 0}.legend span{display:flex;gap:4px;align-items:center}.swatch{display:inline-block;width:19px;height:13px;border:1px solid #3e5560}
+.facility{border-collapse:collapse;width:100%;font-size:13px;table-layout:fixed}.facility th,.facility td{border:1px solid #526671;padding:5px;text-align:left;vertical-align:top}.facility th{background:#e9eef1}.facility td:nth-child(n+2){text-align:center}
+.answer{border:1px solid #526671;background:#eef3f5;padding:6px;margin:4px 0}.line{height:26px;border-bottom:1px solid #6b7b83}.small{font-size:11px;line-height:1.4}.grid-note{min-height:130px;border:1px solid #526671;background:linear-gradient(90deg,#d6dce0 1px,transparent 1px),linear-gradient(#d6dce0 1px,transparent 1px);background-size:19px 19px}.sources{border-top:1px solid #526671;padding-top:5px;margin-top:9px;font-size:10px;line-height:1.4}.sources ul{padding-left:17px;margin:3px 0}.sources a{color:inherit}
+@media(max-width:480px){#sheet{margin:0 6px 18px;padding:12px}.cell{min-height:100px;padding:3px}.cell strong{font-size:12px}.cell small,.cell .type{font-size:10px}.facility{font-size:11px}.facility th,.facility td{padding:3px}.step{font-size:15px}}
+@page{size:A4 portrait;margin:11mm}
+@media print{html,body{background:white}header,.controls{display:none!important}#sheet{width:100%;max-width:none;margin:0;padding:0;box-shadow:none;font-size:10.5pt;line-height:1.3;color:#111}.meta,.name{font-size:9.5pt}.notice{font-size:8.5pt;margin:1.5mm 0;padding:1.5mm}h2{font-size:18pt;margin:2mm 0}.step{font-size:12pt;margin:2mm 0 1mm}.step b{width:6mm;height:6mm;font-size:10pt}.map-title{font-size:9pt;margin:1mm 0}.cell{min-height:19mm;padding:1mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}.cell svg{width:7mm;height:6mm}.cell strong{font-size:10pt}.cell small,.cell .type{font-size:7.5pt}.legend{font-size:8pt;margin:1mm 0}.swatch,.facility th{print-color-adjust:exact;-webkit-print-color-adjust:exact}.facility th,.facility td{font-size:9pt;padding:1.3mm}.line{height:6mm}.grid-note{height:37mm;min-height:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}.answer{font-size:9pt;padding:1.4mm;margin:1mm 0}.sources{font-size:7.5pt;margin-top:2mm}.small{font-size:8pt}section,figure,.map,.facility{break-inside:avoid}}
+</style>
+<script defer src="../../data/content.js"></script>
+</head>
+<body>
+<header><p>まなびたね / 防災ミッション / 開発試作・未承認</p><h1>小4〜5社会・地域の防災</h1><p>地図の位置・凡例・指定条件を読む練習。実際の避難経路を決めるための地図ではありません。</p></header>
+<div class="controls" role="group" aria-label="印刷する教材">
+<button data-sheet="read" aria-pressed="true">1 地図読解（児童）</button>
+<button data-sheet="research" aria-pressed="false">2 地域探究（児童）</button>
+<button data-sheet="teacher" aria-pressed="false">3 解答・指導（先生）</button>
+<button id="print" disabled>印刷・PDF保存（A4）</button>
+</div>
+<main id="sheet" tabindex="-1" aria-labelledby="sheet-title"><p role="status">教材データを読み込んでいます。</p></main>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+'use strict';
+const D=globalThis.BOSAI_CONTENT, sheet=document.querySelector('#sheet'), print=document.querySelector('#print');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lesson=D?.lessons?.find(x=>x.id==='social'), cells=D?.mapCells||[];
+const expected=['hill','shelter','park','road','home','bridge','underpass','gym','river'];
+if(!lesson||cells.map(x=>x.id).join(',')!==expected.join(',')||!D.mapQuestion){sheet.innerHTML='<p role="alert">教材データの構成を確認してください。</p>';return;}
+const head=(label,title)=>'<div class="meta"><span>まなびたね / 防災ミッション / 小4〜5社会</span><span>'+esc(label)+' S05-SOCIAL</span></div><h2 id="sheet-title">'+esc(title)+'</h2><div class="name">月　　　日　　名前：　　　　　　　　　　　　</div><p class="notice">架空の条件で地図を読む学習教材。距離・浸水深・実際の経路は表しません。区域外でも安全を保証しません。実際の災害では自治体・学校等の公式情報と周囲の状況を確認。専門家レビュー前。</p>';
+const step=(n,t)=>'<h3 class="step"><b>'+n+'</b>'+esc(t)+'</h3>';
+const lines=n=>Array.from({length:n},()=>'<div class="line" aria-hidden="true"></div>').join('');
+// These are original functional pictograms, not generated terrain or a route map.
+const glyph={
+hill:'<path d="M3 28 15 8l10 15 6-8 10 13z"/><path d="M10 15l5-7 6 9"/>',
+shelter:'<path d="M5 28V13L21 5l16 8v15z"/><path d="M17 28V18h8v10M11 15h3m14 0h3"/>',
+park:'<path d="M15 5 5 20h20zM15 20v9M29 10l-6 12h12zM29 22v7"/>',
+road:'<path d="M3 6 39 6M3 28 39 28M3 17h8m6 0h8m6 0h8"/>',
+home:'<path d="M3 16 21 4l18 12M8 13v15h26V13M17 28V18h8v10"/>',
+bridge:'<path d="M3 14h36M5 11h32M6 28V14m30 14V14M6 26q15-24 30 0"/>',
+underpass:'<path d="M3 8h36M5 8v20m32-20v20M9 28V21q12-16 24 0v7M2 28h38"/>',
+gym:'<path d="M4 28V15Q21-6 38 15v13zM15 28V18h12v10"/>',
+river:'<path d="M2 8q5-5 10 0t10 0t10 0t10 0M2 17q5-5 10 0t10 0t10 0t10 0M2 26q5-5 10 0t10 0t10 0t10 0"/>'};
+const zone={outside:'洪水想定区域外',flood:'想定浸水区域',river:'河川周辺'};
+const icon=id=>'<svg aria-hidden="true" viewBox="0 0 42 33" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'+glyph[id]+'</svg>';
+const map=()=>'<div class="map-title"><span>架空の町の位置関係（模式図）</span><span>↑ 北</span></div><div class="map" aria-label="北を上にした架空の町の地図">'+cells.map(x=>'<div data-cell="'+esc(x.id)+'" class="cell '+esc(x.zone)+'">'+icon(x.id)+'<strong>'+esc(x.label)+'</strong><small>'+zone[x.zone]+'</small>'+(x.id==='shelter'?'<span class="type">指定：洪水</span>':x.id==='gym'?'<span class="type">指定：地震</span>':'')+'</div>').join('')+'</div><div class="legend">'+Object.entries(zone).map(([id,t])=>'<span><i class="swatch '+id+'"></i>'+t+'</span>').join('')+'</div><p class="small">公民館・体育館の指定はこの架空の設定だけ。地図上に安全な経路は示していません。</p>';
+const table=teacher=>'<table class="facility" aria-label="災害別の指定条件の比較"><thead><tr><th>場所</th><th>洪水に対応する指定</th><th>地震に対応する指定</th></tr></thead><tbody><tr><th>'+esc(cells[1].label)+'</th><td>'+(teacher?'指定あり':'　')+'</td><td>'+(teacher?'資料からは不明':'　')+'</td></tr><tr><th>'+esc(cells[7].label)+'</th><td>'+(teacher?'指定なし':'　')+'</td><td>'+(teacher?'指定あり':'　')+'</td></tr></tbody></table>';
+const source=()=>'<section class="sources"><b>参照資料（既存出典台帳・確認日）</b><ul>'+lesson.sourceIds.map(id=>D.sources[id]).filter(Boolean).map(s=>'<li>'+esc(s.name)+'　<a href="'+esc(s.url)+'">'+esc(s.url)+'</a>（'+esc(s.checkedAt||D.checkedAt)+'）</li>').join('')+'</ul><p>独立レビュー・実機・実印刷は未確認。個別の避難先や経路は指示しない。</p></section>';
+const foot='<p class="sources">授業との対応：社会・総合「地域の地形と避難先を調べよう」／防災ミッションの既存架空地図。名前は紙だけに書きます。</p>';
+const read=()=>head('児童用・地図読解','地図を読んで、避難先の条件を考えよう')+'<section>'+step(1,'凡例を読み、気になる場所に丸を付けよう')+map()+'</section><section>'+step(2,'指定の違いを表にまとめよう')+'<p class="small">指定あり・指定なし・資料からは不明のいずれかを書こう。</p>'+table(false)+'</section><section>'+step(3,'洪水に対応する場所を調べるなら、まず何を確認する？')+lines(2)+'</section><section>'+step(4,lesson.prompts[1])+lines(2)+'</section>'+foot;
+const research=()=>head('児童用・地域探究','自分の地域の防災資料を調べよう')+'<section>'+step(1,'学校や自治体の公式資料を確認しよう')+'<table class="facility"><tbody><tr><th>調べた地域（市区町村など）</th><td></td></tr><tr><th>資料名・発行元</th><td></td></tr><tr><th>確認した日・災害の種類</th><td></td></tr></tbody></table><p class="small">自宅の住所や個人の連絡先は書かない。先生と一緒に資料を確認する。</p></section><section>'+step(2,'地図の気になる場所を簡単な図にしよう')+'<div class="grid-note" aria-label="地図のスケッチ欄"></div><p class="small">凡例・地形・施設の位置などを書く。安全な経路と決めつけない。</p></section><section>'+step(3,'違う災害の地図を比べると何が分かる？')+lines(3)+'</section><section>'+step(4,'もっと確認したい情報をまとめよう')+lines(3)+'</section>'+foot;
+const teacher=()=>head('先生用・解答と指導','災害の種類と指定条件を区別して読む')+'<section>'+step(1,'架空地図の観察')+map()+'</section><section>'+step(2,'指定条件の比較（解答例）')+table(true)+'</section><section>'+step(3,'根拠を説明する（解答例）')+'<div class="answer">'+esc(lesson.answers[0])+' '+esc(D.mapQuestion.choices.find(c=>c.safe).reason)+'</div><div class="answer">'+esc(lesson.answers[1])+'</div></section><section>'+step(4,'地域資料へ広げる（指導例）')+'<div class="answer">'+esc(lesson.answers[2])+' '+esc(lesson.stages[2].teacher)+'</div><p class="small">見取り：凡例と災害別の指定条件を根拠として説明できるか。不明な情報を不明と扱えるか。</p></section>'+source();
+const renderers={read,research,teacher};
+function render(mode){if(!Object.hasOwn(renderers,mode))return;sheet.innerHTML=renderers[mode]();sheet.dataset.mode=mode;document.querySelectorAll('[data-sheet]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sheet===mode)));print.disabled=false;sheet.focus({preventScroll:true});}
+document.querySelectorAll('[data-sheet]').forEach(b=>b.addEventListener('click',()=>render(b.dataset.sheet)));
+print.addEventListener('click',()=>window.print());render('read');
+});
+</script>
+</body>
+</html>
