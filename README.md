@@ -144,3 +144,9 @@ RC33の全体QA・全96枚印刷QAは成功（基点 e8095bcb72194b0698095d7d3f2
 
 ### RC35 初回印刷検証
 [48665213308](https://github.com/Kou-no1/bosai-mission/actions/runs/48665213308) は全工程成功。カラー・白黒6枚の目視で大きな欠落は見当たらないが、余白背景と児童の記入面積の改善が必要だったため印刷CSSを調整。修正後の再検証は未確認。RC34反映時に96枚一括出力の版番号許可リストが旧版までで失敗したため、RC34を追加して再検証中（[48665338493](https://github.com/Kou-no1/bosai-mission/actions/runs/48665338493)）。正式公開・独立レビュー・保存形式は変更なし。
+
+### RC35 社会科図解ワークの授業画面統合候補（未承認）
+修正後の [印刷QA 48665530481](https://github.com/Kou-no1/bosai-mission/actions/runs/48665530481)、RC34の [科学観察プリント全96枚 48665338493](https://github.com/Kou-no1/bosai-mission/actions/runs/48665338493)、既存 [全体QA 48665530454](https://github.com/Kou-no1/bosai-mission/actions/runs/48665530454) は全工程成功。
+- [候補生成スクリプト](tools/stage_rc35_social_integration.py) はRC34の28ランタイムを照合して別ディレクトリへRC35候補を生成する。社会の指導案・授業パッケージの双方に図解ワークへの直接入口と4段階の教材ボタンを配置。既存の9区画の模式図、災害別指定条件、凡例、参照資料を共有。従来のA3/A4記述教材とRC34理科ワークを保持。正式な避難経路の判定・個人情報入力・学習記録の変更なし。
+- [統合テスト](tests/rc35_social_integration_test.py) で2つの直接入口・8段階リンク・3種類のA4印刷・4画面幅・旧教材・保存互換性・オフラインを検証。RC34理科ワークと従来全体回帰も同じ候補で実行する。
+- [統合CI 48666937471](https://github.com/Kou-no1/bosai-mission/actions/runs/48666937471) の結果、統合印刷の目視・独立レビュー・実印刷は未確認。合格後に候補のランタイムを開発版へ反映する。現行のRC34実行版・main/RC12・公開設定は変更していない。
