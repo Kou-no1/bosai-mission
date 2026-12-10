@@ -26,6 +26,7 @@ from science_sheet_ui_test import verify_science_sheet
 from science_catalog_ui_test import verify_science_catalog,verify_science_catalog_offline
 from science_board_ui_test import verify_science_board,verify_science_board_offline
 from science_lesson_ui_test import verify_science_lesson,verify_science_lesson_offline
+from weather_lesson_ui_test import verify_weather_lesson,verify_weather_lesson_offline
 ROOT=Path(os.environ.get('BOSAI_SITE_ROOT',str(Path(__file__).resolve().parents[1]))).resolve()
 VERSION=json.loads((ROOT/'release-manifest.json').read_text(encoding='utf-8'))['version']
 FILES=['index.html','guide.html','style.css','data/content.js','engine.js','app.js','manifest.webmanifest','favicon.png','icon-192.png','icon-512.png','assets/room.webp','assets/school.webp','assets/road.webp','assets/town.webp','assets/geo-fault.webp','assets/geo-coast.webp','assets/geo-volcano.webp','assets/geo-slope.webp','assets/review-quake-classroom.webp','assets/review-quake-road.webp','assets/review-lightning-schoolyard.webp','assets/review-corridor-before-fire.webp','assets/review-quake-after-classroom.webp','assets/review-fire-call-safe.webp','assets/family-emergency-bag.webp','assets/family-disaster-meeting.webp','assets/science-volcano-cutaway.webp','sw.js']
@@ -53,7 +54,7 @@ with TemporaryDirectory() as tmp:
             # Run the new feature and existing home suite independently so a failing
             # older screen never hides the timeline diagnostics. Either failure still blocks release.
             failures=[]
-            for verify in (verify_timeline,verify_home,verify_grade_progress,verify_resume,verify_classroom_kit,verify_lower_grade_lessons,verify_review_center,verify_family_practice,verify_inquiry_project,verify_teacher_kit,verify_home_shortcuts,verify_reading_support,verify_mechanism_compare,verify_science_sheet,verify_volcano_cutaway,verify_science_catalog,verify_science_board,verify_science_lesson):
+            for verify in (verify_timeline,verify_home,verify_grade_progress,verify_resume,verify_classroom_kit,verify_lower_grade_lessons,verify_review_center,verify_family_practice,verify_inquiry_project,verify_teacher_kit,verify_home_shortcuts,verify_reading_support,verify_mechanism_compare,verify_science_sheet,verify_volcano_cutaway,verify_science_catalog,verify_science_board,verify_science_lesson,verify_weather_lesson):
                 pg.emulate_media(media='screen')
                 try:
                     verify(pg)
@@ -77,6 +78,7 @@ with TemporaryDirectory() as tmp:
             verify_science_catalog_offline(pg)
             verify_science_board_offline(pg)
             verify_science_lesson_offline(pg)
+            verify_weather_lesson_offline(pg)
             for asset in ['assets/review-quake-classroom.webp','assets/review-quake-road.webp','assets/review-lightning-schoolyard.webp','assets/review-corridor-before-fire.webp','assets/review-quake-after-classroom.webp','assets/review-fire-call-safe.webp','assets/family-emergency-bag.webp','assets/family-disaster-meeting.webp']:
                 assert pg.evaluate('async p=>{const r=await fetch(p);const i=await createImageBitmap(await r.blob());return r.ok&&i.width===768&&i.height===512}',asset),asset
             pg.locator('nav [data-nav=lab]').click();pg.locator('.subjects [data-action="lab:storm"]').click();assert pg.locator('[data-action^="storm-answer:"]').count()>=2

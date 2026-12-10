@@ -294,3 +294,29 @@ body.printing-science-sheet .science-sheet[data-paper=A3] .science-sheet-sources
 .science-lesson-return span{font-size:13px;font-weight:700}.science-lesson-return button{min-height:48px;min-width:48px;white-space:normal}
 @media(max-width:640px){.science-lesson-tools{padding:8px}.science-lesson-tools>div{grid-template-columns:1fr}}
 @media print{.science-lesson-tools,.science-lesson-return{display:none!important}}
+
+/* RC33 — fictional weather observations for teacher-led comparison. */
+.weather-board{max-width:1500px;margin:auto;padding:clamp(12px,2vw,28px);background:white;color:#18354b}
+.weather-board h2{font-size:clamp(24px,3vw,42px);margin:8px 0 14px;line-height:1.4}
+.weather-board-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}.weather-board-top .flex{flex-wrap:wrap}
+.weather-board-status{font-size:14px;font-weight:700;margin:0}
+.weather-board button{min-width:48px;min-height:48px;white-space:normal;overflow-wrap:anywhere}
+.weather-board-phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.weather-board-phases button{text-align:center;line-height:1.4}
+.weather-board-prompt{font-size:clamp(19px,2.5vw,30px);line-height:1.55;padding:14px;border-left:5px solid #21728a;background:#edf5f8;border-radius:8px;margin:14px 0}
+.weather-board-warning{font-size:14px;line-height:1.6;padding:10px;border:1px solid #b4cbd4;border-radius:8px;background:#f5f8fa}
+.weather-board-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+.weather-board-time{min-width:0;padding:14px;border:1px solid #b8cfd9;border-radius:12px;background:#f6fafc}
+.weather-board-time h3{font-size:clamp(18px,2.1vw,26px);margin:0 0 10px}
+.weather-board-time dl{margin:0;display:grid;gap:6px}.weather-board-time dl>div{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;background:white;border-radius:6px;padding:7px}
+.weather-board-time dt{font-size:clamp(14px,1.5vw,19px);font-weight:600}.weather-board-time dd{font-size:clamp(22px,3.2vw,40px);font-weight:750;margin:0;font-variant-numeric:tabular-nums}.weather-board-time dd small{font-size:clamp(12px,1.5vw,18px)}
+.weather-board[data-phase="0"] .weather-board-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+.weather-board-unknown{display:grid;place-content:center;text-align:center;gap:8px;padding:16px;border:2px dashed #b4c9d3;border-radius:12px;background:#f4f7f9}.weather-board-unknown span{font-size:clamp(40px,6vw,90px);line-height:1;font-weight:700;color:#50768a}.weather-board-unknown strong{font-size:clamp(16px,2vw,25px)}.weather-board-unknown p{margin:0}
+.weather-board-graphs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.weather-board-graphs>p{grid-column:1/-1;font-size:13px}.weather-board-graphs .storm-graph{min-width:0;margin:0}
+.weather-board-difference,.weather-board-safety{margin:16px 0;padding:14px;border:1px solid #c3d4dc;border-radius:10px;background:#f2f7fa}
+.weather-board-difference h3,.weather-board-safety h3{font-size:clamp(18px,2.4vw,27px)}
+.weather-board-deltas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.weather-board-deltas article{display:grid;gap:5px;background:white;padding:12px;border:1px solid #d0e0e6;border-radius:8px}.weather-board-deltas strong{font-size:clamp(18px,2.4vw,29px);overflow-wrap:anywhere}
+.weather-board-consider{padding:12px;margin-top:12px;background:white;border-radius:8px;line-height:1.7}.weather-board-consider p{margin:8px 0 0}.weather-board-safety p{line-height:1.65;margin:8px 0}
+.weather-board-bottom{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.weather-board-sources{font-size:13px;overflow-wrap:anywhere}.weather-board-sources summary{min-height:44px;padding:8px 0}
+@media(max-width:800px){.weather-board-phases{grid-template-columns:repeat(2,minmax(0,1fr))}.weather-board-metrics,.weather-board[data-phase="0"] .weather-board-metrics,.weather-board-graphs,.weather-board-deltas{grid-template-columns:1fr}.weather-board-graphs>p{grid-column:auto}}
+@media screen{body.projecting-weather>:not(main),body.projecting-weather main>:not(.weather-board){display:none!important}body.projecting-weather,body.projecting-weather main{min-height:100vh;max-width:none!important;margin:0!important;padding:0!important;background:white}}

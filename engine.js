@@ -785,5 +785,24 @@ const SCIENCE_LESSON_LINKS=Object.freeze([
   }
 ].map(x=>Object.freeze(x)));
 function scienceLessonLinks(data,lessonId,stage){if(lessonId!=='earth-science'||!Number.isInteger(stage)||stage<0||stage>3||!data.lessons.some(l=>l.id===lessonId&&l.stages[stage]))return [];return SCIENCE_LESSON_LINKS.filter(x=>x.stage===stage&&(x.mode==='book'?!!mechanismBook(data,MECHANISM_COMPARE_META[x.topic]?.book):!!mechanismComparison(data,x.topic,x.pair)));}
-const engine={SCIENCE_LESSON_LINKS,scienceLessonLinks,VOLCANO_CUTAWAY_VIEWS,volcanoCutawayView,mechanismWorksheet,mechanismBook,MECHANISM_COMPARE_META,mechanismPairs,mechanismComparison,REVIEW_SCENE_MEDIA,reviewSceneMedia,orderedChoices,TEACHER_KIT_CHECKS,teacherKitOverview,INQUIRY_PROJECTS,inquiryProjectSummary,FAMILY_PRACTICE_TASKS,familyPracticeOverview,reviewSelection,reviewNeedsRevisit,reviewGradeTopics,LESSON_META,filterLessons,courseResumeActions,courseStatus,courseOverview,COURSE_MANUAL_KEYS,recordEarth,updateClassVotes,recordStorm,KEY,PREVIOUS_KEY,V2_KEY,LEGACY_KEY,VERSION,blank,validate,load,save,checkTimeline,stockWater};if(typeof module!=='undefined')module.exports=engine;else root.BOSAI_ENGINE=engine;
+/* RC33: teacher-only exploration of the existing fictional storm data. */
+const WEATHER_LESSON_LINKS=Object.freeze([
+ {id:'weather-predict',stage:0,label:'15時の資料から予想する',mode:'weather',phase:0},
+ {id:'weather-compare',stage:1,label:'9時・15時・18時を比較する',mode:'weather',phase:1},
+ {id:'weather-explain',stage:2,label:'数値の変化と考察を確認する',mode:'weather',phase:2},
+ {id:'weather-safety',stage:3,label:'生活と安全確認につなげる',mode:'weather',phase:3}
+].map(x=>Object.freeze(x)));
+function weatherLessonView(data,phase){
+ if(!Number.isInteger(phase)||phase<0||phase>3)return null;
+ const lesson=data.lessons.find(x=>x.id==='science'),steps=['upstream','stay','lag'].map(id=>data.storm.steps.find(x=>x.id===id));
+ if(!lesson||steps.some(x=>!x))return null;
+ const [morning,early,late]=steps;
+ const view={phase,rows:(phase===0?[early]:steps).map(x=>({id:x.id,time:x.time,rain:x.rain,upstream:x.upstream,water:x.water})),prompt:phase===0?'町の雨が弱くなったら、川の水位はどうなると予想しますか？':phase===1?'9時・15時・18時の資料を読み取り、町・上流の雨量と水位を比べよう。':phase===2?lesson.question:'雨が弱くなったとき、安全を確かめるために何を調べますか？',sourceIds:lesson.sourceIds};
+ if(phase>=2)view.difference={rain:late.rain-early.rain,upstream:late.upstream-early.upstream,water:Math.round((late.water-early.water)*10)/10};
+ if(phase===2)view.explanation=lesson.answers[1];
+ if(phase===3)view.safety={context:data.storm.family,location:late.location,notice:late.notice,action:late.action,information:lesson.answers[2]};
+ return view;
+}
+function weatherLessonLinks(data,lessonId,stage){return lessonId==='science'&&weatherLessonView(data,stage)?WEATHER_LESSON_LINKS.filter(x=>x.stage===stage):[];}
+const engine={WEATHER_LESSON_LINKS,weatherLessonView,weatherLessonLinks,SCIENCE_LESSON_LINKS,scienceLessonLinks,VOLCANO_CUTAWAY_VIEWS,volcanoCutawayView,mechanismWorksheet,mechanismBook,MECHANISM_COMPARE_META,mechanismPairs,mechanismComparison,REVIEW_SCENE_MEDIA,reviewSceneMedia,orderedChoices,TEACHER_KIT_CHECKS,teacherKitOverview,INQUIRY_PROJECTS,inquiryProjectSummary,FAMILY_PRACTICE_TASKS,familyPracticeOverview,reviewSelection,reviewNeedsRevisit,reviewGradeTopics,LESSON_META,filterLessons,courseResumeActions,courseStatus,courseOverview,COURSE_MANUAL_KEYS,recordEarth,updateClassVotes,recordStorm,KEY,PREVIOUS_KEY,V2_KEY,LEGACY_KEY,VERSION,blank,validate,load,save,checkTimeline,stockWater};if(typeof module!=='undefined')module.exports=engine;else root.BOSAI_ENGINE=engine;
 })(globalThis);

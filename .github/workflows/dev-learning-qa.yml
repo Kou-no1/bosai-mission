@@ -1,4 +1,4 @@
-name: Bosai RC32 science lesson integration QA (no deployment)
+name: Bosai RC33 weather lesson projection QA (no deployment)
 on:
   push:
     branches: [dev/rc13-learning-flow]
@@ -22,13 +22,13 @@ jobs:
           node --check engine.js
           node --check data/content.js
           node --check sw.js
-          node --test tests/content_review.test.cjs tests/timeline.test.cjs tests/grade_progress.test.cjs tests/course_resume.test.cjs tests/classroom_kit.test.cjs tests/lower_grade_lessons.test.cjs tests/review_center.test.cjs tests/family_practice.test.cjs tests/inquiry_project.test.cjs tests/teacher_kit.test.cjs tests/review_inventory.test.cjs tests/reading_support.test.cjs tests/rc25_artwork.test.cjs tests/rc26_artwork.test.cjs tests/mechanism_compare.test.cjs tests/science_sheet.test.cjs tests/volcano_cutaway.test.cjs tests/rc29_artwork.test.cjs tests/science_lesson.test.cjs
+          node --test tests/content_review.test.cjs tests/timeline.test.cjs tests/grade_progress.test.cjs tests/course_resume.test.cjs tests/classroom_kit.test.cjs tests/lower_grade_lessons.test.cjs tests/review_center.test.cjs tests/family_practice.test.cjs tests/inquiry_project.test.cjs tests/teacher_kit.test.cjs tests/review_inventory.test.cjs tests/reading_support.test.cjs tests/rc25_artwork.test.cjs tests/rc26_artwork.test.cjs tests/mechanism_compare.test.cjs tests/science_sheet.test.cjs tests/volcano_cutaway.test.cjs tests/rc29_artwork.test.cjs tests/science_lesson.test.cjs tests/weather_lesson.test.cjs
       - run: python tests/release_gate_test.py
       - name: Generate unreviewed review materials (not approval)
         run: node tools/review_inventory.cjs --out _review
       - uses: actions/upload-artifact@v4
         with:
-          name: bosai-rc32-unreviewed-review-packet
+          name: bosai-rc33-unreviewed-review-packet
           path: _review/
           retention-days: 14
   pwa:
