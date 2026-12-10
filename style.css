@@ -180,3 +180,49 @@ body.printing-project .project-line{height:5mm}
 
 /* RC28 volcano reading supplement, separate from the 7 scored book entries. */
 .volcano-book-entry{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:15px;align-items:center;border:1px solid #bfcfd8;background:#f2f7f9;border-radius:12px;padding:14px;margin:18px 0 0}.volcano-book-entry img{width:100%;height:auto;border-radius:9px}.volcano-book-entry h3{margin:6px 0}.volcano-book-entry button,.volcano-book .flex button{min-height:48px;white-space:normal}.volcano-book-stages{padding-left:22px;line-height:1.7}.volcano-book-stages li{margin:10px 0}.volcano-book-stages p{margin:4px 0}@media(max-width:600px){.volcano-book-entry{grid-template-columns:1fr}}
+
+/* RC28.1 printable science observation sheets. */
+.science-sheet{max-width:920px;margin:16px auto;padding:18px;background:white}
+.science-sheet-controls{display:grid;gap:8px;margin-bottom:16px}
+.science-sheet-options{display:flex;flex-wrap:wrap;gap:8px}
+.science-sheet-controls button{min-width:48px;min-height:48px;white-space:normal;overflow-wrap:anywhere}
+.science-sheet h1{font-size:clamp(20px,3vw,28px);line-height:1.45;margin:6px 0}
+.science-sheet-lead{margin:6px 0 12px}
+.science-sheet-diagrams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.science-sheet-diagram{min-width:0;margin:0;padding:8px;border:1px solid #bdcdd6;border-radius:8px;break-inside:avoid}
+.science-sheet-diagram figcaption{font-size:15px;line-height:1.5;margin:0 0 5px}
+.science-sheet-note{font-size:12px;line-height:1.4;color:#3e5462}
+.science-sheet-rows{display:grid;gap:10px}
+.science-sheet-rows article{border:1px solid #ccd7de;border-radius:8px;padding:9px;break-inside:avoid}
+.science-sheet-rows h2{font-size:17px;line-height:1.5;margin:0 0 3px}
+.science-sheet-rows p{font-size:14px;line-height:1.55;margin:3px 0}
+.science-sheet-line{height:26px;border-bottom:1px solid #8c9ca5}
+.science-sheet-example{background:#eff5f6;padding:8px;border-radius:5px}
+.science-sheet-sources{font-size:11px;line-height:1.45;margin:12px 0 0;overflow-wrap:anywhere}
+.science-sheet-sources ul{margin:3px 0;padding-left:18px}
+@media(max-width:640px){.science-sheet{padding:10px}.science-sheet-diagrams{grid-template-columns:1fr}}
+@media print{
+body.printing-science-sheet>:not(main),body.printing-science-sheet main>:not(.science-sheet),body.printing-science-sheet .science-sheet-controls{display:none!important}
+body.printing-science-sheet,body.printing-science-sheet main{display:block!important;min-height:0!important;height:auto!important;max-width:none!important;margin:0!important;padding:0!important;background:white!important}
+body.printing-science-sheet .science-sheet{display:block!important;max-width:none!important;min-height:0!important;box-shadow:none;border:0;border-radius:0;margin:0;padding:0;background:white;break-inside:auto;color:#111}
+body.printing-science-sheet .science-sheet .eyebrow{font-size:9pt;margin:0}
+body.printing-science-sheet .science-sheet h1{font-size:16pt;margin:1.5mm 0;line-height:1.25}
+body.printing-science-sheet .science-sheet-lead{font-size:10pt;line-height:1.35;margin:1mm 0 2mm}
+body.printing-science-sheet .science-sheet-diagrams{grid-template-columns:repeat(2,minmax(0,1fr));gap:2mm}
+body.printing-science-sheet .science-sheet-diagram{padding:1.5mm;border-radius:0}
+body.printing-science-sheet .science-sheet-diagram figcaption{font-size:9pt;line-height:1.3;margin:0 0 1mm}
+body.printing-science-sheet .science-sheet-note{font-size:8pt;line-height:1.3;margin:2mm 0}
+body.printing-science-sheet .science-sheet-rows{gap:2mm}
+body.printing-science-sheet .science-sheet-rows article{padding:2mm;border-radius:0}
+body.printing-science-sheet .science-sheet-rows h2{font-size:11pt;line-height:1.3;margin:0}
+body.printing-science-sheet .science-sheet-rows p{font-size:9pt;line-height:1.35;margin:1mm 0}
+body.printing-science-sheet .science-sheet-example{padding:1.5mm;background:white;border:1px solid #aaa}
+body.printing-science-sheet .science-sheet-line{height:8mm}
+body.printing-science-sheet .science-sheet-sources{font-size:7.5pt;line-height:1.3;margin:2mm 0 0}
+body.printing-science-sheet .science-sheet-sources p{margin:1mm 0}
+body.printing-science-sheet .science-sheet[data-paper=A3] h1{font-size:23pt}
+body.printing-science-sheet .science-sheet[data-paper=A3] .science-sheet-rows h2{font-size:15pt}
+body.printing-science-sheet .science-sheet[data-paper=A3] .science-sheet-rows p{font-size:13pt}
+body.printing-science-sheet .science-sheet[data-paper=A3] .science-sheet-line{height:12mm}
+body.printing-science-sheet .science-sheet[data-paper=A3] .science-sheet-sources{font-size:10pt}
+}

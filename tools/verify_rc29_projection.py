@@ -38,7 +38,7 @@ def project(browser, bundle=None):
     print(f'RC29 intake: {len(present)}/1 exact asset registered.', flush=True)
     for name in missing:
         print('MISSING ' + name, flush=True)
-    # Validate every anchor and the exact RC28 runtime before creating the test copy.
+    # Validate every anchor and the exact RC28.1 runtime before creating the test copy.
     changes = planned(ROOT)
     if browser and missing and not bundle_assets:
         print('SKIPPED projected browser QA: original artwork is not fully registered.', flush=True)

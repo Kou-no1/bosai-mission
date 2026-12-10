@@ -35,9 +35,9 @@ def assets(root,bundle):
 def planned(root):
     m=json.loads(safe_path(root,'release-manifest.json').read_bytes())
     if m['version']!=CAT['baseRuntimeVersion'] or m['status']!='unapproved-release-candidate' or len(m['sha256'])!=27:
-        raise ValueError('Expected the exact RC28 development runtime, not main or another release.')
+        raise ValueError('Expected the exact RC28.1 development runtime, not main or another release.')
     for rel,h in m['sha256'].items():
-        if digest(safe_path(root,rel).read_bytes())!=h:raise ValueError('RC28 hash mismatch '+rel)
+        if digest(safe_path(root,rel).read_bytes())!=h:raise ValueError('RC28.1 hash mismatch '+rel)
     changed={}
     for item in PLAN['edits']:
         rel=item['path'];p=safe_path(root,rel)

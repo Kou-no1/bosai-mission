@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "baseRuntimeVersion": "v1.0.0-rc28-dev",
+  "baseRuntimeVersion": "v1.0.0-rc28.1-dev",
   "targetRuntimeVersion": "v1.0.0-rc29-dev",
   "edits": [
     {
@@ -10,8 +10,8 @@
     },
     {
       "path": "engine.js",
-      "from": "const engine={mechanismBook,",
-      "to": "/* RC29: visual exploration of an explicitly fictional, non-scale artwork. */\nconst VOLCANO_CUTAWAY_VIEWS=Object.freeze([\n  {\n    \"id\": \"overview\",\n    \"label\": \"全体を見る\",\n    \"scale\": 1,\n    \"x\": 50,\n    \"y\": 50,\n    \"stage\": null,\n    \"prompt\": \"地表と地下を見比べよう。\"\n  },\n  {\n    \"id\": \"crater\",\n    \"label\": \"火口・噴出物\",\n    \"scale\": 2,\n    \"x\": 55,\n    \"y\": 6,\n    \"stage\": 2,\n    \"prompt\": \"山頂の火口や噴出物の描かれ方を見よう。\"\n  },\n  {\n    \"id\": \"conduit\",\n    \"label\": \"地下の通り道\",\n    \"scale\": 2,\n    \"x\": 52,\n    \"y\": 50,\n    \"stage\": 1,\n    \"prompt\": \"地下から火口へつながる赤橙色の部分に注目しよう。\"\n  },\n  {\n    \"id\": \"magma\",\n    \"label\": \"地下のマグマ\",\n    \"scale\": 2,\n    \"x\": 48,\n    \"y\": 100,\n    \"stage\": 0,\n    \"prompt\": \"地下に描かれたマグマのイメージを見よう。\"\n  },\n  {\n    \"id\": \"surface\",\n    \"label\": \"地表の変化\",\n    \"scale\": 2,\n    \"x\": 85,\n    \"y\": 38,\n    \"stage\": 3,\n    \"prompt\": \"山の表面に描かれた流れた溶岩や岩石に注目しよう。\"\n  }\n]);\nfunction volcanoCutawayView(data,id){const v=VOLCANO_CUTAWAY_VIEWS.find(x=>x.id===id),m=data.mechanisms.find(x=>x.id==='volcano');if(!v||!m)return null;return {...v,explanation:v.stage===null?m.summary:m.stages[v.stage][1],sourceIds:m.sourceIds};}\nconst engine={VOLCANO_CUTAWAY_VIEWS,volcanoCutawayView,mechanismBook,"
+      "from": "const engine={mechanismWorksheet,mechanismBook,",
+      "to": "/* RC29: visual exploration of an explicitly fictional, non-scale artwork. */\nconst VOLCANO_CUTAWAY_VIEWS=Object.freeze([\n  {\n    \"id\": \"overview\",\n    \"label\": \"全体を見る\",\n    \"scale\": 1,\n    \"x\": 50,\n    \"y\": 50,\n    \"stage\": null,\n    \"prompt\": \"地表と地下を見比べよう。\"\n  },\n  {\n    \"id\": \"crater\",\n    \"label\": \"火口・噴出物\",\n    \"scale\": 2,\n    \"x\": 55,\n    \"y\": 6,\n    \"stage\": 2,\n    \"prompt\": \"山頂の火口や噴出物の描かれ方を見よう。\"\n  },\n  {\n    \"id\": \"conduit\",\n    \"label\": \"地下の通り道\",\n    \"scale\": 2,\n    \"x\": 52,\n    \"y\": 50,\n    \"stage\": 1,\n    \"prompt\": \"地下から火口へつながる赤橙色の部分に注目しよう。\"\n  },\n  {\n    \"id\": \"magma\",\n    \"label\": \"地下のマグマ\",\n    \"scale\": 2,\n    \"x\": 48,\n    \"y\": 100,\n    \"stage\": 0,\n    \"prompt\": \"地下に描かれたマグマのイメージを見よう。\"\n  },\n  {\n    \"id\": \"surface\",\n    \"label\": \"地表の変化\",\n    \"scale\": 2,\n    \"x\": 85,\n    \"y\": 38,\n    \"stage\": 3,\n    \"prompt\": \"山の表面に描かれた流れた溶岩や岩石に注目しよう。\"\n  }\n]);\nfunction volcanoCutawayView(data,id){const v=VOLCANO_CUTAWAY_VIEWS.find(x=>x.id===id),m=data.mechanisms.find(x=>x.id==='volcano');if(!v||!m)return null;return {...v,explanation:v.stage===null?m.summary:m.stages[v.stage][1],sourceIds:m.sourceIds};}\nconst engine={VOLCANO_CUTAWAY_VIEWS,volcanoCutawayView,mechanismWorksheet,mechanismBook,"
     },
     {
       "path": "app.js",
@@ -40,12 +40,12 @@
     },
     {
       "path": "index.html",
-      "from": "RC28（未公開）",
+      "from": "RC28.1（未公開）",
       "to": "RC29（未公開）"
     },
     {
       "path": "guide.html",
-      "from": "v1.0.0-rc28-dev",
+      "from": "v1.0.0-rc28.1-dev",
       "to": "v1.0.0-rc29-dev"
     },
     {
@@ -55,7 +55,7 @@
     },
     {
       "path": "sw.js",
-      "from": "v1.0.0-rc28-dev",
+      "from": "v1.0.0-rc28.1-dev",
       "to": "v1.0.0-rc29-dev"
     },
     {
@@ -90,8 +90,8 @@
     },
     {
       "path": "tools/review_inventory.cjs",
-      "from": "illustration:16,'mechanism-comparison':24,'science-reading':1}))",
-      "to": "illustration:17,'mechanism-comparison':24,'science-reading':1,'cutaway-view':5}))"
+      "from": "illustration:16,'mechanism-comparison':24,'science-reading':1,'science-worksheet':24}))",
+      "to": "illustration:17,'mechanism-comparison':24,'science-reading':1,'science-worksheet':24,'cutaway-view':5}))"
     },
     {
       "path": "tests/review_inventory.test.cjs",
@@ -125,8 +125,8 @@
     },
     {
       "path": "tests/pwa_http_test.py",
-      "from": "verify_reading_support,verify_mechanism_compare):",
-      "to": "verify_reading_support,verify_mechanism_compare,verify_volcano_cutaway):"
+      "from": "verify_reading_support,verify_mechanism_compare,verify_science_sheet):",
+      "to": "verify_reading_support,verify_mechanism_compare,verify_science_sheet,verify_volcano_cutaway):"
     },
     {
       "path": ".github/workflows/dev-learning-qa.yml",
@@ -140,12 +140,12 @@
     },
     {
       "path": ".github/workflows/dev-learning-qa.yml",
-      "from": "tests/mechanism_compare.test.cjs\n",
-      "to": "tests/mechanism_compare.test.cjs tests/volcano_cutaway.test.cjs tests/rc29_artwork.test.cjs\n"
+      "from": "tests/mechanism_compare.test.cjs tests/science_sheet.test.cjs\n",
+      "to": "tests/mechanism_compare.test.cjs tests/science_sheet.test.cjs tests/volcano_cutaway.test.cjs tests/rc29_artwork.test.cjs\n"
     },
     {
       "path": ".github/workflows/dev-learning-qa.yml",
-      "from": "name: bosai-rc28-unreviewed-review-packet",
+      "from": "name: bosai-rc28-1-unreviewed-review-packet",
       "to": "name: bosai-rc29-unreviewed-review-packet"
     },
     {
