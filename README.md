@@ -3,10 +3,9 @@
 理科・社会・算数・国語・総合・家庭科をつなぐ防災教育教材。
 
 ## 最新の開発状況（2026-12-10・開発ブランチ）
-- 実行版: **v1.0.0-rc29-dev（未承認候補版）**。28ランタイム・17生成イラスト・85設問・360レビュー項目。科学図鑑の比較24組、観察ワークシート24組を維持。
-- 火山断面WebP登録コミット `38201edafe2fac44bc35c633a75c923412ecf543` の [事前QA 48473705900](https://github.com/Kou-no1/bosai-mission/actions/runs/48473705900) で画像SHA-256、30単体試験、5表示・読み上げ・印刷・オフラインを含む投影版の全回帰が合格。登録済み画像でRC29有効化計画を適用した。反映後の新CIも確認すること。
-- RC28.2の [教材パック](https://github.com/Kou-no1/bosai-mission/actions/runs/48462538797/artifacts/16361522597)（96枚・24ページ冊子4種類）と [未確認レビュー台帳](https://github.com/Kou-no1/bosai-mission/actions/runs/48462538561/artifacts/16362112359) は旧版の成果物。RC29で再生成する。保管期限2026-12-24（ログインが必要な場合あり）。
-- 独立安全レビュー・実機・実印刷・権利・公式リンク内容・最終承認は未完了。main/RC12試験公開版・既存学習記録は変更なし。詳細: [RC29_CUTAWAY_INTAKE.md](docs/RC29_CUTAWAY_INTAKE.md)。古い節は開発履歴。
+- 実行版: **v1.0.0-rc30-dev（未承認候補版）**。28ランタイム・17生成イラスト・85設問・360レビュー項目。科学観察教材一覧から4テーマ・24比較を直接選択し、A4/A3・児童用/先生用を設定できる。既存科学図鑑、断面図、印刷教材、保存形式を維持。RC30のCIを確認すること。
+- RC29の [全体QA](https://github.com/Kou-no1/bosai-mission/actions/runs/48484638514)、[全96枚印刷QA](https://github.com/Kou-no1/bosai-mission/actions/runs/48484638490)、[リンク点検](https://github.com/Kou-no1/bosai-mission/actions/runs/48484638576) は全ジョブ成功。RC29の[教材パック](https://github.com/Kou-no1/bosai-mission/actions/runs/48484638490/artifacts/16371594775)、[未確認レビュー台帳](https://github.com/Kou-no1/bosai-mission/actions/runs/48484638514/artifacts/16371609208)、[リンク点検](https://github.com/Kou-no1/bosai-mission/actions/runs/48484638576/artifacts/16371669033) は2026-12-24までの開発成果物。RC30は別版の成果物を生成する。
+- 独立安全レビュー・実機・実印刷・権利・公式リンク内容・最終承認は未完了。main/RC12試験公開版・既存学習記録は変更なし。詳細: [RC30_SCIENCE_CATALOG.md](docs/RC30_SCIENCE_CATALOG.md)。古い節は履歴。
 
 ## 現在の状態
 - 版：v1.0.0-rc12（試験公開版）
@@ -114,3 +113,6 @@ CI 48441399323の単体28件・全体PWA・16枚印刷PDF試験合格。実UI経
 53出典・47都道府県ポータル・地域一覧URLを重複除外し、関連教材IDと結び付ける接続点検ツールを追加。オフライン計画・公開HTTPSへの制限付き観測、HTML/CSV/JSONを出力。開発専用CIで観測し、リンク切れ・転送・アクセス制限等を区別する。HTTP応答だけで内容・最新性・安全性を承認しない。実行版RC28.2、既存データ、main、RC29素材登録計画を維持。詳細は [REFERENCE_LINK_AUDIT.md](docs/REFERENCE_LINK_AUDIT.md)。
 
 RC29有効化: 登録された火山断面の実画像を照合し、5表示、読み上げ、印刷、PWA対応を組み込んだ。28ランタイム、17画像、85設問、360未確認レビュー項目。事前投影QA合格。実行版CIの結果を別途確認する。本番・販売未承認。
+
+## RC30 科学観察教材一覧
+RC29の全体・全96枚PDF・リンク点検CI成功。4テーマのカード、用紙・形式選択、各6組の比較から既存印刷画面に直接遷移し、一覧へ戻って設定を保持する導線を追加。読み上げは児童用/先生用の実際の内容を区別。教材の内容・85設問・17画像・保存形式・公開条件は変更しない。RC30全回帰を確認すること。

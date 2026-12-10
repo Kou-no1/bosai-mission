@@ -1,4 +1,4 @@
-name: Bosai RC29 cutaway exploration QA (no deployment)
+name: Bosai RC30 science worksheet catalog QA (no deployment)
 on:
   push:
     branches: [dev/rc13-learning-flow]
@@ -28,7 +28,7 @@ jobs:
         run: node tools/review_inventory.cjs --out _review
       - uses: actions/upload-artifact@v4
         with:
-          name: bosai-rc29-unreviewed-review-packet
+          name: bosai-rc30-unreviewed-review-packet
           path: _review/
           retention-days: 14
   pwa:
