@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "baseRuntimeVersion": "v1.0.0-rc28-dev",
+  "targetRuntimeVersion": "v1.0.0-rc29-dev",
+  "status": "generated-awaiting-binary-intake-and-independent-review",
+  "generator": "GPT Images",
+  "sourceGenId": "a97ab11f-742b-43c6-a373-9588de8d3d76",
+  "sourceSize": [
+    1672,
+    941
+  ],
+  "sourceSHA256": "897895ccc44ad3beec2413dd3c040eb740f952ed4a6d7ed27ffe85a60d3c4849",
+  "assets": [
+    {
+      "id": "science-volcano-cutaway",
+      "path": "assets/science-volcano-cutaway.webp",
+      "bytes": 663124,
+      "sha256": "f8a2cbad78ddc0095e5e3d759004256cea33013aa72ec8d60d3236d8b654e9b6",
+      "width": 1672,
+      "height": 941,
+      "alt": "火山の断面を想像して描いた生成イラスト。地表の火口・噴煙・溶岩、地下の色の異なる岩石と赤橙色で描かれたマグマの通り道が見える。縮尺・位置・形状は実際の観測ではない。"
+    }
+  ]
+}

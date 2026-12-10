@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "baseRuntimeVersion": "v1.0.0-rc28-dev",
+  "targetRuntimeVersion": "v1.0.0-rc29-dev",
+  "edits": [
+    {
+      "path": "data/content.js",
+      "from": "const content={",
+      "to": "Object.assign(sceneMedia,{\n  \"science-volcano-cutaway\": {\n    \"path\": \"assets/science-volcano-cutaway.webp\",\n    \"alt\": \"火山の断面を想像して描いた生成イラスト。地表の火口・噴煙・溶岩、地下の色の異なる岩石と赤橙色で描かれたマグマの通り道が見える。縮尺・位置・形状は実際の観測ではない。\",\n    \"hotspots\": [],\n    \"width\": 1672,\n    \"height\": 941,\n    \"conceptual\": true\n  }\n});\nconst content={"
+    },
+    {
+      "path": "engine.js",
+      "from": "const engine={mechanismBook,",
+      "to": "/* RC29: visual exploration of an explicitly fictional, non-scale artwork. */\nconst VOLCANO_CUTAWAY_VIEWS=Object.freeze([\n  {\n    \"id\": \"overview\",\n    \"label\": \"全体を見る\",\n    \"scale\": 1,\n    \"x\": 50,\n    \"y\": 50,\n    \"stage\": null,\n    \"prompt\": \"地表と地下を見比べよう。\"\n  },\n  {\n    \"id\": \"crater\",\n    \"label\": \"火口・噴出物\",\n    \"scale\": 2,\n    \"x\": 55,\n    \"y\": 6,\n    \"stage\": 2,\n    \"prompt\": \"山頂の火口や噴出物の描かれ方を見よう。\"\n  },\n  {\n    \"id\": \"conduit\",\n    \"label\": \"地下の通り道\",\n    \"scale\": 2,\n    \"x\": 52,\n    \"y\": 50,\n    \"stage\": 1,\n    \"prompt\": \"地下から火口へつながる赤橙色の部分に注目しよう。\"\n  },\n  {\n    \"id\": \"magma\",\n    \"label\": \"地下のマグマ\",\n    \"scale\": 2,\n    \"x\": 48,\n    \"y\": 100,\n    \"stage\": 0,\n    \"prompt\": \"地下に描かれたマグマのイメージを見よう。\"\n  },\n  {\n    \"id\": \"surface\",\n    \"label\": \"地表の変化\",\n    \"scale\": 2,\n    \"x\": 85,\n    \"y\": 38,\n    \"stage\": 3,\n    \"prompt\": \"山の表面に描かれた流れた溶岩や岩石に注目しよう。\"\n  }\n]);\nfunction volcanoCutawayView(data,id){const v=VOLCANO_CUTAWAY_VIEWS.find(x=>x.id===id),m=data.mechanisms.find(x=>x.id==='volcano');if(!v||!m)return null;return {...v,explanation:v.stage===null?m.summary:m.stages[v.stage][1],sourceIds:m.sourceIds};}\nconst engine={VOLCANO_CUTAWAY_VIEWS,volcanoCutawayView,mechanismBook,"
+    },
+    {
+      "path": "app.js",
+      "from": "function volcanoBookSupplement(){",
+      "to": "let volcanoCutawayMode='overview';\nfunction volcanoCutawayPanel(){const art=D.sceneMedia['science-volcano-cutaway'],v=E.volcanoCutawayView(D,volcanoCutawayMode)||E.volcanoCutawayView(D,'overview');if(!art||!v)return '';return `<section class=\"volcano-cutaway\" aria-labelledby=\"cutaway-title\"><p class=\"eyebrow\">科学図鑑 / 断面イラストの観察</p><h3 id=\"cutaway-title\">火山の中をのぞいてみよう</h3><p class=\"cutaway-warning\">生成した概念イラストです。実際の断面写真や観測データではありません。地下の空洞・マグマの形や量、深さ、位置は正確に再現していません。仕組みは別の模式図と出典で確認しよう。</p><div class=\"cutaway-buttons no-print\" role=\"group\" aria-label=\"観察する部分\">${E.VOLCANO_CUTAWAY_VIEWS.map(x=>btn(esc(x.label),'book-cutaway:'+x.id,'cutaway-button',`aria-pressed=\"${x.id===v.id}\"`)).join('')}</div><figure class=\"cutaway-figure\" data-cutaway-view=\"${v.id}\"><div class=\"cutaway-window\"><img src=\"${esc(art.path)}\" width=\"${art.width}\" height=\"${art.height}\" alt=\"${esc(art.alt)}\" style=\"transform:scale(${v.scale});transform-origin:${v.x}% ${v.y}%\"></div><figcaption>部分拡大（縮尺なし）。拡大位置はこの絵の中だけの位置です。</figcaption></figure><section class=\"cutaway-explain\" role=\"status\"><h4>${esc(v.label)}</h4><p>${esc(v.prompt)}</p><p>${esc(v.explanation)}</p></section><div class=\"flex no-print\">${btn('この観察を読み上げる','book-cutaway-speak')}</div><p class=\"muted\">模式図も概念モデルです。実際の噴火の時刻・規模・危険区域は予測できません。閲覧は採点や安全認定ではありません。</p>${sources(v.sourceIds)}</section>`;}\nfunction volcanoBookSupplement(){"
+    },
+    {
+      "path": "app.js",
+      "from": "</div></div>${sources(entry.sourceIds)}<p class=\"muted\">読み物の閲覧",
+      "to": "</div></div>${volcanoCutawayPanel()}${sources(entry.sourceIds)}<p class=\"muted\">読み物の閲覧"
+    },
+    {
+      "path": "app.js",
+      "from": "case'book-open':if(!E.mechanismBook(D,v))return true;bookId=v;bookAnswer=null;break;",
+      "to": "case'book-open':if(!E.mechanismBook(D,v))return true;bookId=v;bookAnswer=null;volcanoCutawayMode='overview';break;"
+    },
+    {
+      "path": "app.js",
+      "from": "case'book-supplement-speak':{const entry=E.mechanismBook(D,bookId);",
+      "to": "case'book-cutaway':{if(labTab!=='book'||bookId!=='volcano'||!E.volcanoCutawayView(D,v))return true;volcanoCutawayMode=v;render();main.querySelector('[data-action=\"book-cutaway:'+v+'\"]')?.focus({preventScroll:true});return true;}case'book-cutaway-speak':{if(labTab!=='book'||bookId!=='volcano')return true;const c=E.volcanoCutawayView(D,volcanoCutawayMode);if(c)speak([c.label,c.prompt,c.explanation,'生成した概念イラストです。実際の深さや形を再現していません。'].join('。'));return true;}case'book-supplement-speak':{const entry=E.mechanismBook(D,bookId);"
+    },
+    {
+      "path": "style.css",
+      "from": "/* RC28 volcano reading supplement, separate from the 7 scored book entries. */",
+      "to": "/* RC29: observe a full image or a selected crop, never imply actual depth or scale. */\n.volcano-cutaway{margin:22px 0;padding:16px;border:1px solid #cad9e0;border-radius:13px;background:#f4f8f9}.volcano-cutaway h3{margin:5px 0 12px;font-size:clamp(20px,3vw,26px)}.cutaway-warning{font-size:14px;line-height:1.6;background:#fff9e9;border-left:4px solid #b88a32;padding:10px;border-radius:5px}.cutaway-buttons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}.cutaway-button{min-height:52px;min-width:48px;white-space:normal;overflow-wrap:anywhere;font-size:14px}.cutaway-button[aria-pressed=true]{border:2px solid #32738b;background:#e1eef2;color:#18354b}.cutaway-figure{margin:10px 0}.cutaway-window{overflow:hidden;aspect-ratio:1672/941;border-radius:10px;background:#dce6eb;border:1px solid #bbccd5}.cutaway-window img{display:block;width:100%;height:100%;object-fit:contain;max-width:none;transition:none}.cutaway-figure figcaption{font-size:12px;color:var(--muted);margin:7px 0}.cutaway-explain{padding:12px;border:1px solid #c6d7de;border-radius:8px;background:white;margin:10px 0}.cutaway-explain h4{font-size:18px;margin:0 0 6px}.cutaway-explain p{margin:5px 0;line-height:1.65}.volcano-cutaway .flex button{min-height:48px}@media(max-width:700px){.cutaway-buttons{grid-template-columns:repeat(2,minmax(0,1fr))}.volcano-cutaway{padding:10px}}@media print{.cutaway-window img{transform:none!important}.cutaway-buttons{display:none!important}.volcano-cutaway{break-inside:avoid}}\n/* RC28 volcano reading supplement, separate from the 7 scored book entries. */"
+    },
+    {
+      "path": "index.html",
+      "from": "RC28（未公開）",
+      "to": "RC29（未公開）"
+    },
+    {
+      "path": "guide.html",
+      "from": "v1.0.0-rc28-dev",
+      "to": "v1.0.0-rc29-dev"
+    },
+    {
+      "path": "guide.html",
+      "from": "火山の読み物も追加し、資料研究や図鑑とつなぎます。",
+      "to": "火山の読み物と断面の概念イラスト（全体・4部分の拡大）も追加し、資料研究や図鑑とつなぎます。"
+    },
+    {
+      "path": "sw.js",
+      "from": "v1.0.0-rc28-dev",
+      "to": "v1.0.0-rc29-dev"
+    },
+    {
+      "path": "sw.js",
+      "from": "'./assets/family-disaster-meeting.webp'];",
+      "to": "'./assets/family-disaster-meeting.webp','./assets/science-volcano-cutaway.webp'];"
+    },
+    {
+      "path": "tools/check_release.py",
+      "from": "assert len(hashes) == 27",
+      "to": "assert len(hashes) == 28"
+    },
+    {
+      "path": "tools/check_release.py",
+      "from": "all 27 runtime files",
+      "to": "all 28 runtime files"
+    },
+    {
+      "path": "tools/stage_release.py",
+      "from": "    'assets/family-disaster-meeting.webp',\n}",
+      "to": "    'assets/family-disaster-meeting.webp',\n    'assets/science-volcano-cutaway.webp',\n}"
+    },
+    {
+      "path": "tools/stage_release.py",
+      "from": "Staged 27 verified runtime files",
+      "to": "Staged 28 verified runtime files"
+    },
+    {
+      "path": "tools/review_inventory.cjs",
+      "from": "add('science-reading','volcano','火山の読み物',volcano.entry,volcano.entry.sourceIds);",
+      "to": "add('science-reading','volcano','火山の読み物',volcano.entry,volcano.entry.sourceIds);\n for(const x of E.VOLCANO_CUTAWAY_VIEWS){const v=E.volcanoCutawayView(D,x.id);add('cutaway-view','volcano/'+x.id,'火山の断面 / '+v.label,{...v,asset:manifest.sha256['assets/science-volcano-cutaway.webp'],note:'生成概念図。縮尺、形、位置、量は観測ではない。'},v.sourceIds);}"
+    },
+    {
+      "path": "tools/review_inventory.cjs",
+      "from": "illustration:16,'mechanism-comparison':24,'science-reading':1}))",
+      "to": "illustration:17,'mechanism-comparison':24,'science-reading':1,'cutaway-view':5}))"
+    },
+    {
+      "path": "tests/review_inventory.test.cjs",
+      "from": "assert.equal(inv.counts.illustration,16);",
+      "to": "assert.equal(inv.counts.illustration,17);assert.equal(inv.counts['cutaway-view'],5);"
+    },
+    {
+      "path": "tests/pwa_http_test.py",
+      "from": "'assets/family-disaster-meeting.webp','sw.js']",
+      "to": "'assets/family-disaster-meeting.webp','assets/science-volcano-cutaway.webp','sw.js']"
+    },
+    {
+      "path": "tests/pwa_http_test.py",
+      "from": "oldkey)==27",
+      "to": "oldkey)==28"
+    },
+    {
+      "path": "tests/pwa_http_test.py",
+      "from": "PASS HTTP navigation, 27 precache entries",
+      "to": "PASS HTTP navigation, 28 precache entries"
+    },
+    {
+      "path": "tests/pwa_http_test.py",
+      "from": "            for asset in ['assets/review-quake-classroom.webp'",
+      "to": "            assert pg.evaluate('async p=>{const r=await fetch(p);const i=await createImageBitmap(await r.blob());return r.ok&&i.width===1672&&i.height===941}','assets/science-volcano-cutaway.webp')\n            for asset in ['assets/review-quake-classroom.webp'"
+    },
+    {
+      "path": "tests/pwa_http_test.py",
+      "from": "from mechanism_compare_ui_test import verify_mechanism_compare",
+      "to": "from mechanism_compare_ui_test import verify_mechanism_compare\nfrom volcano_cutaway_ui_test import verify_volcano_cutaway"
+    },
+    {
+      "path": "tests/pwa_http_test.py",
+      "from": "verify_reading_support,verify_mechanism_compare):",
+      "to": "verify_reading_support,verify_mechanism_compare,verify_volcano_cutaway):"
+    },
+    {
+      "path": ".github/workflows/dev-learning-qa.yml",
+      "from": "name: Bosai RC29 cutaway intake QA (no deployment)",
+      "to": "name: Bosai RC29 cutaway exploration QA (no deployment)"
+    },
+    {
+      "path": ".github/workflows/dev-learning-qa.yml",
+      "from": "      - run: python tools/activate_rc29_artwork.py --plan\n",
+      "to": ""
+    },
+    {
+      "path": ".github/workflows/dev-learning-qa.yml",
+      "from": "tests/mechanism_compare.test.cjs\n",
+      "to": "tests/mechanism_compare.test.cjs tests/volcano_cutaway.test.cjs tests/rc29_artwork.test.cjs\n"
+    },
+    {
+      "path": ".github/workflows/dev-learning-qa.yml",
+      "from": "name: bosai-rc28-unreviewed-review-packet",
+      "to": "name: bosai-rc29-unreviewed-review-packet"
+    },
+    {
+      "path": "README.md",
+      "from": "火山断面の画像登録・RC29有効化は未完了。",
+      "to": "火山断面の画像登録・RC29有効化済み。自動試験結果を確認すること。"
+    },
+    {
+      "path": "tools/rc29_scene_art.json",
+      "from": "\"status\": \"generated-awaiting-binary-intake-and-independent-review\"",
+      "to": "\"status\": \"registered-runtime-integration-awaiting-independent-review\""
+    }
+  ],
+  "newFiles": {
+    "tests/volcano_cutaway.test.cjs": "const test=require('node:test'),assert=require('node:assert/strict'),D=require('../data/content.js'),E=require('../engine.js');\ntest('five safe bounded illustration views, reuse the model, no new scores',()=>{const m=D.mechanisms.find(x=>x.id==='volcano');assert.equal(E.VOLCANO_CUTAWAY_VIEWS.length,5);assert.equal(new Set(E.VOLCANO_CUTAWAY_VIEWS.map(x=>x.id)).size,5);for(const x of E.VOLCANO_CUTAWAY_VIEWS){assert.ok(x.scale>=1&&x.scale<=2);assert.ok(x.x>=0&&x.x<=100&&x.y>=0&&x.y<=100);const v=E.volcanoCutawayView(D,x.id);assert.equal(v.explanation,x.stage===null?m.summary:m.stages[x.stage][1]);assert.equal(v.sourceIds,m.sourceIds);}assert.equal(E.volcanoCutawayView(D,'bad'),null);assert.equal(D.encyclopedia.length,7);assert.equal(D.sceneMedia['science-volcano-cutaway'].conceptual,true);});\n",
+    "tests/rc29_artwork.test.cjs": "const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto'),D=require('../data/content.js'),C=require('../tools/rc29_scene_art.json');test('exact full resolution artwork',()=>{const a=C.assets[0],m=D.sceneMedia[a.id],b=fs.readFileSync(a.path);assert.equal(m.path,a.path);assert.equal(m.alt,a.alt);assert.equal(m.width,1672);assert.equal(m.height,941);assert.equal(b.length,a.bytes);assert.equal(crypto.createHash('sha256').update(b).digest('hex'),a.sha256);});\n",
+    "tests/volcano_cutaway_ui_test.py": "\"\"\"Actual image and five selected zoom regions; no persistent state changes.\"\"\"\nfrom playwright.sync_api import expect\ndef verify_volcano_cutaway(page):\n    page.set_viewport_size({'width':1280,'height':900})\n    page.locator('header .brand-button').click()\n    before=page.evaluate('localStorage.getItem(BOSAI_ENGINE.KEY)')\n    page.locator('nav [data-nav=lab]').click()\n    page.locator('.lab-subjects [data-action=\"lab:book\"]').click()\n    page.locator('[data-action=\"book-open:volcano\"]').click()\n    expect(page.locator('.cutaway-button')).to_have_count(5)\n    expect(page.locator('.cutaway-warning')).to_contain_text('観測データではありません')\n    image=page.locator('.cutaway-window img')\n    page.wait_for_function('()=>{const i=document.querySelector(\".cutaway-window img\");return i?.complete&&i.naturalWidth===1672&&i.naturalHeight===941}')\n    assert image.get_attribute('alt')\n    for key in ('overview','crater','conduit','magma','surface'):\n        button=page.locator(f'[data-action=\"book-cutaway:{key}\"]')\n        button.click()\n        expect(button).to_be_focused()\n        expect(button).to_have_attribute('aria-pressed','true')\n        expect(page.locator('.cutaway-figure')).to_have_attribute('data-cutaway-view',key)\n        assert image.evaluate('e=>e.style.transform')==('scale(1)' if key=='overview' else 'scale(2)')\n        for w in (320,375,768,1440):\n            page.set_viewport_size({'width':w,'height':900})\n            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(key,w)\n            assert page.locator('.cutaway-button').evaluate_all('els=>els.every(e=>e.getBoundingClientRect().height>=48&&e.getBoundingClientRect().width>=48)')\n    assert page.evaluate('localStorage.getItem(BOSAI_ENGINE.KEY)')==before\n    page.locator('header .brand-button').click()\n    print('PASS RC29: full-resolution illustration, five zoom views, four widths, keyboard focus and unchanged storage')\n"
+  }
+}
